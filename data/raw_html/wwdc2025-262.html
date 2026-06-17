@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?34212621148" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?34212621148" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?34212621148" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?35212621148"></script>
+<script src="/assets/scripts/settings.js?35212621148"></script>
+<script src="/assets/scripts/language-locales.js?35212621148"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?35212621148"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?35212621148"></script>
+
+<script async src="/assets/scripts/retinate.js?35212621148"></script>
+<script src="/assets/scripts/global-logout.js?35212621148"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?54142641168"></script>
+
+
+
+<template id="account-menu-authenticated-template">
+  <div
+    class="account-menu-user-header"
+    role="banner"
+    aria-label="User information"
+    data-aria-label="userInformation"
+  >
+    <div
+      class="account-menu-avatar"
+      data-slot="initial"
+      aria-hidden="true"
+    ></div>
+    <div class="account-menu-user-info">
+      <div class="account-menu-user-name" data-slot="name"></div>
+      <div class="account-menu-user-email" data-slot="email"></div>
+    </div>
+  </div>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Account actions" data-aria-label="accountActions">
+    <a href="/account" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117.045 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.17045em; overflow: visible;">
+        <path fill="currentColor" d="M58.496 84.972C85.999 84.972 108.321 62.701 108.321 35.198C108.321 7.695 85.999-14.575 58.496-14.575C31.045-14.575 8.723 7.695 8.723 35.198C8.723 62.701 31.045 84.972 58.496 84.972ZM58.496 76.704C35.551 76.704 17.031 58.143 17.031 35.198C17.031 12.254 35.551-6.308 58.496-6.308C81.441-6.308 100.002 12.254 100.002 35.198C100.002 58.143 81.441 76.704 58.496 76.704ZM91.931 67.386L91.775 66.837C89.342 59.663 76.437 51.8 58.496 51.8C40.576 51.8 27.723 59.652 25.269 66.805L25.113 67.386C33.938 76.078 49.004 81.148 58.507 81.148C68.082 81.148 83.032 76.12 91.931 67.386ZM58.496 43.534C67.894 43.637 75.255 35.61 75.255 25.113C75.255 15.238 67.862 7.065 58.496 7.065C49.182 7.065 41.727 15.238 41.789 25.113C41.841 35.61 49.099 43.43 58.496 43.534Z"/>
+        </svg>
+      </span>
+      <span data-slot="accountOverview"><!-- Account --></span>
+    </a>
+    <a href="https://appstoreconnect.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114.927 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.14927em; overflow: visible;">
+        <defs>
+          <mask id="sf-app-badge-mask-0">
+            <rect x="-25" y="-25" width="164.927" height="120.459" fill="white"/>
+            <path d="M94.508 21.908C107.427 21.908 118.135 11.252 118.135-1.719C118.135-14.637 107.427-25.294 94.508-25.294C81.59-25.294 70.933-14.637 70.933-1.719C70.933 11.252 81.59 21.908 94.508 21.908Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-app-badge-mask-0)" d="M39.031 80.204L75.902 80.204C84.459 80.204 91.145 77.713 95.537 73.321C100.084 68.877 102.472 62.18 102.472 53.633L102.472 16.825C102.472 8.279 100.095 1.592 95.537-2.862C91.083-7.316 84.459-9.745 75.902-9.745L39.031-9.745C30.475-9.745 23.736-7.254 19.344-2.862C14.849 1.582 12.461 8.279 12.461 16.825L12.461 53.633C12.461 62.18 14.838 68.867 19.344 73.321C23.757 77.734 30.475 80.204 39.031 80.204ZM39.031 72.35C32.941 72.35 28.223 70.626 25.125 67.591C21.987 64.442 20.314 59.776 20.314 53.633L20.314 16.825C20.314 10.683 21.987 6.017 25.125 2.868C28.171-0.115 32.941-1.891 39.031-1.891L75.902-1.891C81.941-1.891 86.7-0.167 89.797 2.868C92.946 6.017 94.619 10.683 94.619 16.825L94.619 53.633C94.619 59.776 92.946 64.442 89.797 67.591C86.752 70.574 81.941 72.35 75.902 72.35Z"/>
+        <path fill="currentColor" d="M94.508 15.282C103.767 15.282 111.458 7.643 111.458-1.667C111.458-10.936 103.767-18.565 94.508-18.565C85.25-18.565 77.61-10.936 77.61-1.667C77.61 7.643 85.25 15.282 94.508 15.282Z"/>
+        </svg>
+      </span>
+      <span data-slot="appStoreConnect"><!-- App Store Connect --></span>
+    </a>
+    <a href="/account/resources/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.28282em; overflow: visible;">
+        <path fill="currentColor" d="M34.577 77.349L45.175 77.349C46.163 77.349 46.88 77.608 47.607 78.336L55.151 85.817C61.313 92.021 66.975 91.969 73.137 85.817L80.681 78.336C81.409 77.608 82.126 77.349 83.165 77.349L93.712 77.349C102.405 77.349 106.47 73.325 106.47 64.59L106.47 53.991C106.47 53.004 106.792 52.287 107.509 51.549L114.939 44.015C121.142 37.853 121.091 32.192 114.939 25.967L107.509 18.486C106.792 17.758 106.47 16.989 106.47 15.991L106.47 5.455C106.47-3.239 102.457-7.366 93.712-7.366L83.165-7.366C82.126-7.366 81.409-7.626 80.681-8.353L73.137-15.772C66.965-21.997 61.313-22.007 55.141-15.772L47.607-8.353C46.89-7.636 46.163-7.366 45.175-7.366L34.577-7.366C25.831-7.366 21.818-3.342 21.818 5.455L21.818 15.991C21.818 16.989 21.548 17.758 20.831 18.486L13.349 25.967C7.146 32.192 7.198 37.853 13.349 44.015L20.831 51.549C21.548 52.287 21.818 53.004 21.818 53.991L21.818 64.59C21.818 73.284 25.831 77.349 34.577 77.349ZM34.577 69.599C30.256 69.599 29.568 68.911 29.568 64.59L29.568 51.431C29.568 49.926 29.091 48.795 28.063 47.768L18.81 38.555C15.745 35.45 15.745 34.585 18.81 31.427L28.063 22.277C29.091 21.198 29.568 20.056 29.568 18.603L29.568 5.455C29.568 1.009 30.193 0.436 34.577 0.436L47.725 0.436C49.23 0.436 50.371 0.01 51.399-1.121L60.601-10.323C63.707-13.428 64.582-13.428 67.688-10.323L76.889-1.121C77.969 0.01 79.11 0.436 80.564 0.436L93.712 0.436C98.033 0.436 98.731 1.071 98.731 5.455L98.731 18.603C98.731 20.056 99.208 21.198 100.277 22.277L109.489 31.427C112.595 34.585 112.595 35.45 109.489 38.555L100.277 47.768C99.208 48.795 98.731 49.926 98.731 51.431L98.731 64.59C98.731 68.911 98.033 69.599 93.712 69.599L80.564 69.599C79.11 69.599 77.969 70.024 76.889 71.103L67.688 80.357C64.582 83.411 63.707 83.411 60.601 80.357L51.399 71.103C50.371 70.024 49.23 69.599 47.725 69.599Z"/>
+        <path fill="currentColor" d="M58.849 58.158C60.475 58.158 61.832 57.391 62.776 55.89L85.125 20.782C85.653 19.819 86.296 18.721 86.296 17.643C86.296 15.478 84.337 14.079 82.317 14.079C81.063 14.079 79.799 14.805 78.918 16.265L58.631 48.77L49.02 36.306C47.881 34.742 46.793 34.348 45.466 34.348C43.301 34.348 41.695 36.036 41.695 38.223C41.695 39.269 42.089 40.316 42.804 41.259L54.663 55.89C55.917 57.505 57.201 58.158 58.849 58.158Z"/>
+        </svg>
+      </span>
+      <span data-slot="certificatesIDsProfiles"
+        ><!-- Certificates, IDs & Profiles --></span
+      >
+    </a>
+    <a href="/events/view/my-events" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.046 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.07046em; overflow: visible;">
+        <path fill="currentColor" d="M27.572 87.552L79.423 87.552C89.479 87.552 94.586 82.415 94.586 72.234L94.586-1.796C94.586-12.028 89.51-17.113 79.423-17.113L64.916-17.113C63.29-17.113 62.15-15.963 62.15-14.171C62.15-9.111 58.679-5.566 53.523-5.566C48.327-5.566 44.793-9.111 44.793-14.171C44.793-15.963 43.705-17.113 42.027-17.113L27.572-17.113C17.495-17.113 12.461-12.028 12.461-1.796L12.461 72.234C12.461 82.415 17.516 87.552 27.572 87.552ZM28.007 79.699C22.924 79.699 20.314 76.944 20.314 72.11L20.314-1.671C20.314-6.547 22.924-9.26 28.007-9.26L41.902-9.26L37.353-12.068C38.234-3.494 44.566 2.08 53.523 2.08C62.439 2.08 68.813-3.494 69.693-12.068L65.093-9.26L79.04-9.26C84.071-9.26 86.691-6.547 86.691-1.671L86.691 72.11C86.691 76.944 84.071 79.699 79.04 79.699Z"/>
+        <path fill="currentColor" d="M35.043 19.226L72.065 19.226C73.786 19.226 75.061 17.91 75.061 16.179C75.061 14.5 73.786 13.225 72.065 13.225L35.043 13.225C33.271 13.225 31.986 14.5 31.986 16.179C31.986 17.91 33.271 19.226 35.043 19.226Z"/>
+        <path fill="currentColor" d="M35.043 36.582L52.571 36.582C54.302 36.582 55.587 35.245 55.587 33.587C55.587 31.866 54.302 30.54 52.571 30.54L35.043 30.54C33.271 30.54 31.986 31.866 31.986 33.587C31.986 35.245 33.271 36.582 35.043 36.582Z"/>
+        </svg>
+      </span>
+      <span data-slot="viewEvents"><!-- Events --></span>
+    </a>
+    <a href="https://feedbackassistant.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.507 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.32507em; overflow: visible;">
+        <path fill="currentColor" d="M42.493 88.831C44.907 88.831 46.565 87.566 49.465 84.946L66.353 69.961L97.694 69.961C112.219 69.961 120.056 61.896 120.056 47.599L120.056 10.188C120.056-4.109 112.219-12.174 97.694-12.174L34.823-12.174C20.298-12.174 12.461-4.13 12.461 10.188L12.461 47.599C12.461 61.917 20.298 69.961 34.823 69.961L37.126 69.961L37.126 82.645C37.126 86.427 39.064 88.831 42.493 88.831ZM44.492 79.91L44.492 65.776C44.492 63.103 43.497 62.108 40.824 62.108L34.844 62.108C24.95 62.108 20.314 57.099 20.314 47.578L20.314 10.209C20.314 0.729 24.95-4.269 34.844-4.269L97.673-4.269C107.524-4.269 112.202 0.729 112.202 10.209L112.202 47.578C112.202 57.099 107.524 62.108 97.673 62.108L66.034 62.108C63.349 62.108 61.95 62.512 60.104 64.43Z"/>
+        <path fill="currentColor" d="M66.232 37.704C68.595 37.704 69.943 36.398 69.994 33.827L70.709 8.082C70.709 5.615 68.792 3.739 66.181 3.739C63.558 3.739 61.693 5.563 61.745 8.03L62.419 33.827C62.47 36.346 63.808 37.704 66.232 37.704ZM66.232 53.574C69.053 53.574 71.511 51.365 71.511 48.503C71.511 45.641 69.105 43.432 66.232 43.432C63.401 43.432 60.995 45.693 60.995 48.503C60.995 51.313 63.453 53.574 66.232 53.574Z"/>
+        </svg>
+      </span>
+      <span data-slot="feedbackAssistant"><!-- Feedback Assistant --></span>
+    </a>
+    <a href="/forums/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.127 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.65127em; overflow: visible;">
+        <defs>
+          <mask id="sf-bubble-left-and-bubble-right-mask-0">
+            <rect x="-25" y="-25" width="215.127" height="120.459" fill="white"/>
+            <path d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-bubble-left-and-bubble-right-mask-0)" d="M34.823 61.571L37.126 61.571L37.126 74.317C37.126 78.036 39.064 80.451 42.493 80.451C44.907 80.451 46.565 79.176 49.465 76.556L66.353 61.571L97.694 61.571C112.219 61.571 120.056 53.506 120.056 39.209L120.056 1.86C120.056-12.448 112.219-20.502 97.694-20.502L34.823-20.502C20.298-20.502 12.461-12.521 12.461 1.86L12.461 39.209C12.461 53.579 20.298 61.571 34.823 61.571ZM34.844 53.717C24.95 53.717 20.314 48.719 20.314 39.188L20.314 1.881C20.314-7.651 24.95-12.659 34.844-12.659L97.673-12.659C107.524-12.659 112.202-7.651 112.202 1.881L112.202 39.188C112.202 48.719 107.524 53.717 97.673 53.717L66.034 53.717C63.349 53.717 61.95 54.122 60.104 56.05L44.492 71.52L44.492 57.385C44.492 54.712 43.497 53.717 40.824 53.717Z"/>
+        <path fill="currentColor" d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343ZM86.023 65.489C76.477 65.489 72.324 61.006 72.324 51.822L72.335 25.622C72.335 16.49 76.477 11.975 86.023 11.975L131.117 11.975C140.675 11.975 144.764 16.49 144.764 25.622L144.764 51.79C144.764 60.934 140.664 65.489 131.117 65.489L126.671 65.489C124.548 65.489 122.859 66.743 122.859 69.509L122.859 82.278L106.39 67.532C104.72 65.987 103.373 65.489 101.392 65.489Z"/>
+        </svg>
+      </span>
+      <span data-slot="forums"><!-- Forums --></span>
+    </a>
+  </nav>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Sign out" data-aria-label="signOut">
+    <a href="/logout/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.38282em; overflow: visible;">
+        <defs>
+          <mask id="sf-rectangle-portrait-and-arrow-right-mask-0">
+            <rect x="-25" y="-25" width="188.282" height="120.459" fill="white"/>
+            <path d="M58.186 48.243L120.556 48.243C127.658 48.243 133.497 42.353 133.497 35.198C133.497 28.043 127.658 22.154 120.556 22.154L58.186 22.154C51.083 22.154 45.193 28.043 45.193 35.198C45.193 42.353 51.083 48.243 58.186 48.243Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-rectangle-portrait-and-arrow-right-mask-0)" d="M32.893 87.552L74.164 87.552C87.266 87.552 94.586 80.285 94.586 67.12L94.586 3.318C94.586-9.794 87.266-17.113 74.164-17.113L32.893-17.113C19.791-17.113 12.461-9.794 12.461 3.318L12.461 67.12C12.461 80.285 19.791 87.552 32.893 87.552ZM32.882 79.699C24.847 79.699 20.314 75.156 20.314 67.12L20.314 3.308C20.314-4.717 24.847-9.26 32.882-9.26L74.175-9.26C82.2-9.26 86.691-4.717 86.691 3.308L86.691 67.12C86.691 75.156 82.2 79.699 74.175 79.699Z"/>
+        <path fill="currentColor" d="M54.363 35.198C54.363 37.271 56.103 39.073 58.186 39.073L107.808 39.073L120.98 38.494C122.783 38.39 124.275 37.001 124.275 35.198C124.275 33.396 122.783 32.007 120.98 31.903L107.808 31.323L58.186 31.323C56.103 31.323 54.363 33.126 54.363 35.198ZM102.999 18.645C102.999 19.578 103.393 20.614 104.159 21.329L112.206 28.858L118.971 35.198L112.206 41.528L104.159 49.057C103.393 49.772 102.999 50.756 102.999 51.689C102.999 53.74 104.439 55.284 106.46 55.284C107.485 55.284 108.252 54.849 109.019 54.082L124.515 38.027C125.489 37.053 125.821 36.183 125.821 35.198C125.821 34.214 125.489 33.344 124.515 32.37L109.019 16.304C108.252 15.537 107.485 15.102 106.46 15.102C104.439 15.102 102.999 16.584 102.999 18.645Z"/>
+        </svg>
+      </span>
+      <span data-slot="signOut"><!-- Sign out --></span>
+    </a>
+  </nav>
+</template>
+
+<link rel="stylesheet" href="/assets/includes/global-session-nav/session.css" type="text/css" />
+
+<script>
+  // Synchronously disables the account link before first paint so the user
+  // cannot navigate away before session.js registers its click listener.
+  (function () {
+    var accountLink = document.querySelector(".globalnav-link-account");
+
+    if (accountLink) {
+      var href = accountLink.getAttribute("href");
+
+      if (href) {
+        accountLink.dataset.pendingHref = href;
+        accountLink.removeAttribute("href");
+        accountLink.style.cursor = "default";
+      }
+    }
+  })();
+</script>
+
+<script type="module" src="/assets/includes/global-session-nav/session.js"></script>
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Combine Metal 4 machine learning and graphics - WWDC25 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Combine Metal 4 machine learning and graphics - WWDC25 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Learn how to seamlessly combine machine learning into your graphics applications using Metal 4. We'll introduce the tensor resource and...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2025/262/" />
+	<meta property="og:title" content="Combine Metal 4 machine learning and graphics - WWDC25 - Videos - Apple Developer" />
+	<meta property="og:description" content="Learn how to seamlessly combine machine learning into your graphics applications using Metal 4. We'll introduce the tensor resource and..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2025/262/4/bd3b9963-4a16-4a43-8b3d-e7f17cb31f3c/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2025/262/4/bd3b9963-4a16-4a43-8b3d-e7f17cb31f3c/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/9975/9975_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2025-06-09">
+	<meta itemprop="uploadDate" content="2025-06-09">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2025/262/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2025/262/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2025/262/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2025/262/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2025/262/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2025/262/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2025/262/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2025/262/" />
+
+</head>
+<body class="view-play"
+	>
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?34212621148" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?35212621148"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?34212621148" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;" data-aa-content-module="global-header">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?35212621148"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/9975/9975_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2025/262/4/bd3b9963-4a16-4a43-8b3d-e7f17cb31f3c/cmaf.m3u8" data-id="wwdc2025-262" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/9975/9975_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/9975/9975_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																 
+																					 
+																					 
+																					 
+																					 
+															<ul class="tabs">
+						
+						<li class="tab"
+							data-supplement-id="details"
+							data-language-code="en"
+							data-video-id="wwdc2025-262"
+													>
+							<a href="#">
+								<span class="smaller">
+									About
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="summary"
+							data-language-code="en"
+							data-video-id="wwdc2025-262"
+						>
+							<a href="#">
+								<span class="smaller">
+									Summary
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="transcript"
+							data-language-code="en"
+							data-video-id="wwdc2025-262"
+						>
+							<a href="#">
+								<span class="smaller">
+									Transcript
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="sample-code"
+							data-language-code="en"
+							data-video-id="wwdc2025-262"
+						>
+							<a href="#">
+								<span class="smaller">
+									Code
+								</span>
+							</a>
+						</li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+																<h1>Combine Metal 4 machine learning and graphics</h1>
+							</div>
+
+							<p>Learn how to seamlessly combine machine learning into your graphics applications using Metal 4. We'll introduce the tensor resource and ML encoder for running models on the GPU timeline alongside your rendering and compute work. Discover how shader ML lets you embed neural networks directly within your shaders for advanced effects and performance gains. We'll also show new debugging tools for Metal 4 ML workloads in action using an example app.</p>
+
+															
+								<h2>Chapters</h2>
+								<ul class="no-bullet chapter-list">
+																	<li class="chapter-item" data-start-time="0">0:00 - <a class="jump-to-time" href="/videos/play/wwdc2025/262/?time=0" data-start-time="0" data-chapter-end-time="172" data-chapter-lenght="172" data-chapter-index="1">Introduction</a></li>
+																	<li class="chapter-item" data-start-time="172">2:52 - <a class="jump-to-time" href="/videos/play/wwdc2025/262/?time=172" data-start-time="172" data-chapter-end-time="381" data-chapter-lenght="209" data-chapter-index="2">Meet tensors</a></li>
+																	<li class="chapter-item" data-start-time="381">6:21 - <a class="jump-to-time" href="/videos/play/wwdc2025/262/?time=381" data-start-time="381" data-chapter-end-time="771" data-chapter-lenght="390" data-chapter-index="3">Encode ML networks</a></li>
+																	<li class="chapter-item" data-start-time="771">12:51 - <a class="jump-to-time" href="/videos/play/wwdc2025/262/?time=771" data-start-time="771" data-chapter-end-time="1226" data-chapter-lenght="455" data-chapter-index="4">Embed ML in your shader</a></li>
+																	<li class="chapter-item" data-start-time="1226">20:26 - <a class="jump-to-time" href="/videos/play/wwdc2025/262/?time=1226" data-start-time="1226" data-chapter-end-time="1780" data-chapter-lenght="554" data-chapter-index="5">Debug your ML workloads</a></li>
+																</ul>
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="document"><a href="https://developer.apple.com/documentation/Metal/customizing-a-pytorch-operation" target="_blank">Customizing a PyTorch operation</a></li>
+																																							<li class="guide"><a href="https://developer.apple.com/metal/" target="_blank">Metal Developer Resources</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/MetalPerformanceShaders" target="_blank">Metal Performance Shaders</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2025/262/4/bd3b9963-4a16-4a43-8b3d-e7f17cb31f3c/downloads/wwdc2025-262_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2025/262/4/bd3b9963-4a16-4a43-8b3d-e7f17cb31f3c/downloads/wwdc2025-262_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>WWDC25</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2025/205">Discover Metal 4</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2025/254">Explore Metal 4 games</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2025/211">Go further with Metal 4 games</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2025/294">What’s new in Metal rendering for immersive apps</a>
+										</li>
+																	</ul>
+														<h4>WWDC24</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2024/10218">Accelerate machine learning with Metal</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2024/10160">Train your machine learning and AI models on Apple GPUs</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2025/262/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="6.0">Hi! My name is Preston Provins and I am an engineer on the Metal Framework team </span></span><span class="sentence"><span data-start="11.0">at Apple, and I'll be joined later by my colleague Scott. </span></span><span class="sentence"><span data-start="14.0">I'll share the additions coming to Metal </span></span><span class="sentence"><span data-start="16.0">that combine machine learning and games, </span></span><span class="sentence"><span data-start="19.0">and Scott will introduce the GPU tools additions </span></span><span class="sentence"><span data-start="22.0">designed to enhance your debugging experience for machine learning in Metal 4. </span></span><span class="sentence"><span data-start="27.0">I'm excited to share how to combine Metal 4 </span></span><span class="sentence"><span data-start="30.0">Machine learning and graphics in this session. </span></span><span class="sentence"><span data-start="33.0">If you are interested in what all Metal 4 has to offer, </span></span><span class="sentence"><span data-start="36.0">check out the Metal 4 foundations talk to learn about what else is new to Metal 4. </span></span><span class="sentence"><span data-start="41.0">Machine learning is transforming games and graphics </span></span><span class="sentence"><span data-start="45.0">with techniques like upscaling, asset compression, </span></span><span class="sentence"><span data-start="48.0">animation blending, and neural shading. </span></span><span class="sentence"><span data-start="51.0">These techniques push the frontier of creativity and immersion. </span></span><span class="sentence"><span data-start="56.0">They simulate complex phenomena, enhance visual fidelity, </span></span><span class="sentence"><span data-start="60.0">and streamline the exploration of new styles and effects. </span></span><span class="sentence"><span data-start="64.0">CoreML is fantastic for a wide range of machine learning tasks, </span></span><span class="sentence"><span data-start="69.0">such as segmentation, classification, generative AI and more. </span></span><span class="sentence"><span data-start="74.0">It makes it easy to author machine learning models. </span></span><span class="sentence"><span data-start="78.0">If your application of machine learning requires </span></span><span class="sentence"><span data-start="80.0">tight integration with the GPU timeline, Metal 4 has you covered. </span></span><span class="sentence"><span data-start="85.0">In a typical frame, a game may perform vertex skinning in a compute pass, </span></span><span class="sentence"><span data-start="90.0">rasterize the scene in a render pass, </span></span><span class="sentence"><span data-start="92.0">and apply antialiasing in another compute pass. </span></span><span class="sentence"><span data-start="96.0">Antialiasing is typically done using image-processing techniques </span></span><span class="sentence"><span data-start="100.0">such as temporal anti-aliasing. </span></span><span class="sentence"><span data-start="102.0">Cutting edge techniques replace these traditional </span></span><span class="sentence"><span data-start="105.0">methods with a machine learning network.</p><p></span></span><span class="sentence"><span data-start="108.0">This network upscales the image, </span></span><span class="sentence"><span data-start="111.0">allowing the rest of the rendering to happen at lower resolution, </span></span><span class="sentence"><span data-start="115.0">improving performance.</p><p></span></span><span class="sentence"><span data-start="118.0">It’s also becoming more common to execute tiny neural networks inside a shader. </span></span><span class="sentence"><span data-start="123.0">For example, a traditional fragment shader would sample material textures, </span></span><span class="sentence"><span data-start="127.0">but groundbreaking techniques use small neural networks </span></span><span class="sentence"><span data-start="130.0">to decompress textures on the fly and achieve higher compression ratios.</p><p></span></span><span class="sentence"><span data-start="135.0">This neural rendering technique compresses material sets </span></span><span class="sentence"><span data-start="139.0">to 50% of the block compressed footprint. </span></span><span class="sentence"><span data-start="142.0">In this session, we’ll meet MTLTensors, </span></span><span class="sentence"><span data-start="145.0">Metal 4’s new resource for machine learning workflows. </span></span><span class="sentence"><span data-start="149.0">We’ll dive into the new MTL4MachineLearningCommandEncoder, </span></span><span class="sentence"><span data-start="152.0">which runs entire networks on the GPU timeline </span></span><span class="sentence"><span data-start="155.0">alongside your other draws and dispatches. </span></span><span class="sentence"><span data-start="158.0">We’ll introduce Shader ML, </span></span><span class="sentence"><span data-start="160.0">which lets you embed machine learning operations inside your own shaders. </span></span><span class="sentence"><span data-start="165.0">Finally, we’ll show how you can seamlessly integrate ML into your application </span></span><span class="sentence"><span data-start="170.0">with the Metal Debugger. </span></span><span class="sentence"><span data-start="172.0">You’re already familiar with MTLBuffers and MTLTextures. </span></span><span class="sentence"><span data-start="175.0">This year Metal 4 introduces MTLTensor, </span></span><span class="sentence"><span data-start="178.0">a new resource that lets you apply machine learning to data with unprecedented ease. </span></span><span class="sentence"><span data-start="183.0">The MTLTensor is a fundamental machine learning data type that can be used for compute, </span></span><span class="sentence"><span data-start="188.0">graphics and machine learning contexts. </span></span><span class="sentence"><span data-start="191.0">Machine learning workloads will extensively utilize tensors. </span></span><span class="sentence"><span data-start="194.0">MTL4MachineLearningCommandEncoder uses MTLTensors to represent inputs and outputs, </span></span><span class="sentence"><span data-start="199.0">and Shader ML uses MTLTensors to represent </span></span><span class="sentence"><span data-start="201.0">weights as well as inputs and outputs.</p><p></span></span><span class="sentence"><span data-start="205.0">MTLTensors are multi-dimensional containers for data, </span></span><span class="sentence"><span data-start="208.0">and are described by a rank and number of dimensions for each rank. </span></span><span class="sentence"><span data-start="212.0">MTLTensors can extend well beyond two dimensions, </span></span><span class="sentence"><span data-start="215.0">providing the flexibility to describe any data </span></span><span class="sentence"><span data-start="218.0">layout you need for practical machine learning usage. </span></span><span class="sentence"><span data-start="221.0">MTLTextures, for example, are limited to four channels at most </span></span><span class="sentence"><span data-start="225.0">and have strict limits for the extents that depend on the texture format. </span></span><span class="sentence"><span data-start="229.0">For machine learning, it's common to use data that has more than two dimensions, </span></span><span class="sentence"><span data-start="234.0">such as convolution operations. </span></span><span class="sentence"><span data-start="237.0">Using a flat representation of data like MTLBuffer </span></span><span class="sentence"><span data-start="240.0">would require complicating indexing schemes </span></span><span class="sentence"><span data-start="242.0">for data with multiple dimensions. </span></span><span class="sentence"><span data-start="245.0">Indexing multidimensional data in a MTLTensor is way </span></span><span class="sentence"><span data-start="248.0">simpler because the stride and dimension of each rank </span></span><span class="sentence"><span data-start="252.0">are baked into the MTLTensor object </span></span><span class="sentence"><span data-start="254.0">and automatically used in the indexing calculations. </span></span><span class="sentence"><span data-start="258.0">Let's work through the process of creating a MTLTensor. </span></span><span class="sentence"><span data-start="261.0">The MTLTensor’s rank describes how many axes it has. </span></span><span class="sentence"><span data-start="264.0">This MTLTensor has a rank of two. </span></span><span class="sentence"><span data-start="267.0">It contains rows of columns of data. </span></span><span class="sentence"><span data-start="270.0">The extents of the dimension describes how many data points are along that axis. </span></span><span class="sentence"><span data-start="275.0">The dataType property defines what format of data the MTLTensor is wrapping.</p><p></span></span><span class="sentence"><span data-start="281.0">Usage properties indicate how the MTLTensor will be utilized. </span></span><span class="sentence"><span data-start="285.0">MTLTensorUsageMachineLearning for MTL4MachineLearningCommandEncoder </span></span><span class="sentence"><span data-start="287.0">MTLTensorUsageCompute or MTLTensorUsageRender for usage inside of your shader programs. </span></span><span class="sentence"><span data-start="291.0">It's also possible to combine usages like the usage property for textures. </span></span><span class="sentence"><span data-start="296.0">Those are the important MTLTensor properties that </span></span><span class="sentence"><span data-start="298.0">should be populated on a MTLTensorDescriptor object, </span></span><span class="sentence"><span data-start="301.0">now lets make a MTLTensor in code. </span></span><span class="sentence"><span data-start="303.0">With the descriptor properties filled, </span></span><span class="sentence"><span data-start="306.0">create a new MTLTensor by calling newTensorWithDescriptor:offset:error: on a MTLDevice object. </span></span><span class="sentence"><span data-start="310.0">MTLTensors are created from either a MTLDevice or MTLBuffer object; </span></span><span class="sentence"><span data-start="314.0">however, MTLTensor created from device offer the best performance. </span></span><span class="sentence"><span data-start="318.0">Similar to how MTLTextures can be swizzled, creating a MTLTensor from MTLDevice object </span></span><span class="sentence"><span data-start="322.0">results in an opaque layout that is optimized for reading and writing. </span></span><span class="sentence"><span data-start="327.0">Now, let's focus on creating MTLTensors from a pre-existing MTLBuffer. </span></span><span class="sentence"><span data-start="331.0">Unlike MTLTensors created from a MTLDevice </span></span><span class="sentence"><span data-start="334.0">MTLTensors from MTLBuffer aren't assumed to be tightly packed, </span></span><span class="sentence"><span data-start="337.0">so you need to specify its strides. </span></span><span class="sentence"><span data-start="339.0">The innermost stride, should always be one.</p><p></span></span><span class="sentence"><span data-start="344.0">The second stride indicates how many elements are </span></span><span class="sentence"><span data-start="346.0">jumped over when the row index is incremented.</p><p></span></span><span class="sentence"><span data-start="350.0">It's possible the source MTLBuffer contains padding, </span></span><span class="sentence"><span data-start="354.0">such as unused columns at the end of the row. </span></span><span class="sentence"><span data-start="357.0">Padding needs to be accounted so the MTLTensor wraps the appropriate elements.</p><p></span></span><span class="sentence"><span data-start="362.0">To create a MTLTensor from underlying buffer, </span></span><span class="sentence"><span data-start="364.0">set the dataType and usage properties like you would for a device-allocated tensor. </span></span><span class="sentence"><span data-start="369.0">Then fill out the strides property of the MTLTensorDescriptor </span></span><span class="sentence"><span data-start="373.0">so the resulting MTLTensor will appropriately wrap the contents of the MTLBuffer. </span></span><span class="sentence"><span data-start="377.0">Finally, use the newTensorWithDescriptor:offset:error: on the source MTLBuffer. </span></span><span class="sentence"><span data-start="381.0">Now that we know how to allocate and create MTLTensors, </span></span><span class="sentence"><span data-start="384.0">let's dive into the new machine learning encoder </span></span><span class="sentence"><span data-start="387.0">to add ML work to the GPU Timeline. </span></span><span class="sentence"><span data-start="390.0">Metal 4 enables compute </span></span><span class="sentence"><span data-start="392.0">and render commands to be easily added to the GPU timeline. </span></span><span class="sentence"><span data-start="395.0">with the MTL4ComputeCommandEncoder </span></span><span class="sentence"><span data-start="398.0">and MTL4RenderCommandEncoder, respectively. </span></span><span class="sentence"><span data-start="402.0">This year we're taking unification even further </span></span><span class="sentence"><span data-start="405.0">by adding machine learning work to the GPU Timeline.</p><p></span></span><span class="sentence"><span data-start="409.0">The MTL4MachineLearningCommandEncoder enables full models to run alongside, </span></span><span class="sentence"><span data-start="414.0">and synchronize, with other Metal commands on the GPU </span></span><span class="sentence"><span data-start="418.0">and ensures seamless integration with other MTLCommands. </span></span><span class="sentence"><span data-start="421.0">It's a new encoder for encoding machine learning commands, </span></span><span class="sentence"><span data-start="425.0">it has an interface similar to the compute and render encoders. </span></span><span class="sentence"><span data-start="428.0">The Metal 4 synchronization primitives </span></span><span class="sentence"><span data-start="431.0">also operate with machine learning commands, </span></span><span class="sentence"><span data-start="433.0">just like with compute and render. </span></span><span class="sentence"><span data-start="436.0">Synchronization enables control over work orchestration </span></span><span class="sentence"><span data-start="439.0">and facilitate parallelization to maintain high performance.</p><p></span></span><span class="sentence"><span data-start="444.0">The MTL4MachineLearningCommandEncoder creation workflow can be separated into two parts: </span></span><span class="sentence"><span data-start="448.0">offline and runtime. </span></span><span class="sentence"><span data-start="451.0">The offline portion of the workflow takes place prior to application launch </span></span><span class="sentence"><span data-start="455.0">and the runtime portion will happen during the application life time, </span></span><span class="sentence"><span data-start="458.0">such as in the middle of a frame. </span></span><span class="sentence"><span data-start="460.0">Let's start with the offline portion of the workflow, </span></span><span class="sentence"><span data-start="463.0">creating a MTLPackage.</p><p></span></span><span class="sentence"><span data-start="465.0">A MTLPackage is a container for one or more </span></span><span class="sentence"><span data-start="468.0">functions that each represent an ML network, </span></span><span class="sentence"><span data-start="471.0">that you can use in Metal to execute machine learning work. </span></span><span class="sentence"><span data-start="474.0">This format is optimized for loading and execution with Metal.</p><p></span></span><span class="sentence"><span data-start="479.0">To create a MTLPackage, you first need to have a CoreML package. </span></span><span class="sentence"><span data-start="483.0">Here we use CoreML converter to convert from </span></span><span class="sentence"><span data-start="486.0">the ML framework the network was authored in, </span></span><span class="sentence"><span data-start="488.0">such as PyTorch or Tensorflow, </span></span><span class="sentence"><span data-start="490.0">into a CoreML Package.</p><p></span></span><span class="sentence"><span data-start="493.0">Here is an example of exporting a PyTorch model </span></span><span class="sentence"><span data-start="496.0">using the CoreML Tools library in Python. </span></span><span class="sentence"><span data-start="499.0">Simply import the tools </span></span><span class="sentence"><span data-start="501.0">and run convert on the model to generate an export. </span></span><span class="sentence"><span data-start="504.0">Finally, save that export as an ML package. </span></span><span class="sentence"><span data-start="509.0">There is one thing I would like to highlight here: </span></span><span class="sentence"><span data-start="511.0">not every CoreML package is an ML program </span></span><span class="sentence"><span data-start="514.0">and only ML programs are supported. </span></span><span class="sentence"><span data-start="516.0">If the CoreML package was exported an older OS </span></span><span class="sentence"><span data-start="520.0">checkout this article to learn more on exporting those CoreML model files </span></span><span class="sentence"><span data-start="524.0">as an ML package. </span></span><span class="sentence"><span data-start="526.0">With the CoreML package created, </span></span><span class="sentence"><span data-start="529.0">it is as simple as running the metal-package-builder </span></span><span class="sentence"><span data-start="531.0">command line on the saved model to produce a MTLPackage. </span></span><span class="sentence"><span data-start="535.0">This converts the CoreML package into a format </span></span><span class="sentence"><span data-start="538.0">that can be efficiently loaded at runtime. </span></span><span class="sentence"><span data-start="541.0">So, that's it for creating a MTLPackage. </span></span><span class="sentence"><span data-start="543.0">The offline portion of the workflow is complete </span></span><span class="sentence"><span data-start="545.0">and the rest is carried out at run-time.</p><p></span></span><span class="sentence"><span data-start="548.0">To compile the network, </span></span><span class="sentence"><span data-start="550.0">first open the MTLPackage as an MTLLibrary. </span></span><span class="sentence"><span data-start="554.0">Create a function descriptor using the name of the </span></span><span class="sentence"><span data-start="556.0">function that represent the network in the package. </span></span><span class="sentence"><span data-start="559.0">In this case, the main function.</p><p></span></span><span class="sentence"><span data-start="562.0">To compile the network, create a MTL4MachineLearningPipelineState. </span></span><span class="sentence"><span data-start="566.0">This is done using a MTL4MachineLearningPipelineStateDescriptor </span></span><span class="sentence"><span data-start="569.0">with the function descriptor. </span></span><span class="sentence"><span data-start="571.0">If the network has dynamic inputs, specify the </span></span><span class="sentence"><span data-start="574.0">size of each input on the MTL4MachineLearningPipelineStateDescriptor.</p><p></span></span><span class="sentence"><span data-start="577.0">Compile the network for the specific device by creating </span></span><span class="sentence"><span data-start="580.0">the MTL4MachineLearningPipelineState with the MTL4MachineLearningPipelineStateDescriptor.</p><p></span></span><span class="sentence"><span data-start="584.0">That is how an MTL4MachineLearningPipelineState object is created, </span></span><span class="sentence"><span data-start="587.0">Now the next step is creating the MTL4MachineLearningCommandEncoder </span></span><span class="sentence"><span data-start="590.0">and encoding work.</p><p></span></span><span class="sentence"><span data-start="593.0">Let's take a deeper look </span></span><span class="sentence"><span data-start="594.0">at using the MTL4MachineLearningCommandEncoder object </span></span><span class="sentence"><span data-start="596.0">to dispatching work on the GPU timeline.</p><p></span></span><span class="sentence"><span data-start="599.0">Simply create the MTL4MachineLearningCommandEncoder object, just like </span></span><span class="sentence"><span data-start="602.0">creating and encoder for compute or render. </span></span><span class="sentence"><span data-start="604.0">Set the created the MTL4MachineLearningPipelineState object, </span></span><span class="sentence"><span data-start="607.0">and bind inputs and outputs being used. </span></span><span class="sentence"><span data-start="610.0">Finally, dispatch the work using the dispatchNetworkWithIntermediatesHeap method.</p><p></span></span><span class="sentence"><span data-start="617.0">The machine learning encoder uses the heap </span></span><span class="sentence"><span data-start="619.0">to store intermediate data between operations, </span></span><span class="sentence"><span data-start="622.0">instead of creating and releasing buffers </span></span><span class="sentence"><span data-start="624.0">it enables the reuse of resources for different dispatches.</p><p></span></span><span class="sentence"><span data-start="629.0">To create this MTLHeap, </span></span><span class="sentence"><span data-start="630.0">create a MTLHeapDescriptor and </span></span><span class="sentence"><span data-start="632.0">set the type property to MTLHeapTypePlacement </span></span><span class="sentence"><span data-start="636.0">You can get the minimum heap size for the network </span></span><span class="sentence"><span data-start="638.0">from querying the intermediateHeapSize of the pipeline, </span></span><span class="sentence"><span data-start="642.0">set the size property of the heap to be greater than or equal to that.</p><p></span></span><span class="sentence"><span data-start="647.0">After encoding your network dispatches, </span></span><span class="sentence"><span data-start="649.0">end encoding and submit your commands to run them on the GPU timeline.</p><p></span></span><span class="sentence"><span data-start="655.0">As previously mentioned, Metal4 synchronization primitives </span></span><span class="sentence"><span data-start="659.0">also operate with machine learning commands, </span></span><span class="sentence"><span data-start="662.0">just like with compute and render.</p><p></span></span><span class="sentence"><span data-start="664.0">Work that doesn't depend on machine learning output </span></span><span class="sentence"><span data-start="667.0">can happen in tandem if synchronized correctly.</p><p></span></span><span class="sentence"><span data-start="670.0">Only the work consuming the network output needs to </span></span><span class="sentence"><span data-start="673.0">wait for the schedule machine learning work to conclude.</p><p></span></span><span class="sentence"><span data-start="677.0">To synchronize MTL4MachineLearningCommandEncoder dispatches, </span></span><span class="sentence"><span data-start="680.0">you can use standard Metal 4 synchronization primitives such as MTLBarriers and MTLFences. </span></span><span class="sentence"><span data-start="685.0">The new MTLStageMachineLearning is used to identify ML workloads in barriers. </span></span><span class="sentence"><span data-start="690.0">For example, to make your rendering work wait on outputs produced by a network, </span></span><span class="sentence"><span data-start="695.0">you could use a barrier between the appropriate </span></span><span class="sentence"><span data-start="698.0">render stage and the machine learning stage. </span></span><span class="sentence"><span data-start="700.0">Let's look at MTL4MachineLearningCommandEncoder in action - </span></span><span class="sentence"><span data-start="703.0">in this example, MTL4MachineLearningCommandEncoder is used to dispatch a fully convolutional network </span></span><span class="sentence"><span data-start="707.0">to predict occlusion values per pixel. </span></span><span class="sentence"><span data-start="710.0">Evaluating this requires careful synchronization. </span></span><span class="sentence"><span data-start="714.0">The depth buffer and view space normals are </span></span><span class="sentence"><span data-start="716.0">populated prior to launching the ML workload. </span></span><span class="sentence"><span data-start="719.0">While the network is processing the data, </span></span><span class="sentence"><span data-start="721.0">the renderer dispatches other render related tasks in parallel </span></span><span class="sentence"><span data-start="725.0">and waits for the neural results before compositing the final frame. </span></span><span class="sentence"><span data-start="730.0">MTL4MachineLearningCommandEncoder isn't limited to just processing full frame information for games, </span></span><span class="sentence"><span data-start="734.0">you can use it for any network that fits into a real time budget </span></span><span class="sentence"><span data-start="738.0">and leverage Metal 4 synchronization primitives </span></span><span class="sentence"><span data-start="740.0">to however best suites your integration needs. </span></span><span class="sentence"><span data-start="744.0">That's how Metal 4’s MTL4MachineLearningCommandEncoder makes it easy </span></span><span class="sentence"><span data-start="747.0">to run large machine learning workloads on the GPU timeline. </span></span><span class="sentence"><span data-start="750.0">To summarize: </span></span><span class="sentence"><span data-start="752.0">Machine learning is joining compute and render in Metal 4 through the MTL4MachineLearningCommandEncoder. </span></span><span class="sentence"><span data-start="757.0">MTL4MachineLearningCommandEncoder enables entire networks to run on the GPU timeline. </span></span><span class="sentence"><span data-start="761.0">Resources are shareable with other GPU commands and </span></span><span class="sentence"><span data-start="764.0">the robust set of Metal 4 synchronization primitives </span></span><span class="sentence"><span data-start="767.0">enable high performance machine learning capabilities. </span></span><span class="sentence"><span data-start="771.0">Metal 4 also introduces Shader ML </span></span><span class="sentence"><span data-start="774.0">for embedding smaller machine learning operations </span></span><span class="sentence"><span data-start="777.0">inside your existing kernels and shaders. </span></span><span class="sentence"><span data-start="780.0">Cutting-edge games are adopting machine learning </span></span><span class="sentence"><span data-start="783.0">to replace traditional rendering algorithms. </span></span><span class="sentence"><span data-start="785.0">ML based techniques can offer solutions for global illumination, </span></span><span class="sentence"><span data-start="789.0">material shading, geometry compression, </span></span><span class="sentence"><span data-start="792.0">material compression and more. </span></span><span class="sentence"><span data-start="795.0">These techniques can often improve performance or decrease memory footprint. </span></span><span class="sentence"><span data-start="800.0">As a motivating example, let’s consider neural material compression - </span></span><span class="sentence"><span data-start="804.0">a technique that enables up to 50% compression </span></span><span class="sentence"><span data-start="807.0">when compared to block compressed formats.</p><p></span></span><span class="sentence"><span data-start="810.0">With traditional materials, you sample material </span></span><span class="sentence"><span data-start="813.0">textures, such as albedo and normal maps. </span></span><span class="sentence"><span data-start="815.0">Then you use the sampled values to perform shading.</p><p></span></span><span class="sentence"><span data-start="820.0">With neural material compression, you’ll sample latent texture data, </span></span><span class="sentence"><span data-start="824.0">perform inference using the sampled values, </span></span><span class="sentence"><span data-start="827.0">and use the network’s output to perform shading.</p><p></span></span><span class="sentence"><span data-start="831.0">Splitting each step into it's own pipeline is inefficient </span></span><span class="sentence"><span data-start="834.0">since each step needs to sync tensors to device memory, </span></span><span class="sentence"><span data-start="838.0">operate and sync outputs back for later operations.</p><p></span></span><span class="sentence"><span data-start="843.0">To get the best performance, your app should </span></span><span class="sentence"><span data-start="846.0">combine these steps into a single shader dispatch. </span></span><span class="sentence"><span data-start="849.0">With Shader ML, Metal enables you to run your ML network </span></span><span class="sentence"><span data-start="852.0">directly within your fragment shader, </span></span><span class="sentence"><span data-start="855.0">without having to go through device memory between steps. </span></span><span class="sentence"><span data-start="858.0">You can initialize input tensors, run your network, </span></span><span class="sentence"><span data-start="861.0">and shade only the necessary pixels each frame. </span></span><span class="sentence"><span data-start="864.0">That improves your runtime memory footprint and your game’s disk space.</p><p></span></span><span class="sentence"><span data-start="869.0">Lets take a look at neural material evaluation in greater detail.</p><p></span></span><span class="sentence"><span data-start="874.0">Initializing input MTLTensors can be split into two parts, </span></span><span class="sentence"><span data-start="878.0">loading the networks weights and building the input feature MTLTensor. </span></span><span class="sentence"><span data-start="882.0">The input feature MTLTensor is made by sampling bound </span></span><span class="sentence"><span data-start="885.0">textures with a UV coordinate for the fragment.</p><p></span></span><span class="sentence"><span data-start="890.0">Inference is where the input feature MTLTensor </span></span><span class="sentence"><span data-start="892.0">is transformed by learned weight matrices </span></span><span class="sentence"><span data-start="895.0">to extract features, compute activations, </span></span><span class="sentence"><span data-start="897.0">and propagate information through layers. </span></span><span class="sentence"><span data-start="900.0">This evaluation is repeated for multiple layers </span></span><span class="sentence"><span data-start="903.0">and the result is a decompressed material. </span></span><span class="sentence"><span data-start="906.0">Finally, the decompressed materials are used </span></span><span class="sentence"><span data-start="908.0">for the shading calculations of the fragment.</p><p></span></span><span class="sentence"><span data-start="912.0">Let's see how to initialize our input MTLTensors with Shader ML. </span></span><span class="sentence"><span data-start="917.0">First, let’s declare a fragment shader that will utilize Shader ML </span></span><span class="sentence"><span data-start="921.0">and pass in network weights. </span></span><span class="sentence"><span data-start="923.0">Start by including the new metal_tensor header. </span></span><span class="sentence"><span data-start="926.0">We’ll use the MTLTensor type to access the network weights. </span></span><span class="sentence"><span data-start="930.0">MTLTensors are bound to the shader using buffer binding slots. </span></span><span class="sentence"><span data-start="934.0">It's also possible to pass in MTLTensors </span></span><span class="sentence"><span data-start="936.0">using argument buffers as well. </span></span><span class="sentence"><span data-start="939.0">The MTLTensor type is templated. </span></span><span class="sentence"><span data-start="941.0">The first template argument is the MTLTensor’s dataType. </span></span><span class="sentence"><span data-start="944.0">These MTLTensors were created in device memory </span></span><span class="sentence"><span data-start="947.0">so we use the device address space qualifier. </span></span><span class="sentence"><span data-start="950.0">The second argument represents the MTLTensor's dimensions </span></span><span class="sentence"><span data-start="953.0">and the type to be used for the indexing into the MTLTensor. </span></span><span class="sentence"><span data-start="957.0">Here, we’re using dextents to define a rank two tensor with dynamic extents. </span></span><span class="sentence"><span data-start="963.0">With that, our fragment shader is set up. </span></span><span class="sentence"><span data-start="965.0">Let’s implement the neural material compression algorithm.</p><p></span></span><span class="sentence"><span data-start="968.0">With the weights of the network passed in, we can create </span></span><span class="sentence"><span data-start="972.0">the input MTLTensor by sampling four latent textures. </span></span><span class="sentence"><span data-start="975.0">MTLTensor are not just a resource that can be bound: </span></span><span class="sentence"><span data-start="977.0">you also can create inline MTLTensor directly within your shaders! </span></span><span class="sentence"><span data-start="982.0">Create a MTLTensor wrapping the sampled values, </span></span><span class="sentence"><span data-start="984.0">and use it for the evaluation of the network. </span></span><span class="sentence"><span data-start="987.0">Inline MTLTensors are assumed to be tightly packed, </span></span><span class="sentence"><span data-start="990.0">so there is no need to pass strides at creation.</p><p></span></span><span class="sentence"><span data-start="994.0">With that, initializing the input MTLTensors is complete </span></span><span class="sentence"><span data-start="996.0">and we are all setup to infer values from the neural network. </span></span><span class="sentence"><span data-start="1000.0">Evaluation transforms inputs using learned parameters which are then activated. </span></span><span class="sentence"><span data-start="1005.0">The activations are passed to subsequent layers, </span></span><span class="sentence"><span data-start="1008.0">the final layer's activations form the decompressed material.</p><p></span></span><span class="sentence"><span data-start="1013.0">This year, Metal introduces Metal Performance Primitives </span></span><span class="sentence"><span data-start="1017.0">to make MTLTensor operations accessible in the shading language. </span></span><span class="sentence"><span data-start="1021.0">This library is a set of high performance APIs </span></span><span class="sentence"><span data-start="1024.0">that enable performance portable solutions on MTLTensors. </span></span><span class="sentence"><span data-start="1028.0">It provides matrix multiplication and convolution operations.</p><p></span></span><span class="sentence"><span data-start="1032.0">Matrix multiplication is at the heart of neural network evaluation. </span></span><span class="sentence"><span data-start="1037.0">We'll use the matmul2d implementation provided by Metal Performance Primitives </span></span><span class="sentence"><span data-start="1041.0">to implement a performance portable network evaluation routine. </span></span><span class="sentence"><span data-start="1045.0">To get started include the new MetalPerformancePrimitives </span></span><span class="sentence"><span data-start="1047.0">header inside your Metal shader </span></span><span class="sentence"><span data-start="1051.0">The parameters of your matrix multiplication are </span></span><span class="sentence"><span data-start="1054.0">configured using the matmul2d_descriptor object. </span></span><span class="sentence"><span data-start="1057.0">The first set of template parameters specify </span></span><span class="sentence"><span data-start="1059.0">the problem size of the matrix multiplication. </span></span><span class="sentence"><span data-start="1062.0">The next set of template parameters control </span></span><span class="sentence"><span data-start="1064.0">whether the inputs to the matrix multiplication </span></span><span class="sentence"><span data-start="1067.0">need to be transposed when performing the operation. </span></span><span class="sentence"><span data-start="1070.0">And the last template parameter controls your precision requirements.</p><p></span></span><span class="sentence"><span data-start="1075.0">In addition to the descriptor, the matmul2d operation must be specialized </span></span><span class="sentence"><span data-start="1079.0">with the number of threads that will be participating in the operation. </span></span><span class="sentence"><span data-start="1083.0">Here, since we are within a fragment shader, we’ll use execution_thread </span></span><span class="sentence"><span data-start="1087.0">to indicate that the full matrix multiplication will be performed by this thread. </span></span><span class="sentence"><span data-start="1092.0">Then, run the matrix multiplication with that configuration.</p><p></span></span><span class="sentence"><span data-start="1097.0">Finally, activate each element of the result of our matrix multiplication </span></span><span class="sentence"><span data-start="1102.0">using the ReLU activation function. </span></span><span class="sentence"><span data-start="1105.0">This process is repeated for the second layer to </span></span><span class="sentence"><span data-start="1107.0">fully evaluate our network right in our shader. </span></span><span class="sentence"><span data-start="1111.0">After evaluation is complete, </span></span><span class="sentence"><span data-start="1113.0">the decompressed materials are available to be used for shading.</p><p></span></span><span class="sentence"><span data-start="1118.0">The output MTLTensor holds channel information </span></span><span class="sentence"><span data-start="1121.0">which can then be used like any other value sampled from a texture. </span></span><span class="sentence"><span data-start="1125.0">Here’s a realtime demo of neural material </span></span><span class="sentence"><span data-start="1128.0">compression compared to traditional materials. </span></span><span class="sentence"><span data-start="1130.0">There’s no perceived quality loss from using </span></span><span class="sentence"><span data-start="1133.0">neural materials, especially when shaded. </span></span><span class="sentence"><span data-start="1135.0">Here’s the base color in isolation. </span></span><span class="sentence"><span data-start="1138.0">It’s still very difficult to notice any differences </span></span><span class="sentence"><span data-start="1141.0">between neural materials and traditional ones, </span></span><span class="sentence"><span data-start="1143.0">and yet neural materials use half the memory and take up half the disk space.</p><p></span></span><span class="sentence"><span data-start="1150.0">MTLTensor operations aren’t exclusive to just fragment shaders. </span></span><span class="sentence"><span data-start="1154.0">They can be used inside of all functions and all shader stages. </span></span><span class="sentence"><span data-start="1158.0">If an entire simdgroup or threadgroup </span></span><span class="sentence"><span data-start="1161.0">will be doing the same operations on the same data, </span></span><span class="sentence"><span data-start="1163.0">you can leverage the hardware to your advantage by choosing a larger execution group. </span></span><span class="sentence"><span data-start="1168.0">But if your MTLTensor operations are divergent with respect to data </span></span><span class="sentence"><span data-start="1172.0">or exhibit non-uniform control flow at the MTLTensor operation call site, </span></span><span class="sentence"><span data-start="1176.0">you must use a single thread execution group. </span></span><span class="sentence"><span data-start="1179.0">Other execution schemes assume there is no divergence </span></span><span class="sentence"><span data-start="1183.0">and uniform control flow for the execution group.</p><p></span></span><span class="sentence"><span data-start="1186.0">To summarize, you can now perform ML operations like </span></span><span class="sentence"><span data-start="1190.0">matrix multiplication and convolution in your own shaders </span></span><span class="sentence"><span data-start="1194.0">Shader ML makes it easy to perform multiple ML operations in a single shader. </span></span><span class="sentence"><span data-start="1199.0">This is cache-friendly, requires less dispatches, </span></span><span class="sentence"><span data-start="1202.0">and uses less memory bandwidth, </span></span><span class="sentence"><span data-start="1204.0">especially when using smaller networks. </span></span><span class="sentence"><span data-start="1207.0">And Shader ML gives you the fine-grained </span></span><span class="sentence"><span data-start="1210.0">control you need to create custom operations. </span></span><span class="sentence"><span data-start="1213.0">It’s never been easier to implement cutting-edge ML techniques in your Metal apps. </span></span><span class="sentence"><span data-start="1218.0">And thats how you can use Shader ML to embed </span></span><span class="sentence"><span data-start="1220.0">neural networks into your shader program. </span></span><span class="sentence"><span data-start="1223.0">Now, I'll turn things over to my colleague Scott </span></span><span class="sentence"><span data-start="1225.0">to show how Metal 4's new debug tools make </span></span><span class="sentence"><span data-start="1228.0">debugging machine learning workloads a breeze. </span></span><span class="sentence"><span data-start="1231.0">Hi everyone, I'm Scott Moyers and I'm a software engineer on the GPU Tools team.</p><p></span></span><span class="sentence"><span data-start="1236.0">Earlier, Preston showed you an application that uses </span></span><span class="sentence"><span data-start="1239.0">machine learning to calculate ambient occlusion. </span></span><span class="sentence"><span data-start="1242.0">The app encodes a machine learning network </span></span><span class="sentence"><span data-start="1245.0">directly into its Metal rendering pipeline.</p><p></span></span><span class="sentence"><span data-start="1248.0">While helping develop this app, I hit an issue </span></span><span class="sentence"><span data-start="1250.0">where the output had some severe artifacts. </span></span><span class="sentence"><span data-start="1253.0">Let me enable just the ambient occlusion pass to highlight the problem I had.</p><p></span></span><span class="sentence"><span data-start="1258.0">There should be shadows in the corners of objects, </span></span><span class="sentence"><span data-start="1261.0">but instead there's lots of noise and the structure of the scene is barely visible.</p><p></span></span><span class="sentence"><span data-start="1266.0">I’ll show you how I used the new tools to find and fix this issue. </span></span><span class="sentence"><span data-start="1270.0">First let’s capture a GPU trace of the app in Xcode. </span></span><span class="sentence"><span data-start="1273.0">To do that I’ll click on the Metal icon at the bottom of the screen, </span></span><span class="sentence"><span data-start="1277.0">then the capture button.</p><p></span></span><span class="sentence"><span data-start="1282.0">Once the capture completes I can find my captured frame available in the summary.</p><p></span></span><span class="sentence"><span data-start="1288.0">The debug navigator on the left provides the list of </span></span><span class="sentence"><span data-start="1290.0">commands that the application used to construct the frame.</p><p></span></span><span class="sentence"><span data-start="1295.0">For instance, the offscreen command buffer contains many encoders </span></span><span class="sentence"><span data-start="1299.0">including the G-buffer pass. </span></span><span class="sentence"><span data-start="1301.0">And the next command buffer contains my MTL4MachineLearningCommandEncoder. </span></span><span class="sentence"><span data-start="1306.0">Using Metal 4 allowed me to have fine grained control over synchronization, </span></span><span class="sentence"><span data-start="1310.0">and whilst I was careful about setting up </span></span><span class="sentence"><span data-start="1313.0">barriers and events between dependent passes, </span></span><span class="sentence"><span data-start="1315.0">I wondered if a synchronization problem could be causing these issues. </span></span><span class="sentence"><span data-start="1319.0">To check this, I turned to the Dependency Viewer, </span></span><span class="sentence"><span data-start="1322.0">which is a useful tool to get an overview of the structure of your Metal application. </span></span><span class="sentence"><span data-start="1326.0">I’ll click on the Dependencies icon at the top left.</p><p></span></span><span class="sentence"><span data-start="1332.0">With this interface, I can see all of the application’s commands </span></span><span class="sentence"><span data-start="1335.0">along with any synchronization primitives such as barriers and events. </span></span><span class="sentence"><span data-start="1339.0">Zooming into a command encoder reveals even more detail. </span></span><span class="sentence"><span data-start="1344.0">There’s the completion of my first command buffer.</p><p></span></span><span class="sentence"><span data-start="1350.0">The command below it copies the normals into a MTLTensor. </span></span><span class="sentence"><span data-start="1354.0">Then there’s a barrier </span></span><span class="sentence"><span data-start="1356.0">followed by a MTL4MachineLearningCommandEncoder. </span></span><span class="sentence"><span data-start="1359.0">I’ll zoom back out so I can review the overall structure. </span></span><span class="sentence"><span data-start="1362.0">My new ambient occlusion pass is in the command buffer on the right. </span></span><span class="sentence"><span data-start="1366.0">Before I added this pass the application was working fine, </span></span><span class="sentence"><span data-start="1370.0">so I can assume the dependencies within the </span></span><span class="sentence"><span data-start="1372.0">top and bottom command buffer are correct.</p><p></span></span><span class="sentence"><span data-start="1375.0">I’ll inspect the new command buffer containing the MTL4MachineLearningCommandEncoder.</p><p></span></span><span class="sentence"><span data-start="1382.0">Before the command buffer can start there’s a wait for a shared event signal.</p><p></span></span><span class="sentence"><span data-start="1387.0">Then at the end of the command buffer there’s a signal to unblock the next one. </span></span><span class="sentence"><span data-start="1392.0">So there can’t be any other commands running in parallel with this command buffer. </span></span><span class="sentence"><span data-start="1396.0">And within the command buffer there’s barriers between each encoder </span></span><span class="sentence"><span data-start="1401.0">ensuring that each command executes one after the other. </span></span><span class="sentence"><span data-start="1405.0">I was fairly confident at this stage that there weren’t </span></span><span class="sentence"><span data-start="1408.0">any synchronization issues, at least within this frame. </span></span><span class="sentence"><span data-start="1411.0">With that ruled out, I decided to check the MTL4MachineLearningCommandEncoder directly. </span></span><span class="sentence"><span data-start="1415.0">Clicking on the dispatch call for the ambient </span></span><span class="sentence"><span data-start="1417.0">occlusion network takes me to its bound resources.</p><p></span></span><span class="sentence"><span data-start="1421.0">On the right the assistant editor is displaying the output MTLTensor. </span></span><span class="sentence"><span data-start="1425.0">I can see it has the same artifacts as the running application, </span></span><span class="sentence"><span data-start="1428.0">so clearly it’s not correct. </span></span><span class="sentence"><span data-start="1431.0">I’ll double click the input MTLTensor to display it next to the output. </span></span><span class="sentence"><span data-start="1434.0">The input has what I would expect for view space normals; </span></span><span class="sentence"><span data-start="1438.0">the objects facing a different direction do have different component intensities. </span></span><span class="sentence"><span data-start="1442.0">So the problem must be inside my machine learning network. </span></span><span class="sentence"><span data-start="1446.0">Let’s go back to our bound resources view </span></span><span class="sentence"><span data-start="1450.0">and this time I’ll double click Network to open it in the new ML Network Debugger. </span></span><span class="sentence"><span data-start="1455.0">This tool is essential for understanding what's happening inside the model.</p><p></span></span><span class="sentence"><span data-start="1461.0">This graph represents the structure of my ambient occlusion network. </span></span><span class="sentence"><span data-start="1465.0">I wrote it in PyTorch, </span></span><span class="sentence"><span data-start="1467.0">and in my target's build phases I do what Preston suggested earlier, </span></span><span class="sentence"><span data-start="1470.0">I export it as a CoreML package, then convert to an MTLPackage. </span></span><span class="sentence"><span data-start="1475.0">The boxes are the operations </span></span><span class="sentence"><span data-start="1477.0">and the connections show the data flow through the model from left to right. </span></span><span class="sentence"><span data-start="1481.0">I wanted to find out which operation was responsible for introducing the artifacts. </span></span><span class="sentence"><span data-start="1486.0">I knew the final output was bad </span></span><span class="sentence"><span data-start="1488.0">and that the input was good, </span></span><span class="sentence"><span data-start="1490.0">so I decided to bisect the graph to narrow it down. </span></span><span class="sentence"><span data-start="1493.0">Let’s pick an operation roughly in the middle.</p><p></span></span><span class="sentence"><span data-start="1498.0">Selecting an operation shows its description on the right, </span></span><span class="sentence"><span data-start="1501.0">along with its attributes, inputs, and outputs. </span></span><span class="sentence"><span data-start="1505.0">What’s more is that I am able to inspect the </span></span><span class="sentence"><span data-start="1507.0">intermediate MTLTensor data that any operation outputs. </span></span><span class="sentence"><span data-start="1510.0">I’ll click on the preview to open it in the MTLTensor viewer.</p><p></span></span><span class="sentence"><span data-start="1515.0">I can see the artifacts are already present here, </span></span><span class="sentence"><span data-start="1518.0">so I’ll check an earlier operation.</p><p></span></span><span class="sentence"><span data-start="1527.0">This operation also has artifacts in the output. </span></span><span class="sentence"><span data-start="1531.0">Let’s inspect its input.</p><p></span></span><span class="sentence"><span data-start="1539.0">This MTLTensor however appears to be highlighting edges in the scene, </span></span><span class="sentence"><span data-start="1542.0">which is expected, </span></span><span class="sentence"><span data-start="1544.0">the input to our network is the edges extracted from our depth buffer. </span></span><span class="sentence"><span data-start="1548.0">So something must be going wrong within this region of the network.</p><p></span></span><span class="sentence"><span data-start="1558.0">This stitched region can be expanded by clicking </span></span><span class="sentence"><span data-start="1560.0">on the arrows in the top left of the operation.</p><p></span></span><span class="sentence"><span data-start="1564.0">From the order and types of these operations, </span></span><span class="sentence"><span data-start="1567.0">I recognize this as my SignedSmoothstep function. </span></span><span class="sentence"><span data-start="1570.0">It first takes the absolute value of the input. </span></span><span class="sentence"><span data-start="1573.0">Then clamps the value between 0 and 1. </span></span><span class="sentence"><span data-start="1576.0">But then it’s raising the result to the power of itself, </span></span><span class="sentence"><span data-start="1580.0">which doesn’t seem right to me, </span></span><span class="sentence"><span data-start="1582.0">I don’t remember there being a power operation in the SignedSmoothstep function. </span></span><span class="sentence"><span data-start="1586.0">Let’s jump into the Python code to find out what's going on. </span></span><span class="sentence"><span data-start="1589.0">I’ll stop the debug session and go back to the source code.</p><p></span></span><span class="sentence"><span data-start="1595.0">The model I'm running is in this class called LightUNet. </span></span><span class="sentence"><span data-start="1600.0">I’ll navigate to its forward propagation function to check it's doing what I expect.</p><p></span></span><span class="sentence"><span data-start="1606.0">The first custom operation it's performing is SignedSmoothstep, </span></span><span class="sentence"><span data-start="1610.0">which is the stitched region I saw in the ML network debugger. </span></span><span class="sentence"><span data-start="1614.0">I’ll jump to its forward propagation function.</p><p></span></span><span class="sentence"><span data-start="1621.0">This should be a straight forward smoothstep </span></span><span class="sentence"><span data-start="1623.0">operation where I maintain the sign of the input. </span></span><span class="sentence"><span data-start="1626.0">But, on this line </span></span><span class="sentence"><span data-start="1628.0">I can see the bug, </span></span><span class="sentence"><span data-start="1629.0">I typed too many asterisks making my multiply a power operator. </span></span><span class="sentence"><span data-start="1634.0">Let's delete that extra one and try running it again.</p><p></span></span><span class="sentence"><span data-start="1641.0">And there you have it, a working implementation of neural </span></span><span class="sentence"><span data-start="1644.0">ambient occlusion using Metal 4’s built in MTL4MachineLearningCommandEncoder.</p><p></span></span><span class="sentence"><span data-start="1654.0">In this demo I showed you how I used the Metal Debugger </span></span><span class="sentence"><span data-start="1657.0">to debug a Metal 4 machine learning application. </span></span><span class="sentence"><span data-start="1660.0">First the dependency viewer helped me validate synchronization. </span></span><span class="sentence"><span data-start="1664.0">After that I inspected the inputs and outputs </span></span><span class="sentence"><span data-start="1667.0">of the network using the MTLTensor viewer, </span></span><span class="sentence"><span data-start="1669.0">this verified the problem was inside the network.</p><p></span></span><span class="sentence"><span data-start="1673.0">Finally I used the ML network debugger to step through </span></span><span class="sentence"><span data-start="1676.0">the operations in the network and pinpoint the issue.</p><p></span></span><span class="sentence"><span data-start="1680.0">These tools are part of a larger family of tools </span></span><span class="sentence"><span data-start="1683.0">available for debugging and optimizing Metal apps. </span></span><span class="sentence"><span data-start="1687.0">Now let’s recap what we covered today. </span></span><span class="sentence"><span data-start="1690.0">Metal 4 introduces MTLTensor, </span></span><span class="sentence"><span data-start="1693.0">a new multi-dimensional resource designed specifically for machine learning data. </span></span><span class="sentence"><span data-start="1697.0">MTLTensors provide flexibility for complex data layouts beyond two dimensions, </span></span><span class="sentence"><span data-start="1702.0">and with baked-in stride and dimension information, greatly simplifies indexing. </span></span><span class="sentence"><span data-start="1706.0">New features in Metal 4 make it possible to combine </span></span><span class="sentence"><span data-start="1709.0">machine learning workloads into your metal pipelines. </span></span><span class="sentence"><span data-start="1712.0">The MTL4MachineLearningCommandEncoder enables entire machine </span></span><span class="sentence"><span data-start="1714.0">learning networks to run directly on the GPU timeline. </span></span><span class="sentence"><span data-start="1717.0">This allows seamless integration and </span></span><span class="sentence"><span data-start="1719.0">synchronization with your compute and render work. </span></span><span class="sentence"><span data-start="1722.0">For smaller networks, </span></span><span class="sentence"><span data-start="1724.0">Shader ML and the Metal Performance Primitives library allows you </span></span><span class="sentence"><span data-start="1727.0">to embed machine learning operations directly into your shaders. </span></span><span class="sentence"><span data-start="1731.0">Lastly, the Metal Debugger gives you incredible visibility </span></span><span class="sentence"><span data-start="1734.0">into what’s happening in your Metal 4 application. </span></span><span class="sentence"><span data-start="1737.0">The new ML network debugger makes it easy to </span></span><span class="sentence"><span data-start="1740.0">understand your network and how it executes on device. </span></span><span class="sentence"><span data-start="1743.0">This kind of insight is essential for ensuring </span></span><span class="sentence"><span data-start="1745.0">correctness and optimizing performance. </span></span><span class="sentence"><span data-start="1748.0">For some next steps, </span></span><span class="sentence"><span data-start="1749.0">try out Metal 4’s MTL4MachineLearningCommandEncoder and Shader ML for </span></span><span class="sentence"><span data-start="1752.0">yourself, by installing the latest OS and Xcode. </span></span><span class="sentence"><span data-start="1756.0">To find out more about how the Metal developer tools can help you, </span></span><span class="sentence"><span data-start="1759.0">head over to the Apple Developer website. </span></span><span class="sentence"><span data-start="1761.0">And to get the most out of your Metal 4 application, </span></span><span class="sentence"><span data-start="1764.0">make sure you check out other Metal 4 talks. </span></span><span class="sentence"><span data-start="1767.0">We're truly excited to see what you'll build with these new capabilities, </span></span><span class="sentence"><span data-start="1771.0">thank you.</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>8:13 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/262/?time=493" data-start-time="493">Exporting a Core ML package with PyTorch</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">import</span> coremltools <span class="syntax-keyword">as</span> ct
+
+<span class="syntax-comment"># define model in PyTorch</span>
+<span class="syntax-comment"># export model to an mlpackage</span>
+
+model_from_export = ct.convert(
+    custom_traced_model,
+    inputs=[...],
+    outputs=[...],
+    convert_to=<span class="syntax-string">&#x27;mlprogram&#x27;</span>,
+    minimum_deployment_target=ct.target.macOS16,
+)
+
+model_from_export.save(<span class="syntax-string">&#x27;model.mlpackage&#x27;</span>)</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>9:10 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/262/?time=550" data-start-time="550">Identifying a network in a Metal package</a></p>
+											<pre class="code-source"><code>library = [device newLibraryWithURL:<span class="syntax-string">@&quot;myNetwork.mtlpackage&quot;</span>];
+
+functionDescriptor = [<span class="syntax-built_in">MTL4LibraryFunctionDescriptor</span> new]
+functionDescriptor.name = <span class="syntax-string">@&quot;main&quot;</span>;
+functionDescriptor.library = library;</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>9:21 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/262/?time=561" data-start-time="561">Creating a pipeline state</a></p>
+											<pre class="code-source"><code>descriptor = [<span class="syntax-built_in">MTL4MachineLearningPipelineDescriptor</span> new];
+descriptor.machineLearningFunctionDescriptor = functionDescriptor;
+
+[descriptor setInputDimensions:dimensions
+                 atBufferIndex:<span class="syntax-number">1</span>];
+
+pipeline = [compiler newMachineLearningPipelineStateWithDescriptor:descriptor
+                                                             error:&amp;error];</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>9:58 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/262/?time=598" data-start-time="598">Dispatching a network</a></p>
+											<pre class="code-source"><code>commands = [device newCommandBuffer];
+[commands beginCommandBufferWithAllocator:cmdAllocator];
+[commands useResidencySet:residencySet];
+
+<span class="syntax-comment">/* Create intermediate heap */</span>
+<span class="syntax-comment">/* Configure argument table */</span>
+
+encoder = [commands machineLearningCommandEncoder];
+[encoder setPipelineState:pipeline];
+[encoder setArgumentTable:argTable];
+[encoder dispatchNetworkWithIntermediatesHeap:heap];</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>10:30 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/262/?time=630" data-start-time="630">Creating a heap for intermediate storage</a></p>
+											<pre class="code-source"><code>heapDescriptor = [<span class="syntax-built_in">MTLHeapDescriptor</span> new];
+heapDescriptor.type = <span class="syntax-built_in">MTLHeapTypePlacement</span>;
+heapDescriptor.size = pipeline.intermediatesHeapSize;
+        
+heap = [device newHeapWithDescriptor:heapDescriptor];</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>10:46 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/262/?time=646" data-start-time="646">Submitting commands to the GPU timeline</a></p>
+											<pre class="code-source"><code>commands = [device newCommandBuffer];
+[commands beginCommandBufferWithAllocator:cmdAllocator];
+[commands useResidencySet:residencySet];
+
+<span class="syntax-comment">/* Create intermediate heap */</span>
+<span class="syntax-comment">/* Configure argument table */</span>
+
+encoder = [commands machineLearningCommandEncoder];
+[encoder setPipelineState:pipeline];
+[encoder setArgumentTable:argTable];
+[encoder dispatchNetworkWithIntermediatesHeap:heap];
+
+[commands endCommandBuffer];
+[queue commit:&amp;commands count:<span class="syntax-number">1</span>];</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>11:18 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/262/?time=678" data-start-time="678">Synchronization</a></p>
+											<pre class="code-source"><code>[encoder barrierAfterStages:<span class="syntax-built_in">MTLStageMachineLearning</span>
+          beforeQueueStages:<span class="syntax-built_in">MTLStageVertex</span>
+          visibilityOptions:<span class="syntax-built_in">MTL4VisibilityOptionDevice</span>];</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>15:17 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/262/?time=917" data-start-time="917">Declaring a fragment shader with tensor inputs</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Metal Shading Language 4</span>
+
+<span class="syntax-meta">#<span class="syntax-keyword">include</span> <span class="syntax-string">&lt;metal_tensor&gt;</span></span>
+
+<span class="syntax-keyword">using</span> <span class="syntax-keyword">namespace</span> metal;
+ 
+[[fragment]]
+<span class="syntax-function">float4 <span class="syntax-title">shade_frag</span><span class="syntax-params">(tensor&lt;device half, dextents&lt;<span class="syntax-type">int</span>, <span class="syntax-number">2</span>&gt;&gt; layer0Weights [[ buffer(<span class="syntax-number">0</span>) ]],
+                  tensor&lt;device half, dextents&lt;<span class="syntax-type">int</span>, <span class="syntax-number">2</span>&gt;&gt; layer1Weights [[ buffer(<span class="syntax-number">1</span>) ]],
+                  <span class="syntax-comment">/* other bindings */</span>)</span>
+</span>{
+    <span class="syntax-comment">// Creating input tensor</span>
+    half inputs[INPUT_WIDTH] = { <span class="syntax-comment">/* four latent texture samples + UV data */</span> };
+
+    <span class="syntax-keyword">auto</span> inputTensor = <span class="syntax-built_in">tensor</span>(inputs, <span class="syntax-built_in">extents</span>&lt;<span class="syntax-type">int</span>, INPUT_WIDTH, <span class="syntax-number">1</span>&gt;());
+    ...
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:12 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/262/?time=1032" data-start-time="1032">Operating on tensors in shaders</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Metal Shading Language 4</span>
+
+<span class="syntax-meta">#<span class="syntax-keyword">include</span> <span class="syntax-string">&lt;MetalPerformancePrimitives/MetalPerformancePrimitives.h&gt;</span></span>
+
+<span class="syntax-keyword">using</span> <span class="syntax-keyword">namespace</span> mpp;
+
+<span class="syntax-function"><span class="syntax-keyword">constexpr</span> tensor_ops::matmul2d_descriptor <span class="syntax-title">desc</span><span class="syntax-params">(
+              <span class="syntax-comment">/* M, N, K */</span> <span class="syntax-number">1</span>, HIDDEN_WIDTH, INPUT_WIDTH,
+       <span class="syntax-comment">/* left transpose */</span> <span class="syntax-literal">false</span>,
+      <span class="syntax-comment">/* right transpose */</span> <span class="syntax-literal">true</span>,
+    <span class="syntax-comment">/* reduced precision */</span> <span class="syntax-literal">true</span>)</span></span>;
+
+tensor_ops::matmul2d&lt;desc, execution_thread&gt; op;
+op.<span class="syntax-built_in">run</span>(inputTensor, layerN, intermediateN);
+
+<span class="syntax-keyword">for</span> (<span class="syntax-keyword">auto</span> intermediateIndex = <span class="syntax-number">0</span>; intermediateIndex &lt; <span class="syntax-built_in">intermediateN</span>(<span class="syntax-number">0</span>); ++intermediateIndex)
+{
+    intermediateN[intermediateIndex, <span class="syntax-number">0</span>] = <span class="syntax-built_in">max</span>(<span class="syntax-number">0.0f</span>, intermediateN[intermediateIndex, <span class="syntax-number">0</span>]);
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>18:38 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/262/?time=1118" data-start-time="1118">Render using network evaluation</a></p>
+											<pre class="code-source"><code>half3 baseColor          = <span class="syntax-built_in">half3</span>(outputTensor[<span class="syntax-number">0</span>,<span class="syntax-number">0</span>], outputTensor[<span class="syntax-number">1</span>,<span class="syntax-number">0</span>], outputTensor[<span class="syntax-number">2</span>,<span class="syntax-number">0</span>]);
+half3 tangentSpaceNormal = <span class="syntax-built_in">half3</span>(outputTensor[<span class="syntax-number">3</span>,<span class="syntax-number">0</span>], outputTensor[<span class="syntax-number">4</span>,<span class="syntax-number">0</span>], outputTensor[<span class="syntax-number">5</span>,<span class="syntax-number">0</span>]);
+
+half3 worldSpaceNormal = worldSpaceTBN * tangentSpaceNormal;
+
+<span class="syntax-keyword">return</span> baseColor * <span class="syntax-built_in">saturate</span>(<span class="syntax-built_in">dot</span>(worldSpaceNormal, worldSpaceLightDir));</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+												<!-- summary -->
+						<li class="supplement summary margin-top-small" data-supplement-id="summary">
+							<section>
+								<ul class="no-bullet">
+																		<li>0:00 - <a class="jump-to-time" href="/videos/play/wwdc2025/262/?time=0" data-start-time="0" data-chapter-end-time="172" data-chapter-lenght="172" data-chapter-index="1">Introduction</a></li>
+										<li class="chapter-summary"><p>Introducing Metal 4, which enhances machine learning (ML) integration in games and graphics. Metal 4 enables techniques like upscaling, asset compression, and animation blending using ML networks, improving performance and visual fidelity. 
+
+Key features include 'MTLTensors' for ML workflows, 'MTL4MachineLearningCommandEncoder' for running networks on the GPU timeline, Shader ML for embedding ML operations in shaders, and improved debugging tools. CoreML is optimal for authoring ML models, and you can achieve seamless ML integration into applications with help from the Metal Debugger.</p></li>																		<li>2:52 - <a class="jump-to-time" href="/videos/play/wwdc2025/262/?time=172" data-start-time="172" data-chapter-end-time="381" data-chapter-lenght="209" data-chapter-index="2">Meet tensors</a></li>
+										<li class="chapter-summary"><p>Metal 4 introduces 'MTLTensor', a new resource specifically designed for machine learning workloads. 'MTLTensors' are multi-dimensional data containers, enabling efficient representation of the complex data layouts commonly used in machine learning, such as those required for convolution operations. They simplify indexing multidimensional data compared to flat representations like 'MTLBuffers'.
+
+An 'MTLTensor' is defined by its rank (number of axes), extents (number of data points along each axis), data type, and usage properties. These properties are specified in an 'MTLTensorDescriptor' object. You can create 'MTLTensors' from either an 'MTLDevice' object, which offers optimized performance with an opaque layout, or from an existing 'MTLBuffer' object, where you need to specify the strides to account for potential padding.</p></li>																		<li>6:21 - <a class="jump-to-time" href="/videos/play/wwdc2025/262/?time=381" data-start-time="381" data-chapter-end-time="771" data-chapter-lenght="390" data-chapter-index="3">Encode ML networks</a></li>
+										<li class="chapter-summary"><p>The latest Metal also introduces the 'MTL4MachineLearningCommandEncoder', allowing machine learning work to be integrated seamlessly into the GPU timeline alongside compute and render commands. This new encoder enables full ML models to run on the GPU, synchronizing with other Metal commands using standard synchronization primitives like barriers and fences.
+
+The workflow involves two main parts: offline and runtime. Offline, the system converts a CoreML package into an optimized 'MTLPackage' using the 'metal-package-builder' command-line tool. At runtime, the system compiles 'MTLPackage' into an 'MTL4MachineLearningPipelineState', and creates the 'MTL4MachineLearningCommandEncoder' — set up with the pipeline state, inputs, and outputs — and then dispatches encoded commands to the GPU.
+
+The encoder utilizes an 'MTLHeap' to store intermediate data, optimizing resource usage. This allows for parallel execution of nondependent tasks, enhancing performance. Metal 4's synchronization capabilities ensure that work consuming ML outputs waits for the network to complete, making it suitable for various real-time applications, not just games.</p></li>																		<li>12:51 - <a class="jump-to-time" href="/videos/play/wwdc2025/262/?time=771" data-start-time="771" data-chapter-end-time="1226" data-chapter-lenght="455" data-chapter-index="4">Embed ML in your shader</a></li>
+										<li class="chapter-summary"><p>Metal 4 introduces Shader ML, enabling developers to embed machine learning operations directly into shaders. This enhances performance and reduces memory footprint by eliminating the need to sync tensors between device memory and shaders.
+
+Neural material compression, a specific ML technique, is an example. It compresses material textures by up to 50% compared to traditional block-compressed formats. With Shader ML, the entire neural material evaluation process — from initializing input tensors to performing inference and shading — can be combined into a single shader dispatch.
+
+Metal Performance Primitives is integrated into Shader ML, providing high-performance APIs like matrix multiplication and convolution. This allows you to implement neural network evaluation routines efficiently within fragment shaders, resulting in real-time applications with no perceived quality loss but significantly reduced memory usage and disk space.</p></li>																		<li>20:26 - <a class="jump-to-time" href="/videos/play/wwdc2025/262/?time=1226" data-start-time="1226" data-chapter-end-time="1780" data-chapter-lenght="554" data-chapter-index="5">Debug your ML workloads</a></li>
+										<li class="chapter-summary"><p>In the example provide, using the new GPU Tools in Xcode, you can debug a machine learning workload that is causing severe artifacts in an application's ambient occlusion calculation. 
+
+You can capture the GPU trace and utilize the Dependency Viewer to inspect the synchronization of command buffers, ruling out any issues. You then examine the input and output tensors of the 'MTL4MachineLearningCommandEncoder', confirming that the problem is within the machine learning network itself.
+
+Next, you can open the network in the new ML Network Debugger, a visual tool that represents the structure of the model (written in PyTorch and converted to CoreML and MTLPackage), enabling you to pinpoint the specific operation responsible for introducing the artifacts.
+
+Upon inspecting the graph, the artifacts are present in both the output and an earlier operation's input, indicating an issue within the network. The 'SignedSmoothstep' function is identified as the problem area. Upon reviewing the Python code, a bug is discovered — an extra asterisk causing the system to interpret a multiplication operation as a power operation. Correcting this error resolves the issue, and the neural ambient occlusion implementation using Metal 4's 'MTL4MachineLearningCommandEncoder' is successfully debugged.</p></li>																</ul>
+							</section>
+						</li>
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC25" 
+		data-event-id="wwdc2025-262" 
+		data-session-id="262" 
+		data-video-name="Combine Metal 4 machine learning and graphics" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?34212621148">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+	<developer-breadcrumbs>
+		<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+		<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2025/">WWDC25</a></li>		<li class="footer-breadcrumbs-item">Combine Metal 4 machine learning and graphics</li>
+	</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?35212621148">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?35212621148"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?03042643159"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?18162640138"></script>
+	<script src="/videos/scripts/hls/hls.min.js?18162640138"></script>
+</body>
+</html>

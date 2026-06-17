@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?34212621148" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?34212621148" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?34212621148" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?35212621148"></script>
+<script src="/assets/scripts/settings.js?35212621148"></script>
+<script src="/assets/scripts/language-locales.js?35212621148"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?35212621148"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?35212621148"></script>
+
+<script async src="/assets/scripts/retinate.js?35212621148"></script>
+<script src="/assets/scripts/global-logout.js?35212621148"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?48142650168"></script>
+
+
+
+<template id="account-menu-authenticated-template">
+  <div
+    class="account-menu-user-header"
+    role="banner"
+    aria-label="User information"
+    data-aria-label="userInformation"
+  >
+    <div
+      class="account-menu-avatar"
+      data-slot="initial"
+      aria-hidden="true"
+    ></div>
+    <div class="account-menu-user-info">
+      <div class="account-menu-user-name" data-slot="name"></div>
+      <div class="account-menu-user-email" data-slot="email"></div>
+    </div>
+  </div>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Account actions" data-aria-label="accountActions">
+    <a href="/account" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117.045 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.17045em; overflow: visible;">
+        <path fill="currentColor" d="M58.496 84.972C85.999 84.972 108.321 62.701 108.321 35.198C108.321 7.695 85.999-14.575 58.496-14.575C31.045-14.575 8.723 7.695 8.723 35.198C8.723 62.701 31.045 84.972 58.496 84.972ZM58.496 76.704C35.551 76.704 17.031 58.143 17.031 35.198C17.031 12.254 35.551-6.308 58.496-6.308C81.441-6.308 100.002 12.254 100.002 35.198C100.002 58.143 81.441 76.704 58.496 76.704ZM91.931 67.386L91.775 66.837C89.342 59.663 76.437 51.8 58.496 51.8C40.576 51.8 27.723 59.652 25.269 66.805L25.113 67.386C33.938 76.078 49.004 81.148 58.507 81.148C68.082 81.148 83.032 76.12 91.931 67.386ZM58.496 43.534C67.894 43.637 75.255 35.61 75.255 25.113C75.255 15.238 67.862 7.065 58.496 7.065C49.182 7.065 41.727 15.238 41.789 25.113C41.841 35.61 49.099 43.43 58.496 43.534Z"/>
+        </svg>
+      </span>
+      <span data-slot="accountOverview"><!-- Account --></span>
+    </a>
+    <a href="https://appstoreconnect.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114.927 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.14927em; overflow: visible;">
+        <defs>
+          <mask id="sf-app-badge-mask-0">
+            <rect x="-25" y="-25" width="164.927" height="120.459" fill="white"/>
+            <path d="M94.508 21.908C107.427 21.908 118.135 11.252 118.135-1.719C118.135-14.637 107.427-25.294 94.508-25.294C81.59-25.294 70.933-14.637 70.933-1.719C70.933 11.252 81.59 21.908 94.508 21.908Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-app-badge-mask-0)" d="M39.031 80.204L75.902 80.204C84.459 80.204 91.145 77.713 95.537 73.321C100.084 68.877 102.472 62.18 102.472 53.633L102.472 16.825C102.472 8.279 100.095 1.592 95.537-2.862C91.083-7.316 84.459-9.745 75.902-9.745L39.031-9.745C30.475-9.745 23.736-7.254 19.344-2.862C14.849 1.582 12.461 8.279 12.461 16.825L12.461 53.633C12.461 62.18 14.838 68.867 19.344 73.321C23.757 77.734 30.475 80.204 39.031 80.204ZM39.031 72.35C32.941 72.35 28.223 70.626 25.125 67.591C21.987 64.442 20.314 59.776 20.314 53.633L20.314 16.825C20.314 10.683 21.987 6.017 25.125 2.868C28.171-0.115 32.941-1.891 39.031-1.891L75.902-1.891C81.941-1.891 86.7-0.167 89.797 2.868C92.946 6.017 94.619 10.683 94.619 16.825L94.619 53.633C94.619 59.776 92.946 64.442 89.797 67.591C86.752 70.574 81.941 72.35 75.902 72.35Z"/>
+        <path fill="currentColor" d="M94.508 15.282C103.767 15.282 111.458 7.643 111.458-1.667C111.458-10.936 103.767-18.565 94.508-18.565C85.25-18.565 77.61-10.936 77.61-1.667C77.61 7.643 85.25 15.282 94.508 15.282Z"/>
+        </svg>
+      </span>
+      <span data-slot="appStoreConnect"><!-- App Store Connect --></span>
+    </a>
+    <a href="/account/resources/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.28282em; overflow: visible;">
+        <path fill="currentColor" d="M34.577 77.349L45.175 77.349C46.163 77.349 46.88 77.608 47.607 78.336L55.151 85.817C61.313 92.021 66.975 91.969 73.137 85.817L80.681 78.336C81.409 77.608 82.126 77.349 83.165 77.349L93.712 77.349C102.405 77.349 106.47 73.325 106.47 64.59L106.47 53.991C106.47 53.004 106.792 52.287 107.509 51.549L114.939 44.015C121.142 37.853 121.091 32.192 114.939 25.967L107.509 18.486C106.792 17.758 106.47 16.989 106.47 15.991L106.47 5.455C106.47-3.239 102.457-7.366 93.712-7.366L83.165-7.366C82.126-7.366 81.409-7.626 80.681-8.353L73.137-15.772C66.965-21.997 61.313-22.007 55.141-15.772L47.607-8.353C46.89-7.636 46.163-7.366 45.175-7.366L34.577-7.366C25.831-7.366 21.818-3.342 21.818 5.455L21.818 15.991C21.818 16.989 21.548 17.758 20.831 18.486L13.349 25.967C7.146 32.192 7.198 37.853 13.349 44.015L20.831 51.549C21.548 52.287 21.818 53.004 21.818 53.991L21.818 64.59C21.818 73.284 25.831 77.349 34.577 77.349ZM34.577 69.599C30.256 69.599 29.568 68.911 29.568 64.59L29.568 51.431C29.568 49.926 29.091 48.795 28.063 47.768L18.81 38.555C15.745 35.45 15.745 34.585 18.81 31.427L28.063 22.277C29.091 21.198 29.568 20.056 29.568 18.603L29.568 5.455C29.568 1.009 30.193 0.436 34.577 0.436L47.725 0.436C49.23 0.436 50.371 0.01 51.399-1.121L60.601-10.323C63.707-13.428 64.582-13.428 67.688-10.323L76.889-1.121C77.969 0.01 79.11 0.436 80.564 0.436L93.712 0.436C98.033 0.436 98.731 1.071 98.731 5.455L98.731 18.603C98.731 20.056 99.208 21.198 100.277 22.277L109.489 31.427C112.595 34.585 112.595 35.45 109.489 38.555L100.277 47.768C99.208 48.795 98.731 49.926 98.731 51.431L98.731 64.59C98.731 68.911 98.033 69.599 93.712 69.599L80.564 69.599C79.11 69.599 77.969 70.024 76.889 71.103L67.688 80.357C64.582 83.411 63.707 83.411 60.601 80.357L51.399 71.103C50.371 70.024 49.23 69.599 47.725 69.599Z"/>
+        <path fill="currentColor" d="M58.849 58.158C60.475 58.158 61.832 57.391 62.776 55.89L85.125 20.782C85.653 19.819 86.296 18.721 86.296 17.643C86.296 15.478 84.337 14.079 82.317 14.079C81.063 14.079 79.799 14.805 78.918 16.265L58.631 48.77L49.02 36.306C47.881 34.742 46.793 34.348 45.466 34.348C43.301 34.348 41.695 36.036 41.695 38.223C41.695 39.269 42.089 40.316 42.804 41.259L54.663 55.89C55.917 57.505 57.201 58.158 58.849 58.158Z"/>
+        </svg>
+      </span>
+      <span data-slot="certificatesIDsProfiles"
+        ><!-- Certificates, IDs & Profiles --></span
+      >
+    </a>
+    <a href="/events/view/my-events" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.046 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.07046em; overflow: visible;">
+        <path fill="currentColor" d="M27.572 87.552L79.423 87.552C89.479 87.552 94.586 82.415 94.586 72.234L94.586-1.796C94.586-12.028 89.51-17.113 79.423-17.113L64.916-17.113C63.29-17.113 62.15-15.963 62.15-14.171C62.15-9.111 58.679-5.566 53.523-5.566C48.327-5.566 44.793-9.111 44.793-14.171C44.793-15.963 43.705-17.113 42.027-17.113L27.572-17.113C17.495-17.113 12.461-12.028 12.461-1.796L12.461 72.234C12.461 82.415 17.516 87.552 27.572 87.552ZM28.007 79.699C22.924 79.699 20.314 76.944 20.314 72.11L20.314-1.671C20.314-6.547 22.924-9.26 28.007-9.26L41.902-9.26L37.353-12.068C38.234-3.494 44.566 2.08 53.523 2.08C62.439 2.08 68.813-3.494 69.693-12.068L65.093-9.26L79.04-9.26C84.071-9.26 86.691-6.547 86.691-1.671L86.691 72.11C86.691 76.944 84.071 79.699 79.04 79.699Z"/>
+        <path fill="currentColor" d="M35.043 19.226L72.065 19.226C73.786 19.226 75.061 17.91 75.061 16.179C75.061 14.5 73.786 13.225 72.065 13.225L35.043 13.225C33.271 13.225 31.986 14.5 31.986 16.179C31.986 17.91 33.271 19.226 35.043 19.226Z"/>
+        <path fill="currentColor" d="M35.043 36.582L52.571 36.582C54.302 36.582 55.587 35.245 55.587 33.587C55.587 31.866 54.302 30.54 52.571 30.54L35.043 30.54C33.271 30.54 31.986 31.866 31.986 33.587C31.986 35.245 33.271 36.582 35.043 36.582Z"/>
+        </svg>
+      </span>
+      <span data-slot="viewEvents"><!-- Events --></span>
+    </a>
+    <a href="https://feedbackassistant.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.507 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.32507em; overflow: visible;">
+        <path fill="currentColor" d="M42.493 88.831C44.907 88.831 46.565 87.566 49.465 84.946L66.353 69.961L97.694 69.961C112.219 69.961 120.056 61.896 120.056 47.599L120.056 10.188C120.056-4.109 112.219-12.174 97.694-12.174L34.823-12.174C20.298-12.174 12.461-4.13 12.461 10.188L12.461 47.599C12.461 61.917 20.298 69.961 34.823 69.961L37.126 69.961L37.126 82.645C37.126 86.427 39.064 88.831 42.493 88.831ZM44.492 79.91L44.492 65.776C44.492 63.103 43.497 62.108 40.824 62.108L34.844 62.108C24.95 62.108 20.314 57.099 20.314 47.578L20.314 10.209C20.314 0.729 24.95-4.269 34.844-4.269L97.673-4.269C107.524-4.269 112.202 0.729 112.202 10.209L112.202 47.578C112.202 57.099 107.524 62.108 97.673 62.108L66.034 62.108C63.349 62.108 61.95 62.512 60.104 64.43Z"/>
+        <path fill="currentColor" d="M66.232 37.704C68.595 37.704 69.943 36.398 69.994 33.827L70.709 8.082C70.709 5.615 68.792 3.739 66.181 3.739C63.558 3.739 61.693 5.563 61.745 8.03L62.419 33.827C62.47 36.346 63.808 37.704 66.232 37.704ZM66.232 53.574C69.053 53.574 71.511 51.365 71.511 48.503C71.511 45.641 69.105 43.432 66.232 43.432C63.401 43.432 60.995 45.693 60.995 48.503C60.995 51.313 63.453 53.574 66.232 53.574Z"/>
+        </svg>
+      </span>
+      <span data-slot="feedbackAssistant"><!-- Feedback Assistant --></span>
+    </a>
+    <a href="/forums/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.127 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.65127em; overflow: visible;">
+        <defs>
+          <mask id="sf-bubble-left-and-bubble-right-mask-0">
+            <rect x="-25" y="-25" width="215.127" height="120.459" fill="white"/>
+            <path d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-bubble-left-and-bubble-right-mask-0)" d="M34.823 61.571L37.126 61.571L37.126 74.317C37.126 78.036 39.064 80.451 42.493 80.451C44.907 80.451 46.565 79.176 49.465 76.556L66.353 61.571L97.694 61.571C112.219 61.571 120.056 53.506 120.056 39.209L120.056 1.86C120.056-12.448 112.219-20.502 97.694-20.502L34.823-20.502C20.298-20.502 12.461-12.521 12.461 1.86L12.461 39.209C12.461 53.579 20.298 61.571 34.823 61.571ZM34.844 53.717C24.95 53.717 20.314 48.719 20.314 39.188L20.314 1.881C20.314-7.651 24.95-12.659 34.844-12.659L97.673-12.659C107.524-12.659 112.202-7.651 112.202 1.881L112.202 39.188C112.202 48.719 107.524 53.717 97.673 53.717L66.034 53.717C63.349 53.717 61.95 54.122 60.104 56.05L44.492 71.52L44.492 57.385C44.492 54.712 43.497 53.717 40.824 53.717Z"/>
+        <path fill="currentColor" d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343ZM86.023 65.489C76.477 65.489 72.324 61.006 72.324 51.822L72.335 25.622C72.335 16.49 76.477 11.975 86.023 11.975L131.117 11.975C140.675 11.975 144.764 16.49 144.764 25.622L144.764 51.79C144.764 60.934 140.664 65.489 131.117 65.489L126.671 65.489C124.548 65.489 122.859 66.743 122.859 69.509L122.859 82.278L106.39 67.532C104.72 65.987 103.373 65.489 101.392 65.489Z"/>
+        </svg>
+      </span>
+      <span data-slot="forums"><!-- Forums --></span>
+    </a>
+  </nav>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Sign out" data-aria-label="signOut">
+    <a href="/logout/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.38282em; overflow: visible;">
+        <defs>
+          <mask id="sf-rectangle-portrait-and-arrow-right-mask-0">
+            <rect x="-25" y="-25" width="188.282" height="120.459" fill="white"/>
+            <path d="M58.186 48.243L120.556 48.243C127.658 48.243 133.497 42.353 133.497 35.198C133.497 28.043 127.658 22.154 120.556 22.154L58.186 22.154C51.083 22.154 45.193 28.043 45.193 35.198C45.193 42.353 51.083 48.243 58.186 48.243Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-rectangle-portrait-and-arrow-right-mask-0)" d="M32.893 87.552L74.164 87.552C87.266 87.552 94.586 80.285 94.586 67.12L94.586 3.318C94.586-9.794 87.266-17.113 74.164-17.113L32.893-17.113C19.791-17.113 12.461-9.794 12.461 3.318L12.461 67.12C12.461 80.285 19.791 87.552 32.893 87.552ZM32.882 79.699C24.847 79.699 20.314 75.156 20.314 67.12L20.314 3.308C20.314-4.717 24.847-9.26 32.882-9.26L74.175-9.26C82.2-9.26 86.691-4.717 86.691 3.308L86.691 67.12C86.691 75.156 82.2 79.699 74.175 79.699Z"/>
+        <path fill="currentColor" d="M54.363 35.198C54.363 37.271 56.103 39.073 58.186 39.073L107.808 39.073L120.98 38.494C122.783 38.39 124.275 37.001 124.275 35.198C124.275 33.396 122.783 32.007 120.98 31.903L107.808 31.323L58.186 31.323C56.103 31.323 54.363 33.126 54.363 35.198ZM102.999 18.645C102.999 19.578 103.393 20.614 104.159 21.329L112.206 28.858L118.971 35.198L112.206 41.528L104.159 49.057C103.393 49.772 102.999 50.756 102.999 51.689C102.999 53.74 104.439 55.284 106.46 55.284C107.485 55.284 108.252 54.849 109.019 54.082L124.515 38.027C125.489 37.053 125.821 36.183 125.821 35.198C125.821 34.214 125.489 33.344 124.515 32.37L109.019 16.304C108.252 15.537 107.485 15.102 106.46 15.102C104.439 15.102 102.999 16.584 102.999 18.645Z"/>
+        </svg>
+      </span>
+      <span data-slot="signOut"><!-- Sign out --></span>
+    </a>
+  </nav>
+</template>
+
+<link rel="stylesheet" href="/assets/includes/global-session-nav/session.css" type="text/css" />
+
+<script>
+  // Synchronously disables the account link before first paint so the user
+  // cannot navigate away before session.js registers its click listener.
+  (function () {
+    var accountLink = document.querySelector(".globalnav-link-account");
+
+    if (accountLink) {
+      var href = accountLink.getAttribute("href");
+
+      if (href) {
+        accountLink.dataset.pendingHref = href;
+        accountLink.removeAttribute("href");
+        accountLink.style.cursor = "default";
+      }
+    }
+  })();
+</script>
+
+<script type="module" src="/assets/includes/global-session-nav/session.js"></script>
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Build compelling spatial photo and video experiences - WWDC24 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Build compelling spatial photo and video experiences - WWDC24 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Learn how to adopt spatial photos and videos in your apps. Explore the different types of stereoscopic media and find out how to capture...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2024/10166/" />
+	<meta property="og:title" content="Build compelling spatial photo and video experiences - WWDC24 - Videos - Apple Developer" />
+	<meta property="og:description" content="Learn how to adopt spatial photos and videos in your apps. Explore the different types of stereoscopic media and find out how to capture..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2024/10166/5/6FC98319-6431-448D-9962-370826A7F6FC/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2024/10166/5/6FC98319-6431-448D-9962-370826A7F6FC/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/C03E6E6D-A32A-41D0-9E50-C3C6059820AA/9296/9296_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2024-06-10">
+	<meta itemprop="uploadDate" content="2024-06-10">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2024/10166/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2024/10166/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2024/10166/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2024/10166/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2024/10166/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2024/10166/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2024/10166/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2024/10166/" />
+
+</head>
+<body class="view-play"
+	>
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?34212621148" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?35212621148"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?34212621148" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;" data-aa-content-module="global-header">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?35212621148"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/C03E6E6D-A32A-41D0-9E50-C3C6059820AA/9296/9296_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2024/10166/5/6FC98319-6431-448D-9962-370826A7F6FC/cmaf.m3u8" data-id="wwdc2024-10166" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/C03E6E6D-A32A-41D0-9E50-C3C6059820AA/9296/9296_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/C03E6E6D-A32A-41D0-9E50-C3C6059820AA/9296/9296_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																																																		<ul class="tabs">
+						
+						<li class="tab"
+							data-supplement-id="details"
+							data-language-code="en"
+							data-video-id="wwdc2024-10166"
+													>
+							<a href="#">
+								<span class="smaller">
+									About
+								</span>
+							</a>
+						</li>
+						
+						
+												<li class="tab"
+							data-supplement-id="transcript"
+							data-language-code="en"
+							data-video-id="wwdc2024-10166"
+						>
+							<a href="#">
+								<span class="smaller">
+									Transcript
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="sample-code"
+							data-language-code="en"
+							data-video-id="wwdc2024-10166"
+						>
+							<a href="#">
+								<span class="smaller">
+									Code
+								</span>
+							</a>
+						</li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+																<h1>Build compelling spatial photo and video experiences</h1>
+							</div>
+
+							<p>Learn how to adopt spatial photos and videos in your apps. Explore the different types of stereoscopic media and find out how to capture spatial videos in your iOS app on iPhone 15 Pro. Discover the various ways to detect and present spatial media, including the new QuickLook Preview Application API in visionOS. And take a deep dive into the metadata and stereo concepts that make a photo or video spatial.</p>
+
+															
+								<h2>Chapters</h2>
+								<ul class="no-bullet chapter-list">
+																	<li class="chapter-item" data-start-time="0">0:00 - <a class="jump-to-time" href="/videos/play/wwdc2024/10166/?time=0" data-start-time="0" data-chapter-end-time="67" data-chapter-lenght="67" data-chapter-index="1">Introduction</a></li>
+																	<li class="chapter-item" data-start-time="67">1:07 - <a class="jump-to-time" href="/videos/play/wwdc2024/10166/?time=67" data-start-time="67" data-chapter-end-time="253" data-chapter-lenght="186" data-chapter-index="2">Types of stereoscopic experiences</a></li>
+																	<li class="chapter-item" data-start-time="253">4:13 - <a class="jump-to-time" href="/videos/play/wwdc2024/10166/?time=253" data-start-time="253" data-chapter-end-time="794" data-chapter-lenght="541" data-chapter-index="3">Tour of the new APIs</a></li>
+																	<li class="chapter-item" data-start-time="794">13:14 - <a class="jump-to-time" href="/videos/play/wwdc2024/10166/?time=794" data-start-time="794" data-chapter-end-time="1312" data-chapter-lenght="518" data-chapter-index="4">Deep dive into spatial media formats</a></li>
+																</ul>
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="document"><a href="https://developer.apple.com/documentation/ImageIO/Creating-spatial-photos-and-videos-with-spatial-metadata" target="_blank">Creating spatial photos and videos with spatial metadata</a></li>
+																																							<li class="download"><a href="https://developer.apple.com/documentation/ImageIO/writing-spatial-photos" target="_blank">Writing spatial photos</a></li>
+																																							<li class="download"><a href="https://developer.apple.com/documentation/AVFoundation/converting-side-by-side-3d-video-to-multiview-hevc-and-spatial-video" target="_blank">Converting side-by-side 3D video to multiview HEVC and spatial video</a></li>
+																																							<li class="developerForum"><a href="https://developer.apple.com/forums/topics/spatial-computing?cid=vf-a-0010" target="_blank">Forum: Spatial Computing</a></li>
+																																							<li class="download"><a href="https://developer.apple.com/documentation/AVFoundation/avcam-building-a-camera-app" target="_blank">AVCam: Building a camera app</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2024/10166/5/6FC98319-6431-448D-9962-370826A7F6FC/downloads/wwdc2024-10166_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2024/10166/5/6FC98319-6431-448D-9962-370826A7F6FC/downloads/wwdc2024-10166_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>WWDC24</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2024/10093">Bring your iOS or iPadOS game to visionOS</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2024/10115">Enhance the immersion of media viewing in custom environments</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2024/10065">Optimize for the spatial web</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2024/10105">What’s new in Quick Look for visionOS</a>
+										</li>
+																	</ul>
+														<h4>WWDC23</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2023/10071">Deliver video content for spatial experiences</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2024/10166/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="7.0">Hi, I'm Vedant, an engineer on Apple Vision Pro. </span></span><span class="sentence"><span data-start="11.0">In this session, I'll be showing you how to build compelling experiences </span></span><span class="sentence"><span data-start="14.0">with Spatial Photos and Spatial Videos. </span></span><span class="sentence"><span data-start="17.0">It's been a year since we announced Spatial Photos and Videos, </span></span><span class="sentence"><span data-start="20.0">a new medium unlocking a whole new dimension </span></span><span class="sentence"><span data-start="22.0">to visual storytelling, </span></span><span class="sentence"><span data-start="23.0">and we've been amazed by how people are using it </span></span><span class="sentence"><span data-start="25.0">to relive personal moments with family, share stories from around the world, </span></span><span class="sentence"><span data-start="30.0">transport us underwater and into the air, and so much more.</p><p></span></span><span class="sentence"><span data-start="35.0">And now, with machine learning, </span></span><span class="sentence"><span data-start="37.0">any photo can be converted into a spatial photo, </span></span><span class="sentence"><span data-start="40.0">allowing you to relive old memories in a brand new way.</p><p></span></span><span class="sentence"><span data-start="44.0">Today, I'll be showing you how you can add spatial media experiences </span></span><span class="sentence"><span data-start="47.0">to your own apps! </span></span><span class="sentence"><span data-start="48.0">First, we'll take a look at the different types </span></span><span class="sentence"><span data-start="50.0">of stereoscopic video experiences available, </span></span><span class="sentence"><span data-start="53.0">to understand what makes spatial so special.</p><p></span></span><span class="sentence"><span data-start="56.0">Then, we'll take a tour of all the new spatial media APIs, </span></span><span class="sentence"><span data-start="59.0">and the capabilities they enable.</p><p></span></span><span class="sentence"><span data-start="62.0">Finally, for the power users who want to create custom spatial media, </span></span><span class="sentence"><span data-start="65.0">we'll take a deep dive into the spatial media formats. </span></span><span class="sentence"><span data-start="68.0">Let's start by looking at the different types of stereo video. </span></span><span class="sentence"><span data-start="71.0">Stereoscopy is a great way to enhance video for Vision Pro, </span></span><span class="sentence"><span data-start="74.0">and Apple offers several formats that support it. </span></span><span class="sentence"><span data-start="77.0">First there's 3D video, </span></span><span class="sentence"><span data-start="79.0">like the 3D movies available in the AppleTV and Disney+ apps. </span></span><span class="sentence"><span data-start="83.0">These render on a flat screen, but since the content is stereoscopic, </span></span><span class="sentence"><span data-start="86.0">it has depth, movements in the video can appear to pop out of the screen, </span></span><span class="sentence"><span data-start="89.0">or recede into it.</p><p></span></span><span class="sentence"><span data-start="92.0">Then there's spatial video, that you can capture on Vision Pro </span></span><span class="sentence"><span data-start="94.0">and iPhone 15 Pro. </span></span><span class="sentence"><span data-start="96.0">It renders through a window, with a faint glow around the edges </span></span><span class="sentence"><span data-start="99.0">and custom playback controls. </span></span><span class="sentence"><span data-start="101.0">This enhances the sense of depth, </span></span><span class="sentence"><span data-start="102.0">and softens some common sources of discomfort. </span></span><span class="sentence"><span data-start="105.0">Spatial video works great as a point-and-shoot format. </span></span><span class="sentence"><span data-start="107.0">People can shoot comfortable, compelling content, </span></span><span class="sentence"><span data-start="110.0">on devices like iPhone, </span></span><span class="sentence"><span data-start="111.0">without needing to be an expert in the rules of 3D filmmaking. </span></span><span class="sentence"><span data-start="115.0">For high-end professional content, there's Apple Immersive video, </span></span><span class="sentence"><span data-start="118.0">shot in 180-degree 8K resolution, with Spatial Audio. </span></span><span class="sentence"><span data-start="122.0">In visionOS 2.0, this now comes with a preview presentation, </span></span><span class="sentence"><span data-start="125.0">that, like Spatial Videos renders content through a smaller floating window. </span></span><span class="sentence"><span data-start="129.0">This let's people watch their videos, in stereo, </span></span><span class="sentence"><span data-start="132.0">while still being able to interact with other apps.</p><p></span></span><span class="sentence"><span data-start="135.0">Each of these experiences look great like this, </span></span><span class="sentence"><span data-start="137.0">but they really shine in full immersion, </span></span><span class="sentence"><span data-start="139.0">where other apps get backgrounded, and the content takes focus. </span></span><span class="sentence"><span data-start="143.0">They each have their way of displaying, in full immersion. </span></span><span class="sentence"><span data-start="146.0">3D video docks into an environment, </span></span><span class="sentence"><span data-start="148.0">where the screen moves backwards and enlarges. </span></span><span class="sentence"><span data-start="151.0">This is my favorite way to watch movies, both 2D and 3D.</p><p></span></span><span class="sentence"><span data-start="156.0">To learn how to add docking to your own apps, </span></span><span class="sentence"><span data-start="158.0">check out the video titled </span></span><span class="sentence"><span data-start="159.0">"Enhance video playback and immersion in your custom app environment" </span></span><span class="sentence"><span data-start="163.0">Spatial video expands into it's immersive presentation, </span></span><span class="sentence"><span data-start="166.0">where the content is scaled to match the real size of objects. </span></span><span class="sentence"><span data-start="170.0">The edge of the frame disappears </span></span><span class="sentence"><span data-start="171.0">and the content blends seamlessly into the real world, </span></span><span class="sentence"><span data-start="174.0">so it feels like you're in the content, not just looking at it.</p><p></span></span><span class="sentence"><span data-start="178.0">People can fully immerse themselves in a spatial video </span></span><span class="sentence"><span data-start="180.0">by tapping the Immersive button </span></span><span class="sentence"><span data-start="182.0">in the top-right corner, </span></span><span class="sentence"><span data-start="184.0">and collapse it with the exit button at the bottom.</p><p></span></span><span class="sentence"><span data-start="188.0">This allows them to return to a windowed presentation </span></span><span class="sentence"><span data-start="190.0">that allows multi-tasking with other apps in the shared space.</p><p></span></span><span class="sentence"><span data-start="194.0">For Apple Immersive Video, </span></span><span class="sentence"><span data-start="196.0">the video expands into it's native experience, </span></span><span class="sentence"><span data-start="198.0">the video screen wraps around the viewer, and passthrough is disabled altogether, </span></span><span class="sentence"><span data-start="202.0">putting you right inside the action. </span></span><span class="sentence"><span data-start="204.0">This unlocks new possibilities for professional creative storytelling, </span></span><span class="sentence"><span data-start="208.0">where the viewer can be transported into the story, </span></span><span class="sentence"><span data-start="210.0">in the highest possible fidelity.</p><p></span></span><span class="sentence"><span data-start="213.0">Together, 3D video, Spatial Video, and Apple Immersive video </span></span><span class="sentence"><span data-start="216.0">create a rich ecosystem of stereoscopic content, </span></span><span class="sentence"><span data-start="219.0">each well-suited to different contexts. </span></span><span class="sentence"><span data-start="221.0">And these are just some of the stereo media experiences </span></span><span class="sentence"><span data-start="224.0">available on visionOS. </span></span><span class="sentence"><span data-start="226.0">There's also Spatial photos, </span></span><span class="sentence"><span data-start="227.0">which use the same portal and immersive presentations </span></span><span class="sentence"><span data-start="230.0">as spatial video. </span></span><span class="sentence"><span data-start="231.0">Custom video experiences, that you can build with APIs </span></span><span class="sentence"><span data-start="234.0">and AVFoundation, and RealityKit. </span></span><span class="sentence"><span data-start="236.0">And, the same way photos and videos are enhanced with stereoscopy, </span></span><span class="sentence"><span data-start="239.0">real-time 3D content can also look amazing in stereo, </span></span><span class="sentence"><span data-start="242.0">especially when that content is interactive. </span></span><span class="sentence"><span data-start="245.0">For more details on how to achieve that, checkout the video: </span></span><span class="sentence"><span data-start="247.0">"Bring your iOS or iPadOS game to visionOS" </span></span><span class="sentence"><span data-start="251.0">Now that we know what spatial media is, let's see how we can add them to our apps. </span></span><span class="sentence"><span data-start="255.0">In this section, we'll go over three new areas of APIs. </span></span><span class="sentence"><span data-start="259.0">Recording spatial videos, </span></span><span class="sentence"><span data-start="260.0">detecting if a file is spatial and loading it, </span></span><span class="sentence"><span data-start="262.0">and different options for presenting it on visionOS. </span></span><span class="sentence"><span data-start="265.0">You'll notice throughout this section </span></span><span class="sentence"><span data-start="267.0">that there's no new framework for spatial media. </span></span><span class="sentence"><span data-start="269.0">That's because it's all been integrated </span></span><span class="sentence"><span data-start="271.0">into the existing Apple frameworks you already know and love. </span></span><span class="sentence"><span data-start="274.0">AVFoundation, PhotoKit, QuickLook, WebKit, and more. </span></span><span class="sentence"><span data-start="277.0">With a just a few lines of code, you can add spatial media to your apps, </span></span><span class="sentence"><span data-start="280.0">the same way you would for other types of media. </span></span><span class="sentence"><span data-start="283.0">First, a look at how spatial video gets recorded.</p><p></span></span><span class="sentence"><span data-start="287.0">On the iPhone 15 Pro, we made the enabling change </span></span><span class="sentence"><span data-start="290.0">to put the wide and ultrawide cameras side-by-side, </span></span><span class="sentence"><span data-start="292.0">instead of diagonally. </span></span><span class="sentence"><span data-start="294.0">This means that when the phone is held in landscape orientation, </span></span><span class="sentence"><span data-start="297.0">the two cameras are on the same horizontal baseline, </span></span><span class="sentence"><span data-start="300.0">oriented just like human eyes are. </span></span><span class="sentence"><span data-start="302.0">This is what enables spatial video, in the Camera app. </span></span><span class="sentence"><span data-start="305.0">And we're now making that API public, so any app can record spatial video. </span></span><span class="sentence"><span data-start="310.0">Let's see how.</p><p></span></span><span class="sentence"><span data-start="311.0">We'll write some code to record normal 2D video, </span></span><span class="sentence"><span data-start="314.0">then extend it for spatial.</p><p></span></span><span class="sentence"><span data-start="317.0">With AVCapture, we'll be using the following data flow. </span></span><span class="sentence"><span data-start="319.0">We first need a deviceInput, </span></span><span class="sentence"><span data-start="321.0">that represents input from a CaptureDevice, </span></span><span class="sentence"><span data-start="323.0">like a camera. </span></span><span class="sentence"><span data-start="324.0">We then need an MovieFileOutput, </span></span><span class="sentence"><span data-start="325.0">that manages the output and writes it to disk. </span></span><span class="sentence"><span data-start="328.0">The input and output are connected with an AVCapture Connection, </span></span><span class="sentence"><span data-start="331.0">and an AVCaptureSession coordinates the data flow </span></span><span class="sentence"><span data-start="333.0">between these components.</p><p></span></span><span class="sentence"><span data-start="337.0">Let's write that out in code. </span></span><span class="sentence"><span data-start="338.0">We first create an AVCaptureSession, </span></span><span class="sentence"><span data-start="341.0">then create an AVCaptureDevice, </span></span><span class="sentence"><span data-start="342.0">setting it to the default systemPreferredCamera, for now.</p><p></span></span><span class="sentence"><span data-start="346.0">Then, we add an input to the session.</p><p></span></span><span class="sentence"><span data-start="350.0">Add an output to the session.</p><p></span></span><span class="sentence"><span data-start="352.0">Commit the configuration, and start running it.</p><p></span></span><span class="sentence"><span data-start="355.0">If you've used the Camera Capture APIs before, </span></span><span class="sentence"><span data-start="357.0">this flow should look extremely familiar to you. </span></span><span class="sentence"><span data-start="360.0">If you haven't, I'd recommend checking out </span></span><span class="sentence"><span data-start="362.0">the AVCam sample code project, on developer.apple.com </span></span><span class="sentence"><span data-start="367.0">Now, let's extend this code to record spatial video. </span></span><span class="sentence"><span data-start="370.0">We just have to do three things. </span></span><span class="sentence"><span data-start="372.0">Change the AVCaptureDevice, pick a supported video format, </span></span><span class="sentence"><span data-start="375.0">and enable spatial video recording, on the output.</p><p></span></span><span class="sentence"><span data-start="379.0">First, we'll change the AVCaptureDevice. </span></span><span class="sentence"><span data-start="382.0">We'll use the builtInDualWideCamera, </span></span><span class="sentence"><span data-start="383.0">since spatial video requires the wide and ultra wide cameras </span></span><span class="sentence"><span data-start="386.0">to be streaming simultaneously.</p><p></span></span><span class="sentence"><span data-start="391.0">Next, we'll pick a video format that supports spatial video. </span></span><span class="sentence"><span data-start="394.0">We iterate through the formats in the videoDevice, </span></span><span class="sentence"><span data-start="397.0">checking if isSpatialVideoCaptureSupported is true. </span></span><span class="sentence"><span data-start="400.0">When we find one for which it is, </span></span><span class="sentence"><span data-start="401.0">we make it the activeFormat on the videoDevice. </span></span><span class="sentence"><span data-start="404.0">Let's make sure to lock and unlock the videoDevice appropriately. </span></span><span class="sentence"><span data-start="408.0">And let's add some error handling. </span></span><span class="sentence"><span data-start="410.0">We'll return false if we don't find any spatial formats </span></span><span class="sentence"><span data-start="412.0">that meet the criteria.</p><p></span></span><span class="sentence"><span data-start="416.0">Finally, let's check that spatial video capture is supported </span></span><span class="sentence"><span data-start="419.0">and when it is, set isSpatialVideoCaptureEnabled to true.</p><p></span></span><span class="sentence"><span data-start="424.0">Note that this only works on iPhone 15Pro, and isSpatialVideoCaptureSupported </span></span><span class="sentence"><span data-start="429.0">will return false on other devices. </span></span><span class="sentence"><span data-start="431.0">In that case, you'll need to handle that error appropriately.</p><p></span></span><span class="sentence"><span data-start="435.0">And that's it! </span></span><span class="sentence"><span data-start="436.0">With just those three small changes, we're all set to record spatial video! </span></span><span class="sentence"><span data-start="439.0">All of the complexity of synchronization, camera calibration, </span></span><span class="sentence"><span data-start="442.0">encoding, and metadata writing are abstracted away. </span></span><span class="sentence"><span data-start="445.0">You just get a fully formed spatial video file on disk, </span></span><span class="sentence"><span data-start="448.0">from the movieFileOutput. </span></span><span class="sentence"><span data-start="450.0">And while it really is that easy, there's two more things we can add </span></span><span class="sentence"><span data-start="453.0">to get even better quality recordings. </span></span><span class="sentence"><span data-start="455.0">Improved video stabilization and a great preview. </span></span><span class="sentence"><span data-start="457.0">Let's see how we can do that.</p><p></span></span><span class="sentence"><span data-start="460.0">To get the best quality stabilization, </span></span><span class="sentence"><span data-start="462.0">set the preferredVideoStabilizationMode to cinematicExtendedEnhanced. </span></span><span class="sentence"><span data-start="467.0">This uses a longer lookahead window and crops more of the frame, </span></span><span class="sentence"><span data-start="470.0">to get even smoother videos. </span></span><span class="sentence"><span data-start="473.0">Smooth video is always desirable, but it's especially important on visionOS, </span></span><span class="sentence"><span data-start="477.0">since the screen sizes can be made much-much larger, than other devices.</p><p></span></span><span class="sentence"><span data-start="484.0">You can get a video preview feed with the AVCaptureVideoPreviewLayer API, </span></span><span class="sentence"><span data-start="488.0">the same way you would for other video formats. </span></span><span class="sentence"><span data-start="490.0">However, since the iPhone display is monocular, </span></span><span class="sentence"><span data-start="493.0">we can't give you a spatial preview. </span></span><span class="sentence"><span data-start="495.0">So it always shows the wide camera, regardless of device orientation.</p><p></span></span><span class="sentence"><span data-start="501.0">It's important to note, </span></span><span class="sentence"><span data-start="502.0">that the two cameras used for spatial video </span></span><span class="sentence"><span data-start="504.0">the wide and the ultra wide, are actually different kinds of cameras! </span></span><span class="sentence"><span data-start="507.0">The wide is the best camera on iPhone for general photography, </span></span><span class="sentence"><span data-start="510.0">and the ultra wide is optimised for dramatic wide angle shots </span></span><span class="sentence"><span data-start="513.0">and close-up focus. </span></span><span class="sentence"><span data-start="515.0">The two cameras each have different light-gathering abilities, </span></span><span class="sentence"><span data-start="517.0">and minimum focus distances. </span></span><span class="sentence"><span data-start="520.0">When shooting spatial, </span></span><span class="sentence"><span data-start="521.0">most of the time these differences aren't too noticeable, </span></span><span class="sentence"><span data-start="523.0">thanks to the computational photography techniques </span></span><span class="sentence"><span data-start="525.0">we use to correct them. </span></span><span class="sentence"><span data-start="527.0">However, when shooting spatial videos in low-light, </span></span><span class="sentence"><span data-start="530.0">the noise levels in each camera might be different, </span></span><span class="sentence"><span data-start="532.0">causing discomfort when viewed in Vision Pro. </span></span><span class="sentence"><span data-start="534.0">Similarly, shooting a subject closer </span></span><span class="sentence"><span data-start="536.0">than one of the cameras' minimum focus distances, </span></span><span class="sentence"><span data-start="538.0">can also cause a focus mismatch, which can be uncomfortable. </span></span><span class="sentence"><span data-start="542.0">Since the iPhone preview is monocular, </span></span><span class="sentence"><span data-start="544.0">you might not notice these issues until you view the videos later, </span></span><span class="sentence"><span data-start="547.0">on Vision Pro. </span></span><span class="sentence"><span data-start="548.0">And by then, </span></span><span class="sentence"><span data-start="549.0">the moment you were trying to capture might have passed, </span></span><span class="sentence"><span data-start="551.0">and it's too late to re-record it.</p><p></span></span><span class="sentence"><span data-start="553.0">To address this problem, </span></span><span class="sentence"><span data-start="555.0">we created a new spatialCaptureDiscomfortReasons variable </span></span><span class="sentence"><span data-start="558.0">on AVCaptureDevice. </span></span><span class="sentence"><span data-start="560.0">You can observe this in your app with Key Value Observation, </span></span><span class="sentence"><span data-start="563.0">and render appropriate Guidance UI when the .subjectTooClose </span></span><span class="sentence"><span data-start="566.0">or .notEnoughLight conditions are detected.</p><p></span></span><span class="sentence"><span data-start="571.0">Here's the iPhone Camera app, </span></span><span class="sentence"><span data-start="573.0">surfacing warnings when I get too close to my subject, </span></span><span class="sentence"><span data-start="575.0">and dismissing them when I move back. </span></span><span class="sentence"><span data-start="578.0">We recommend that you show some similar guidance UI in your apps.</p><p></span></span><span class="sentence"><span data-start="582.0">Now that we recorded some spatial video, let's see how we can play it back. </span></span><span class="sentence"><span data-start="586.0">The first step is to detect that an asset is spatial, and load it.</p><p></span></span><span class="sentence"><span data-start="590.0">There's a few different ways to do that, PhotosPicker, PhotoKit, </span></span><span class="sentence"><span data-start="594.0">and AVAssetPlaybackAssistant.</p><p></span></span><span class="sentence"><span data-start="598.0">The PhotosPicker API presents a view </span></span><span class="sentence"><span data-start="600.0">that helps users choose assets from their Photo Library. </span></span><span class="sentence"><span data-start="602.0">It now supports filtering on spatial assets. </span></span><span class="sentence"><span data-start="605.0">Specify .spatialMedia in the matching parameter, </span></span><span class="sentence"><span data-start="607.0">and it will filter the user's library </span></span><span class="sentence"><span data-start="609.0">to only show them their spatial photos and videos.</p><p></span></span><span class="sentence"><span data-start="613.0">If you don't need input from the user, you can use PhotoKit </span></span><span class="sentence"><span data-start="616.0">to programmatically fetch all spatial assets </span></span><span class="sentence"><span data-start="618.0">from the user's Photo Library. </span></span><span class="sentence"><span data-start="620.0">Just set spatialMedia as your PHAssetMediaSubtype, </span></span><span class="sentence"><span data-start="623.0">when constructing your fetch predicate.</p><p></span></span><span class="sentence"><span data-start="627.0">We can also modify the fetch request to only return spatial photos.</p><p></span></span><span class="sentence"><span data-start="632.0">Or, only return spatial videos.</p><p></span></span><span class="sentence"><span data-start="637.0">And for video, you can also use AVAssetPlaybackAssistant. </span></span><span class="sentence"><span data-start="640.0">It's playbackConfigurationOptions can be queried </span></span><span class="sentence"><span data-start="643.0">to check if a local asset is spatial.</p><p></span></span><span class="sentence"><span data-start="645.0">This is a great option if your app loads videos </span></span><span class="sentence"><span data-start="647.0">from sources outside of the Photo Library.</p><p></span></span><span class="sentence"><span data-start="651.0">Now that we can load our spatial content, let's present it. </span></span><span class="sentence"><span data-start="653.0">Again, there's a few different options to do this.</p><p></span></span><span class="sentence"><span data-start="657.0">There is PreviewApplication API, in the QuickLook framework, </span></span><span class="sentence"><span data-start="659.0">that supports photos and videos, </span></span><span class="sentence"><span data-start="662.0">the Element FullScreen API, in Javascript, </span></span><span class="sentence"><span data-start="664.0">that supports loading spatial photos from the web, </span></span><span class="sentence"><span data-start="667.0">and AVPlayerViewController, in AVKit thats supports spatial video.</p><p></span></span><span class="sentence"><span data-start="672.0">QuickLook is the system standard way to quickly open files on visionOS. </span></span><span class="sentence"><span data-start="676.0">With the new PreviewApplication API, </span></span><span class="sentence"><span data-start="678.0">you can now spawn a QuickLook scene from inside your own app, </span></span><span class="sentence"><span data-start="681.0">that hosts your own content. </span></span><span class="sentence"><span data-start="683.0">It supports both spatial photos and videos, </span></span><span class="sentence"><span data-start="685.0">and uses the full spatial presentation, just like the Photos app. </span></span><span class="sentence"><span data-start="689.0">For more information about the PreviewApplication API, </span></span><span class="sentence"><span data-start="692.0">check out the video: </span></span><span class="sentence"><span data-start="693.0">"What's new in Quick Look for spatial computing" </span></span><span class="sentence"><span data-start="696.0">Then, there’s the Element FullScreen API in Javascript, </span></span><span class="sentence"><span data-start="699.0">which allows spatial photos to be opened from a webpage in Safari. </span></span><span class="sentence"><span data-start="703.0">Like PreviewApplication, this opens in a new scene, </span></span><span class="sentence"><span data-start="706.0">and comes with the full spatial presentation. </span></span><span class="sentence"><span data-start="709.0">To learn more about the FullScreen API check out the video: </span></span><span class="sentence"><span data-start="712.0">"Optimize for the Spatial Web" </span></span><span class="sentence"><span data-start="714.0">Finally, there’s AVPlayerViewController, </span></span><span class="sentence"><span data-start="716.0">our cross-platform API for playing all types of video content. </span></span><span class="sentence"><span data-start="719.0">It supports both 2D & 3D video, </span></span><span class="sentence"><span data-start="721.0">and so it’s a great option when you want to display both types of content, </span></span><span class="sentence"><span data-start="725.0">with a consistent presentation style. </span></span><span class="sentence"><span data-start="727.0">It also support HTTP Live Streaming, for spatial video.</p><p></span></span><span class="sentence"><span data-start="731.0">There are a few things to keep in mind, </span></span><span class="sentence"><span data-start="733.0">when using AVPlayerViewController with spatial video. </span></span><span class="sentence"><span data-start="736.0">The video only displays in 3D when it becomes fullscreen. </span></span><span class="sentence"><span data-start="739.0">In the inline presentation, it’ll display as 2D. </span></span><span class="sentence"><span data-start="742.0">The easiest way to make content fullscreen is to size the AVPlayerViewController, </span></span><span class="sentence"><span data-start="746.0">to match the frame of the WindowScene.</p><p></span></span><span class="sentence"><span data-start="748.0">Note that even in fullscreen, </span></span><span class="sentence"><span data-start="750.0">AVPlayerViewController will use the 3D video presentation, </span></span><span class="sentence"><span data-start="753.0">not the spatial one. </span></span><span class="sentence"><span data-start="755.0">Since spatial videos are built on top of MVHEVC, </span></span><span class="sentence"><span data-start="757.0">they’re also valid as 3D videos, </span></span><span class="sentence"><span data-start="759.0">which is how AVPlayerViewController will treat them. </span></span><span class="sentence"><span data-start="762.0">If your app needs the full spatial presentation, </span></span><span class="sentence"><span data-start="764.0">use PreviewApplication, instead.</p><p></span></span><span class="sentence"><span data-start="767.0">Finally, as you design your apps, </span></span><span class="sentence"><span data-start="769.0">try to minimize the amount of UI placed directly on top of the video. </span></span><span class="sentence"><span data-start="773.0">Uncluttered UI keeps the focus on the content, </span></span><span class="sentence"><span data-start="775.0">and minimizes the risk of depth conflicts.</p><p></span></span><span class="sentence"><span data-start="778.0">We’ve now seen multiple ways to record, detect, </span></span><span class="sentence"><span data-start="780.0">load, and present spatial media. </span></span><span class="sentence"><span data-start="783.0">As an app developer, the APIs we just saw are all you need to get started </span></span><span class="sentence"><span data-start="787.0">using spatial media in your apps.</p><p></span></span><span class="sentence"><span data-start="789.0">But for those who want to create custom spatial media, </span></span><span class="sentence"><span data-start="792.0">let’s take a look under the hood.</p><p></span></span><span class="sentence"><span data-start="795.0">At a file format level, a spatial video is a stereo MV-HEVC video </span></span><span class="sentence"><span data-start="799.0">with extra spatial metadata.</p><p></span></span><span class="sentence"><span data-start="802.0">And a spatial photo is a stereo HEIC, </span></span><span class="sentence"><span data-start="804.0">with two images in a stereo group, along with some spatial metadata. </span></span><span class="sentence"><span data-start="808.0">To understand how to read and write these files, </span></span><span class="sentence"><span data-start="810.0">we have two sample code projects and an article, </span></span><span class="sentence"><span data-start="812.0">on developer.apple.com. </span></span><span class="sentence"><span data-start="814.0">Now, let’s take a deeper look at the spatial metadata, </span></span><span class="sentence"><span data-start="817.0">common to both file formats. </span></span><span class="sentence"><span data-start="819.0">Spatial metadata comprises of a few things. </span></span><span class="sentence"><span data-start="822.0">There’s the projection. </span></span><span class="sentence"><span data-start="823.0">That defines the relationship between objects in the world, </span></span><span class="sentence"><span data-start="825.0">and pixels in the image. </span></span><span class="sentence"><span data-start="827.0">Spatial photos and videos always use the rectilinear projection.</p><p></span></span><span class="sentence"><span data-start="831.0">Then there’s the baseline and field of view, </span></span><span class="sentence"><span data-start="833.0">these describe physical properties of the camera </span></span><span class="sentence"><span data-start="835.0">that capture the spatial asset. </span></span><span class="sentence"><span data-start="838.0">And there’s disparity adjustment, </span></span><span class="sentence"><span data-start="839.0">which controls the 3D effect in the windowed presentation. </span></span><span class="sentence"><span data-start="843.0">Additionally, there are some guidelines </span></span><span class="sentence"><span data-start="844.0">for how the left and right images should be created. </span></span><span class="sentence"><span data-start="847.0">Since these are image characteristics, stored as pixels in the image, </span></span><span class="sentence"><span data-start="850.0">they’re not explicitly metadata fields, </span></span><span class="sentence"><span data-start="852.0">and aren’t enforced when checking if a file is spatial. </span></span><span class="sentence"><span data-start="855.0">However, they’re still important to understand and get right </span></span><span class="sentence"><span data-start="858.0">for the optimal viewing experience.</p><p></span></span><span class="sentence"><span data-start="860.0">For optimal image characteristics </span></span><span class="sentence"><span data-start="862.0">the left and right images should be stereo rectified, </span></span><span class="sentence"><span data-start="864.0">have optical axis alignment, and have no vertical disparity. </span></span><span class="sentence"><span data-start="869.0">That’s a lot of new technical terms! </span></span><span class="sentence"><span data-start="871.0">To understand them better, let’s see an example.</p><p></span></span><span class="sentence"><span data-start="874.0">Here’s Howie the hummingbird, </span></span><span class="sentence"><span data-start="876.0">who’ll be the model for our spatial photoshoot. </span></span><span class="sentence"><span data-start="878.0">To capture him, I’ve got two cameras in a stereo pair, </span></span><span class="sentence"><span data-start="881.0">aligned horizontally.</p><p></span></span><span class="sentence"><span data-start="883.0">They each take a synchronized picture, </span></span><span class="sentence"><span data-start="885.0">that forms the left and right images of the stereo pair. </span></span><span class="sentence"><span data-start="888.0">These are pinhole cameras, so the images are rectilinear. </span></span><span class="sentence"><span data-start="891.0">meaning that straight lines in the world, appear straight in the images.</p><p></span></span><span class="sentence"><span data-start="896.0">Our first metadata field is the baseline, sometimes called the inter-axial distance, </span></span><span class="sentence"><span data-start="901.0">It defines the horizontal distance between the centers of the two cameras. </span></span><span class="sentence"><span data-start="905.0">The optimal distance to set the baseline, depends on the use-case. </span></span><span class="sentence"><span data-start="908.0">A value around 64mm will produce images closest to human vision, </span></span><span class="sentence"><span data-start="912.0">since that’s how far apart our eyes tend to be. </span></span><span class="sentence"><span data-start="914.0">But smaller values can be great especially when shooting close up scenes, </span></span><span class="sentence"><span data-start="918.0">and really large baselines are used to capture depth in far away objects, </span></span><span class="sentence"><span data-start="922.0">like for stereo landscape photography. </span></span><span class="sentence"><span data-start="924.0">The tradeoff for wide baselines is a miniaturization effect </span></span><span class="sentence"><span data-start="927.0">due to exaggerated depth.</p><p></span></span><span class="sentence"><span data-start="929.0">For this example, I’ll stick to a 64mm baseline.</p><p></span></span><span class="sentence"><span data-start="935.0">The next piece of metadata, the field of view, </span></span><span class="sentence"><span data-start="937.0">is the horizontal angle, in degrees, captured by each camera. </span></span><span class="sentence"><span data-start="940.0">Generally, the higher the field of view, the more immersive, </span></span><span class="sentence"><span data-start="943.0">since more of the scene is in view. </span></span><span class="sentence"><span data-start="945.0">However, for a fixed sensor, </span></span><span class="sentence"><span data-start="946.0">higher fields of view will spread more content </span></span><span class="sentence"><span data-start="949.0">across the same number of pixels, so the angular resolution will be lower. </span></span><span class="sentence"><span data-start="953.0">Additionally, since our projection is rectilinear. </span></span><span class="sentence"><span data-start="955.0">Fields of view greater that 90 degrees will be inefficient </span></span><span class="sentence"><span data-start="958.0">in their angular sampling density </span></span><span class="sentence"><span data-start="959.0">especially on the edges, and thus, aren’t really recommended. </span></span><span class="sentence"><span data-start="963.0">For this example, I’m going to use 60 degrees for the field of view.</p><p></span></span><span class="sentence"><span data-start="971.0">Now let’s check all of our image characteristics. </span></span><span class="sentence"><span data-start="973.0">The first guideline states </span></span><span class="sentence"><span data-start="975.0">that the images should be stereo rectified, </span></span><span class="sentence"><span data-start="977.0">meaning that that the optical axes of the two cameras are parallel, </span></span><span class="sentence"><span data-start="980.0">as shown here. </span></span><span class="sentence"><span data-start="981.0">And the two images are on the same plane. </span></span><span class="sentence"><span data-start="983.0">If the optical axes of the cameras aren’t parallel, as shown here, </span></span><span class="sentence"><span data-start="987.0">the images will not be co-planar, and thus, aren’t stereo rectified. </span></span><span class="sentence"><span data-start="991.0">If that’s the case, you’ll have to undistort them, </span></span><span class="sentence"><span data-start="993.0">with an image processing technique, called stereo rectification.</p><p></span></span><span class="sentence"><span data-start="997.0">Next, let's make sure the image centers are aligned with the optical centers. </span></span><span class="sentence"><span data-start="1002.0">This means that the center pixel of each image </span></span><span class="sentence"><span data-start="1004.0">is aligned with the optical axis. </span></span><span class="sentence"><span data-start="1006.0">This is true by default for pinhole cameras, </span></span><span class="sentence"><span data-start="1008.0">but there’s a few subtle ways we can accidentally break this alignment.</p><p></span></span><span class="sentence"><span data-start="1012.0">To see, let’s take a closer look at our images.</p><p></span></span><span class="sentence"><span data-start="1016.0">Here’s our stereo image pair, </span></span><span class="sentence"><span data-start="1018.0">with an image center that’s aligned with the optical axis. </span></span><span class="sentence"><span data-start="1020.0">But if we crop the images, the center pixel will change. </span></span><span class="sentence"><span data-start="1024.0">The new center pixel is no longer aligned with the optical axis, </span></span><span class="sentence"><span data-start="1027.0">so this cropped stereo pair is sub-optimal. </span></span><span class="sentence"><span data-start="1030.0">Similarly, shifting the images left and right </span></span><span class="sentence"><span data-start="1032.0">will also change the center pixel, and break this guideline. </span></span><span class="sentence"><span data-start="1036.0">Applying these kinds of horizontal shifts is a common practice in 3D filmmaking, </span></span><span class="sentence"><span data-start="1040.0">to achieve artistic effect. </span></span><span class="sentence"><span data-start="1041.0">But it isn't recommended for spatial media. </span></span><span class="sentence"><span data-start="1044.0">To achieve those effects, we have the disparity adjustment metadata, </span></span><span class="sentence"><span data-start="1047.0">which we’ll come back to later. </span></span><span class="sentence"><span data-start="1049.0">First, let’s make sure we have no vertical disparity. </span></span><span class="sentence"><span data-start="1052.0">The easiest way to do this is to take your left and right images, </span></span><span class="sentence"><span data-start="1055.0">and identify a feature point common to both images. </span></span><span class="sentence"><span data-start="1058.0">Here, the beak of the bird. </span></span><span class="sentence"><span data-start="1060.0">And draw a line between them. </span></span><span class="sentence"><span data-start="1062.0">If that line is perfectly horizontal, then the images are correctly aligned, </span></span><span class="sentence"><span data-start="1065.0">with no vertical disparity.</p><p></span></span><span class="sentence"><span data-start="1068.0">Here’s a different stereo pair, where the cameras were misaligned.</p><p></span></span><span class="sentence"><span data-start="1072.0">We can check for vertical disparity by marking out feature points, </span></span><span class="sentence"><span data-start="1075.0">and connecting them. </span></span><span class="sentence"><span data-start="1076.0">Here, the line between the feature points isn’t perfectly horizontal. </span></span><span class="sentence"><span data-start="1080.0">This means that the images have vertical disparity, </span></span><span class="sentence"><span data-start="1083.0">and will be uncomfortable to view in Vision Pro.</p><p></span></span><span class="sentence"><span data-start="1087.0">Let’s review what’ve done so far. </span></span><span class="sentence"><span data-start="1089.0">We’ve got our left and right frames, that we’ve ensured are rectilinear, </span></span><span class="sentence"><span data-start="1093.0">stereo rectified, optical axis aligned, and have no vertical disparity. </span></span><span class="sentence"><span data-start="1098.0">We also know our baseline and field of view.</p><p></span></span><span class="sentence"><span data-start="1101.0">Now let’s see how this content gets rendered. </span></span><span class="sentence"><span data-start="1104.0">That’s where the magic happens, </span></span><span class="sentence"><span data-start="1105.0">and where all this careful camera calibration will finally pay off.</p><p></span></span><span class="sentence"><span data-start="1109.0">With the information provided, the renderer can construct a camera model </span></span><span class="sentence"><span data-start="1112.0">that defines how objects in the world were captured by the cameras.</p><p></span></span><span class="sentence"><span data-start="1119.0">Those rays are then traced out in reverse, to render two images, </span></span><span class="sentence"><span data-start="1122.0">at the correct size and distance.</p><p></span></span><span class="sentence"><span data-start="1125.0">When viewed in Vision Pro, </span></span><span class="sentence"><span data-start="1127.0">one image is displayed to each of the viewer’s eyes. </span></span><span class="sentence"><span data-start="1130.0">Their visual system fuses those two images into a 3D scene, </span></span><span class="sentence"><span data-start="1134.0">and perceives a 3D object. </span></span><span class="sentence"><span data-start="1137.0">When the files are constructed correctly, </span></span><span class="sentence"><span data-start="1139.0">with accurate metadata, and ensuring </span></span><span class="sentence"><span data-start="1140.0">all the image characteristics guidelines are met, </span></span><span class="sentence"><span data-start="1143.0">the perceived image that your eyes see, </span></span><span class="sentence"><span data-start="1144.0">will exactly match the real object that the cameras saw.</p><p></span></span><span class="sentence"><span data-start="1148.0">You’re effectively teleported back to that moment, </span></span><span class="sentence"><span data-start="1151.0">replacing the cameras with your eyes. </span></span><span class="sentence"><span data-start="1153.0">This is what creates that magical feeling of "reliving a moment", </span></span><span class="sentence"><span data-start="1156.0">in first-person.</p><p></span></span><span class="sentence"><span data-start="1159.0">Our spatial photo can be equally powerful in the shared space. </span></span><span class="sentence"><span data-start="1162.0">In this mode, </span></span><span class="sentence"><span data-start="1163.0">visionOS displays these images in a window, </span></span><span class="sentence"><span data-start="1165.0">scaling down the scene while still rendering it stereoscopically. </span></span><span class="sentence"><span data-start="1169.0">The goal here is not to be perfectly true-to-life, </span></span><span class="sentence"><span data-start="1171.0">but rather to provide an artistically and emotionally resonant 3D effect. </span></span><span class="sentence"><span data-start="1176.0">To make sure people are comfortable viewing content in a window, </span></span><span class="sentence"><span data-start="1178.0">we introduce the last piece of spatial metadata, </span></span><span class="sentence"><span data-start="1181.0">the disparity adjustment.</p><p></span></span><span class="sentence"><span data-start="1183.0">If you’re familiar with stereo photography, </span></span><span class="sentence"><span data-start="1185.0">the disparity adjustment is a hint to the renderer, </span></span><span class="sentence"><span data-start="1187.0">on where to place the zero parallax plane. </span></span><span class="sentence"><span data-start="1190.0">It’s sometimes called the convergence adjustment </span></span><span class="sentence"><span data-start="1192.0">or a horizontal image translation.</p><p></span></span><span class="sentence"><span data-start="1196.0">Really it just represents a horizontal offset, </span></span><span class="sentence"><span data-start="1198.0">encoded as a percentage of the image width.</p><p></span></span><span class="sentence"><span data-start="1201.0">A negative value will push the left frame to the right, </span></span><span class="sentence"><span data-start="1203.0">and the right frame to the left. </span></span><span class="sentence"><span data-start="1205.0">A positive value will push them in the opposite direction.</p><p></span></span><span class="sentence"><span data-start="1210.0">As the images shift horizontally, </span></span><span class="sentence"><span data-start="1212.0">the 3D scene perceived by your brain will shift in depth, </span></span><span class="sentence"><span data-start="1215.0">along the z-axis. </span></span><span class="sentence"><span data-start="1217.0">A negative value therefore, </span></span><span class="sentence"><span data-start="1218.0">will make content appear closer to the viewer, </span></span><span class="sentence"><span data-start="1220.0">and a positive value will push it further away. </span></span><span class="sentence"><span data-start="1223.0">Be careful when setting this value! </span></span><span class="sentence"><span data-start="1225.0">Too large of a negative value can cause depth conflicts, </span></span><span class="sentence"><span data-start="1228.0">and too large of a positive value can cause your eyes to diverge, </span></span><span class="sentence"><span data-start="1231.0">especially for objects in the background, which can be uncomfortable. </span></span><span class="sentence"><span data-start="1234.0">For this scene, </span></span><span class="sentence"><span data-start="1235.0">I’m going to pick a value that places the hummingbird </span></span><span class="sentence"><span data-start="1237.0">just beyond the front of the window. </span></span><span class="sentence"><span data-start="1239.0">A shift of even a couple percentage points is enough to dramatically alter </span></span><span class="sentence"><span data-start="1243.0">the perception of the image, </span></span><span class="sentence"><span data-start="1244.0">so make sure to test in Vision Pro, </span></span><span class="sentence"><span data-start="1245.0">when picking a value for the disparity adjustment.</p><p></span></span><span class="sentence"><span data-start="1249.0">We can now add in our horizontal disparity adjustment, </span></span><span class="sentence"><span data-start="1251.0">and with that, we have all the inputs we need </span></span><span class="sentence"><span data-start="1253.0">to construct a spatial asset. </span></span><span class="sentence"><span data-start="1255.0">All that’s left is to package up this data into the appropriate file format. </span></span><span class="sentence"><span data-start="1259.0">Stereo MVHEVC for video, and a stereo HEIC for photos.</p><p></span></span><span class="sentence"><span data-start="1265.0">Our final creation now renders correctly in Apple Vision Pro, </span></span><span class="sentence"><span data-start="1268.0">and looks amazing, </span></span><span class="sentence"><span data-start="1269.0">in both the windowed presentation, and when fully immersive.</p><p></span></span><span class="sentence"><span data-start="1274.0">Let’s wrap it up. </span></span><span class="sentence"><span data-start="1276.0">In this talk, we’ve learned about the multiple types of stereo media on visionOS. </span></span><span class="sentence"><span data-start="1280.0">3D videos, Apple immersive videos, and spatial photos and videos. </span></span><span class="sentence"><span data-start="1285.0">We’ve seen how to capture, detect, and display </span></span><span class="sentence"><span data-start="1287.0">spatial photos and videos in your apps, </span></span><span class="sentence"><span data-start="1289.0">and we’ve discovered how to create your own spatial media </span></span><span class="sentence"><span data-start="1293.0">with accurate metadata and perfectly-aligned images </span></span><span class="sentence"><span data-start="1295.0">for a great experience in Vision Pro.</p><p></span></span><span class="sentence"><span data-start="1299.0">That’s it from me! </span></span><span class="sentence"><span data-start="1300.0">I can’t wait to see all the amazing new experiences you’ll build </span></span><span class="sentence"><span data-start="1302.0">with spatial media.</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>6:19 - <a class="jump-to-time-sample" href="/videos/play/wwdc2024/10166/?time=379" data-start-time="379">Spatial video capture on iPhone 15 Pro</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">class</span> <span class="syntax-title class_">CaptureManager</span> {
+    <span class="syntax-keyword">var</span> session: <span class="syntax-type">AVCaptureSession</span>!
+    <span class="syntax-keyword">var</span> input: <span class="syntax-type">AVCaptureDeviceInput</span>!
+    <span class="syntax-keyword">var</span> output: <span class="syntax-type">AVCaptureMovieFileOutput</span>!
+
+    <span class="syntax-keyword">func</span> <span class="syntax-title function_">setupSession</span>() <span class="syntax-keyword">throws</span> -&gt; <span class="syntax-type">Bool</span> {
+        session <span class="syntax-operator">=</span> <span class="syntax-type">AVCaptureSession</span>()
+        session.beginConfiguration()
+
+        <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> videoDevice <span class="syntax-operator">=</span> <span class="syntax-type">AVCaptureDevice</span>.default(
+            .builtInDualWideCamera, for: .video, position: .back
+        ) <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> <span class="syntax-literal">false</span> }
+
+        <span class="syntax-keyword">var</span> foundSpatialFormat <span class="syntax-operator">=</span> <span class="syntax-literal">false</span>
+        <span class="syntax-keyword">for</span> format <span class="syntax-keyword">in</span> videoDevice.formats {
+            <span class="syntax-keyword">if</span> format.isSpatialVideoCaptureSupported {
+                <span class="syntax-keyword">try</span> videoDevice.lockForConfiguration()
+                videoDevice.activeFormat <span class="syntax-operator">=</span> format
+                videoDevice.unlockForConfiguration()
+                foundSpatialFormat <span class="syntax-operator">=</span> <span class="syntax-literal">true</span>
+                <span class="syntax-keyword">break</span>
+            }
+        }
+        <span class="syntax-keyword">guard</span> foundSpatialFormat <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> <span class="syntax-literal">false</span> }
+
+        <span class="syntax-keyword">let</span> videoDeviceInput <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-type">AVCaptureDeviceInput</span>(device: videoDevice)
+        <span class="syntax-keyword">guard</span> session.canAddInput(videoDeviceInput) <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> <span class="syntax-literal">false</span> }
+        session.addInput(videoDeviceInput)
+        input <span class="syntax-operator">=</span> videoDeviceInput
+
+        <span class="syntax-keyword">let</span> movieFileOutput <span class="syntax-operator">=</span> <span class="syntax-type">AVCaptureMovieFileOutput</span>()
+        <span class="syntax-keyword">guard</span> session.canAddOutput(movieFileOutput) <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> <span class="syntax-literal">false</span> }
+        session.addOutput(movieFileOutput)
+        output <span class="syntax-operator">=</span> movieFileOutput
+
+        <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> connection <span class="syntax-operator">=</span> output.connection(with: .video) <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> <span class="syntax-literal">false</span> }
+        <span class="syntax-keyword">guard</span> connection.isVideoStabilizationSupported <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> <span class="syntax-literal">false</span> }
+        connection.preferredVideoStabilizationMode <span class="syntax-operator">=</span> .cinematicExtendedEnhanced
+
+        <span class="syntax-keyword">guard</span> movieFileOutput.isSpatialVideoCaptureSupported <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> <span class="syntax-literal">false</span> }
+        movieFileOutput.isSpatialVideoCaptureEnabled <span class="syntax-operator">=</span> <span class="syntax-literal">true</span>
+
+        session.commitConfiguration()
+        session.startRunning()
+        <span class="syntax-keyword">return</span> <span class="syntax-literal">true</span>
+    }
+
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>9:13 - <a class="jump-to-time-sample" href="/videos/play/wwdc2024/10166/?time=553" data-start-time="553">Observing spatial capture discomfort reasons</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">let</span> observation <span class="syntax-operator">=</span> videoDevice.observe(\.spatialCaptureDiscomfortReasons) { (device, change) <span class="syntax-keyword">in</span>
+    <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> newValue <span class="syntax-operator">=</span> change.newValue <span class="syntax-keyword">else</span> { <span class="syntax-keyword">return</span> }
+    <span class="syntax-keyword">if</span> newValue.contains(.subjectTooClose) {
+        <span class="syntax-comment">// Guide user to move back</span>
+    }
+    <span class="syntax-keyword">if</span> newValue.contains(.notEnoughLight) {
+        <span class="syntax-comment">// Guide user to find a brighter environment</span>
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>9:58 - <a class="jump-to-time-sample" href="/videos/play/wwdc2024/10166/?time=598" data-start-time="598">PhotosPicker</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">import</span> SwiftUI
+<span class="syntax-keyword">import</span> PhotosUI
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">PickerView</span>: <span class="syntax-title class_">View</span> {
+    <span class="syntax-meta">@State</span> <span class="syntax-keyword">var</span> selectedItem: <span class="syntax-type">PhotosPickerItem</span>?
+    <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+        <span class="syntax-type">PhotosPicker</span>(selection: <span class="syntax-variable">$selectedItem</span>, matching: .spatialMedia) {
+            <span class="syntax-type">Text</span>(<span class="syntax-string">&quot;Choose a spatial photo or video&quot;</span>)
+        }
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>10:14 - <a class="jump-to-time-sample" href="/videos/play/wwdc2024/10166/?time=614" data-start-time="614">PhotoKit - all spatial assets</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">import</span> Photos
+
+<span class="syntax-keyword">func</span> <span class="syntax-title function_">fetchSpatialAssets</span>() {
+    <span class="syntax-keyword">let</span> fetchOptions <span class="syntax-operator">=</span> <span class="syntax-type">PHFetchOptions</span>()
+    fetchOptions.predicate <span class="syntax-operator">=</span> <span class="syntax-type">NSPredicate</span>(
+        format: <span class="syntax-string">&quot;(mediaSubtypes &amp; %d) != 0&quot;</span>,
+        argumentArray: [<span class="syntax-type">PHAssetMediaSubtype</span>.spatialMedia.rawValue]
+    )
+    fetchResult <span class="syntax-operator">=</span> <span class="syntax-type">PHAsset</span>.fetchAssets(with: fetchOptions)
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>10:36 - <a class="jump-to-time-sample" href="/videos/play/wwdc2024/10166/?time=636" data-start-time="636">AVAssetPlaybackAssistant</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">import</span> AVFoundation
+
+<span class="syntax-keyword">extension</span> <span class="syntax-title class_">AVURLAsset</span> {
+    <span class="syntax-keyword">func</span> <span class="syntax-title function_">isSpatialVideo</span>() <span class="syntax-keyword">async</span> -&gt; <span class="syntax-type">Bool</span> {
+        <span class="syntax-keyword">let</span> assistant <span class="syntax-operator">=</span> <span class="syntax-type">AVAssetPlaybackAssistant</span>(asset: <span class="syntax-keyword">self</span>)
+        <span class="syntax-keyword">let</span> options <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> assistant.playbackConfigurationOptions
+        <span class="syntax-keyword">return</span> options.contains(.spatialVideo)
+    }
+}</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC24" 
+		data-event-id="wwdc2024-10166" 
+		data-session-id="10166" 
+		data-video-name="Build compelling spatial photo and video experiences" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?34212621148">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+	<developer-breadcrumbs>
+		<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+		<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2024/">WWDC24</a></li>		<li class="footer-breadcrumbs-item">Build compelling spatial photo and video experiences</li>
+	</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?35212621148">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?35212621148"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?03042643159"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?18162640138"></script>
+	<script src="/videos/scripts/hls/hls.min.js?18162640138"></script>
+</body>
+</html>

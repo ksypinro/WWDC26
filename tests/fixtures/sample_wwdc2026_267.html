@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <title>Migrate to Swift Testing - WWDC26 - Videos - Apple Developer</title>
+  <meta name="description" content="Fallback description">
+  <meta property="og:title" content="Migrate to Swift Testing - WWDC26 - Videos - Apple Developer">
+  <meta property="og:description" content="Fallback OG description">
+  <meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2026/267/4/example/cmaf.m3u8">
+  <meta itemprop="datePublished" content="2026-06-08">
+</head>
+<body>
+<main>
+  <video id="video" src="https://example.com/fallback.m3u8"></video>
+  <ul class="supplements hidden">
+    <li class="supplement details" data-supplement-id="details">
+      <h1>Migrate to Swift Testing</h1>
+      <p>Learn how to fearlessly adopt Swift Testing alongside your XCTests using test framework interoperability.</p>
+      <h2>Chapters</h2>
+      <ul class="no-bullet chapter-list">
+        <li class="chapter-item" data-start-time="7">0:07 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=7" data-start-time="7" data-chapter-end-time="68" data-chapter-lenght="61" data-chapter-index="1">Introduction</a></li>
+        <li class="chapter-item" data-start-time="68">1:08 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=68" data-start-time="68" data-chapter-end-time="170" data-chapter-lenght="102" data-chapter-index="2">Swift Testing basics</a></li>
+        <li class="chapter-item" data-start-time="170">2:50 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=170" data-start-time="170" data-chapter-end-time="348" data-chapter-lenght="178" data-chapter-index="3">Migration strategy</a></li>
+        <li class="chapter-item" data-start-time="348">5:48 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=348" data-start-time="348" data-chapter-end-time="463" data-chapter-lenght="115" data-chapter-index="4">Test framework interoperability</a></li>
+        <li class="chapter-item" data-start-time="463">7:43 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=463" data-start-time="463" data-chapter-end-time="782" data-chapter-lenght="319" data-chapter-index="5">Interoperability modes</a></li>
+        <li class="chapter-item" data-start-time="782">13:02 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=782" data-start-time="782" data-chapter-end-time="934" data-chapter-lenght="152" data-chapter-index="6">Common migration patterns</a></li>
+        <li class="chapter-item" data-start-time="934">15:34 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=934" data-start-time="934" data-chapter-end-time="1082" data-chapter-lenght="148" data-chapter-index="7">Parameterized tests</a></li>
+        <li class="chapter-item" data-start-time="1082">18:02 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=1082" data-start-time="1082" data-chapter-end-time="1204" data-chapter-lenght="122" data-chapter-index="8">Exit tests</a></li>
+        <li class="chapter-item" data-start-time="1204">20:04 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=1204" data-start-time="1204" data-chapter-end-time="1285" data-chapter-lenght="81" data-chapter-index="9">Next steps</a></li>
+      </ul>
+      <h2>Resources</h2>
+      <ul class="links small">
+        <li class="download">
+          <ul class="options">
+            <li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2026/267/4/example/downloads/wwdc2026-267_hd.mp4?dl=1">HD Video</a></li>
+            <li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2026/267/4/example/downloads/wwdc2026-267_sd.mp4?dl=1">SD Video</a></li>
+          </ul>
+        </li>
+      </ul>
+      <h2>Related Videos</h2>
+      <h4>WWDC26</h4>
+      <ul class="links small">
+        <li class="video"><a href="/videos/play/wwdc2026/262">What’s new in Swift</a></li>
+      </ul>
+      <h4>WWDC24</h4>
+      <ul class="links small">
+        <li class="video"><a href="/videos/play/wwdc2024/10195">Go further with Swift Testing</a></li>
+        <li class="video"><a href="/videos/play/wwdc2024/10179">Meet Swift Testing</a></li>
+      </ul>
+    </li>
+    <li class="supplement transcript" data-supplement-id="transcript">
+      <section id="transcript-content">
+        <p><span class="sentence"><span data-start="7.0">Hi! My name is Jerry.</span></span><span class="sentence"><span data-start="11.0">Today, I'll share how it's easier than ever to migrate.</span></span></p>
+        <p><span class="sentence"><span data-start="72.0">I begin a test file by importing the Swift Testing framework.</span></span></p>
+      </section>
+    </li>
+    <li class="supplement sample-code" data-supplement-id="sample-code">
+      <section><ul class="no-bullet">
+        <li class="sample-code-main-container"><p>1:12 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/267/?time=72" data-start-time="72">Name a test using a raw identifier</a></p><pre class="code-source"><code><span class="syntax-keyword">import</span> Testing
+@Test func `Default climate: tropical`() {
+    #expect(true)
+}</code></pre></li>
+        <li class="sample-code-main-container"><p>5:03 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/267/?time=303" data-start-time="303">Wrap XCTFail in a test helper function</a></p><pre class="code-source"><code>func assertUnique() { XCTFail("Duplicate") }</code></pre></li>
+        <li class="sample-code-main-container"><p>10:12 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/267/?time=612" data-start-time="612">Replace XCTFail with Issue.record</a></p><pre class="code-source"><code>Issue.record("Duplicate")</code></pre></li>
+        <li class="sample-code-main-container"><p>12:15 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/267/?time=735" data-start-time="735">Run strict mode</a></p><pre class="code-source"><code>&gt; SWIFT_TESTING_XCTEST_INTEROP_MODE=strict swift test</code></pre></li>
+        <li class="sample-code-main-container"><p>13:10 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/267/?time=790" data-start-time="790">Common migration: skipping tests</a></p><pre class="code-source"><code>@Test(.enabled(if: isFall)) func test() {}</code></pre></li>
+        <li class="sample-code-main-container"><p>13:41 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/267/?time=821" data-start-time="821">Common migration: halting after test failures</a></p><pre class="code-source"><code>try #require(value)</code></pre></li>
+        <li class="sample-code-main-container"><p>15:57 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/267/?time=957" data-start-time="957">Nested loops</a></p><pre class="code-source"><code>for bird in birds { for count in 40...100 {} }</code></pre></li>
+        <li class="sample-code-main-container"><p>16:47 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/267/?time=1007" data-start-time="1007">Parameterized test</a></p><pre class="code-source"><code>@Test(arguments: birds, 40...100) func test() {}</code></pre></li>
+        <li class="sample-code-main-container"><p>18:21 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/267/?time=1101" data-start-time="1101">Precondition check</a></p><pre class="code-source"><code>preconditionFailure("Bird name cannot be empty")</code></pre></li>
+        <li class="sample-code-main-container"><p>19:27 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/267/?time=1167" data-start-time="1167">Exit test</a></p><pre class="code-source"><code>await #expect(processExitsWith: .failure) { _ = Bird(name: "") }</code></pre></li>
+      </ul></section>
+    </li>
+    <li class="supplement summary margin-top-small" data-supplement-id="summary">
+      <section><ul class="no-bullet">
+        <li>0:07 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=7" data-start-time="7" data-chapter-end-time="68" data-chapter-lenght="61" data-chapter-index="1">Introduction</a></li><li class="chapter-summary"><p>How to fearlessly migrate from XCTest to Swift Testing.</p></li>
+        <li>1:08 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=68" data-start-time="68" data-chapter-end-time="170" data-chapter-lenght="102" data-chapter-index="2">Swift Testing basics</a></li><li class="chapter-summary"><p>A quick review of core Swift Testing building blocks.</p></li>
+        <li>2:50 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=170" data-start-time="170" data-chapter-end-time="348" data-chapter-lenght="178" data-chapter-index="3">Migration strategy</a></li><li class="chapter-summary"><p>Covers the recommended incremental approach.</p></li>
+        <li>5:48 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=348" data-start-time="348" data-chapter-end-time="463" data-chapter-lenght="115" data-chapter-index="4">Test framework interoperability</a></li><li class="chapter-summary"><p>Introduces cross-framework issue handling.</p></li>
+        <li>7:43 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=463" data-start-time="463" data-chapter-end-time="782" data-chapter-lenght="319" data-chapter-index="5">Interoperability modes</a></li><li class="chapter-summary"><p>Walks through Limited, Complete, Strict, and None.</p></li>
+        <li>13:02 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=782" data-start-time="782" data-chapter-end-time="934" data-chapter-lenght="152" data-chapter-index="6">Common migration patterns</a></li><li class="chapter-summary"><p>Covers replacing skip and failure handling APIs.</p></li>
+        <li>15:34 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=934" data-start-time="934" data-chapter-end-time="1082" data-chapter-lenght="148" data-chapter-index="7">Parameterized tests</a></li><li class="chapter-summary"><p>Shows replacing loop-based tests.</p></li>
+        <li>18:02 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=1082" data-start-time="1082" data-chapter-end-time="1204" data-chapter-lenght="122" data-chapter-index="8">Exit tests</a></li><li class="chapter-summary"><p>Demonstrates testing crashing paths safely.</p></li>
+        <li>20:04 - <a class="jump-to-time" href="/videos/play/wwdc2026/267/?time=1204" data-start-time="1204" data-chapter-end-time="1285" data-chapter-lenght="81" data-chapter-index="9">Next steps</a></li><li class="chapter-summary"><p>Recaps the migration path.</p></li>
+      </ul></section>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

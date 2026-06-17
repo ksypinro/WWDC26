@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?34212621148" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?34212621148" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?34212621148" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?35212621148"></script>
+<script src="/assets/scripts/settings.js?35212621148"></script>
+<script src="/assets/scripts/language-locales.js?35212621148"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?35212621148"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?35212621148"></script>
+
+<script async src="/assets/scripts/retinate.js?35212621148"></script>
+<script src="/assets/scripts/global-logout.js?35212621148"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?22142633168"></script>
+
+
+
+<template id="account-menu-authenticated-template">
+  <div
+    class="account-menu-user-header"
+    role="banner"
+    aria-label="User information"
+    data-aria-label="userInformation"
+  >
+    <div
+      class="account-menu-avatar"
+      data-slot="initial"
+      aria-hidden="true"
+    ></div>
+    <div class="account-menu-user-info">
+      <div class="account-menu-user-name" data-slot="name"></div>
+      <div class="account-menu-user-email" data-slot="email"></div>
+    </div>
+  </div>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Account actions" data-aria-label="accountActions">
+    <a href="/account" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117.045 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.17045em; overflow: visible;">
+        <path fill="currentColor" d="M58.496 84.972C85.999 84.972 108.321 62.701 108.321 35.198C108.321 7.695 85.999-14.575 58.496-14.575C31.045-14.575 8.723 7.695 8.723 35.198C8.723 62.701 31.045 84.972 58.496 84.972ZM58.496 76.704C35.551 76.704 17.031 58.143 17.031 35.198C17.031 12.254 35.551-6.308 58.496-6.308C81.441-6.308 100.002 12.254 100.002 35.198C100.002 58.143 81.441 76.704 58.496 76.704ZM91.931 67.386L91.775 66.837C89.342 59.663 76.437 51.8 58.496 51.8C40.576 51.8 27.723 59.652 25.269 66.805L25.113 67.386C33.938 76.078 49.004 81.148 58.507 81.148C68.082 81.148 83.032 76.12 91.931 67.386ZM58.496 43.534C67.894 43.637 75.255 35.61 75.255 25.113C75.255 15.238 67.862 7.065 58.496 7.065C49.182 7.065 41.727 15.238 41.789 25.113C41.841 35.61 49.099 43.43 58.496 43.534Z"/>
+        </svg>
+      </span>
+      <span data-slot="accountOverview"><!-- Account --></span>
+    </a>
+    <a href="https://appstoreconnect.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114.927 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.14927em; overflow: visible;">
+        <defs>
+          <mask id="sf-app-badge-mask-0">
+            <rect x="-25" y="-25" width="164.927" height="120.459" fill="white"/>
+            <path d="M94.508 21.908C107.427 21.908 118.135 11.252 118.135-1.719C118.135-14.637 107.427-25.294 94.508-25.294C81.59-25.294 70.933-14.637 70.933-1.719C70.933 11.252 81.59 21.908 94.508 21.908Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-app-badge-mask-0)" d="M39.031 80.204L75.902 80.204C84.459 80.204 91.145 77.713 95.537 73.321C100.084 68.877 102.472 62.18 102.472 53.633L102.472 16.825C102.472 8.279 100.095 1.592 95.537-2.862C91.083-7.316 84.459-9.745 75.902-9.745L39.031-9.745C30.475-9.745 23.736-7.254 19.344-2.862C14.849 1.582 12.461 8.279 12.461 16.825L12.461 53.633C12.461 62.18 14.838 68.867 19.344 73.321C23.757 77.734 30.475 80.204 39.031 80.204ZM39.031 72.35C32.941 72.35 28.223 70.626 25.125 67.591C21.987 64.442 20.314 59.776 20.314 53.633L20.314 16.825C20.314 10.683 21.987 6.017 25.125 2.868C28.171-0.115 32.941-1.891 39.031-1.891L75.902-1.891C81.941-1.891 86.7-0.167 89.797 2.868C92.946 6.017 94.619 10.683 94.619 16.825L94.619 53.633C94.619 59.776 92.946 64.442 89.797 67.591C86.752 70.574 81.941 72.35 75.902 72.35Z"/>
+        <path fill="currentColor" d="M94.508 15.282C103.767 15.282 111.458 7.643 111.458-1.667C111.458-10.936 103.767-18.565 94.508-18.565C85.25-18.565 77.61-10.936 77.61-1.667C77.61 7.643 85.25 15.282 94.508 15.282Z"/>
+        </svg>
+      </span>
+      <span data-slot="appStoreConnect"><!-- App Store Connect --></span>
+    </a>
+    <a href="/account/resources/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.28282em; overflow: visible;">
+        <path fill="currentColor" d="M34.577 77.349L45.175 77.349C46.163 77.349 46.88 77.608 47.607 78.336L55.151 85.817C61.313 92.021 66.975 91.969 73.137 85.817L80.681 78.336C81.409 77.608 82.126 77.349 83.165 77.349L93.712 77.349C102.405 77.349 106.47 73.325 106.47 64.59L106.47 53.991C106.47 53.004 106.792 52.287 107.509 51.549L114.939 44.015C121.142 37.853 121.091 32.192 114.939 25.967L107.509 18.486C106.792 17.758 106.47 16.989 106.47 15.991L106.47 5.455C106.47-3.239 102.457-7.366 93.712-7.366L83.165-7.366C82.126-7.366 81.409-7.626 80.681-8.353L73.137-15.772C66.965-21.997 61.313-22.007 55.141-15.772L47.607-8.353C46.89-7.636 46.163-7.366 45.175-7.366L34.577-7.366C25.831-7.366 21.818-3.342 21.818 5.455L21.818 15.991C21.818 16.989 21.548 17.758 20.831 18.486L13.349 25.967C7.146 32.192 7.198 37.853 13.349 44.015L20.831 51.549C21.548 52.287 21.818 53.004 21.818 53.991L21.818 64.59C21.818 73.284 25.831 77.349 34.577 77.349ZM34.577 69.599C30.256 69.599 29.568 68.911 29.568 64.59L29.568 51.431C29.568 49.926 29.091 48.795 28.063 47.768L18.81 38.555C15.745 35.45 15.745 34.585 18.81 31.427L28.063 22.277C29.091 21.198 29.568 20.056 29.568 18.603L29.568 5.455C29.568 1.009 30.193 0.436 34.577 0.436L47.725 0.436C49.23 0.436 50.371 0.01 51.399-1.121L60.601-10.323C63.707-13.428 64.582-13.428 67.688-10.323L76.889-1.121C77.969 0.01 79.11 0.436 80.564 0.436L93.712 0.436C98.033 0.436 98.731 1.071 98.731 5.455L98.731 18.603C98.731 20.056 99.208 21.198 100.277 22.277L109.489 31.427C112.595 34.585 112.595 35.45 109.489 38.555L100.277 47.768C99.208 48.795 98.731 49.926 98.731 51.431L98.731 64.59C98.731 68.911 98.033 69.599 93.712 69.599L80.564 69.599C79.11 69.599 77.969 70.024 76.889 71.103L67.688 80.357C64.582 83.411 63.707 83.411 60.601 80.357L51.399 71.103C50.371 70.024 49.23 69.599 47.725 69.599Z"/>
+        <path fill="currentColor" d="M58.849 58.158C60.475 58.158 61.832 57.391 62.776 55.89L85.125 20.782C85.653 19.819 86.296 18.721 86.296 17.643C86.296 15.478 84.337 14.079 82.317 14.079C81.063 14.079 79.799 14.805 78.918 16.265L58.631 48.77L49.02 36.306C47.881 34.742 46.793 34.348 45.466 34.348C43.301 34.348 41.695 36.036 41.695 38.223C41.695 39.269 42.089 40.316 42.804 41.259L54.663 55.89C55.917 57.505 57.201 58.158 58.849 58.158Z"/>
+        </svg>
+      </span>
+      <span data-slot="certificatesIDsProfiles"
+        ><!-- Certificates, IDs & Profiles --></span
+      >
+    </a>
+    <a href="/events/view/my-events" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.046 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.07046em; overflow: visible;">
+        <path fill="currentColor" d="M27.572 87.552L79.423 87.552C89.479 87.552 94.586 82.415 94.586 72.234L94.586-1.796C94.586-12.028 89.51-17.113 79.423-17.113L64.916-17.113C63.29-17.113 62.15-15.963 62.15-14.171C62.15-9.111 58.679-5.566 53.523-5.566C48.327-5.566 44.793-9.111 44.793-14.171C44.793-15.963 43.705-17.113 42.027-17.113L27.572-17.113C17.495-17.113 12.461-12.028 12.461-1.796L12.461 72.234C12.461 82.415 17.516 87.552 27.572 87.552ZM28.007 79.699C22.924 79.699 20.314 76.944 20.314 72.11L20.314-1.671C20.314-6.547 22.924-9.26 28.007-9.26L41.902-9.26L37.353-12.068C38.234-3.494 44.566 2.08 53.523 2.08C62.439 2.08 68.813-3.494 69.693-12.068L65.093-9.26L79.04-9.26C84.071-9.26 86.691-6.547 86.691-1.671L86.691 72.11C86.691 76.944 84.071 79.699 79.04 79.699Z"/>
+        <path fill="currentColor" d="M35.043 19.226L72.065 19.226C73.786 19.226 75.061 17.91 75.061 16.179C75.061 14.5 73.786 13.225 72.065 13.225L35.043 13.225C33.271 13.225 31.986 14.5 31.986 16.179C31.986 17.91 33.271 19.226 35.043 19.226Z"/>
+        <path fill="currentColor" d="M35.043 36.582L52.571 36.582C54.302 36.582 55.587 35.245 55.587 33.587C55.587 31.866 54.302 30.54 52.571 30.54L35.043 30.54C33.271 30.54 31.986 31.866 31.986 33.587C31.986 35.245 33.271 36.582 35.043 36.582Z"/>
+        </svg>
+      </span>
+      <span data-slot="viewEvents"><!-- Events --></span>
+    </a>
+    <a href="https://feedbackassistant.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.507 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.32507em; overflow: visible;">
+        <path fill="currentColor" d="M42.493 88.831C44.907 88.831 46.565 87.566 49.465 84.946L66.353 69.961L97.694 69.961C112.219 69.961 120.056 61.896 120.056 47.599L120.056 10.188C120.056-4.109 112.219-12.174 97.694-12.174L34.823-12.174C20.298-12.174 12.461-4.13 12.461 10.188L12.461 47.599C12.461 61.917 20.298 69.961 34.823 69.961L37.126 69.961L37.126 82.645C37.126 86.427 39.064 88.831 42.493 88.831ZM44.492 79.91L44.492 65.776C44.492 63.103 43.497 62.108 40.824 62.108L34.844 62.108C24.95 62.108 20.314 57.099 20.314 47.578L20.314 10.209C20.314 0.729 24.95-4.269 34.844-4.269L97.673-4.269C107.524-4.269 112.202 0.729 112.202 10.209L112.202 47.578C112.202 57.099 107.524 62.108 97.673 62.108L66.034 62.108C63.349 62.108 61.95 62.512 60.104 64.43Z"/>
+        <path fill="currentColor" d="M66.232 37.704C68.595 37.704 69.943 36.398 69.994 33.827L70.709 8.082C70.709 5.615 68.792 3.739 66.181 3.739C63.558 3.739 61.693 5.563 61.745 8.03L62.419 33.827C62.47 36.346 63.808 37.704 66.232 37.704ZM66.232 53.574C69.053 53.574 71.511 51.365 71.511 48.503C71.511 45.641 69.105 43.432 66.232 43.432C63.401 43.432 60.995 45.693 60.995 48.503C60.995 51.313 63.453 53.574 66.232 53.574Z"/>
+        </svg>
+      </span>
+      <span data-slot="feedbackAssistant"><!-- Feedback Assistant --></span>
+    </a>
+    <a href="/forums/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.127 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.65127em; overflow: visible;">
+        <defs>
+          <mask id="sf-bubble-left-and-bubble-right-mask-0">
+            <rect x="-25" y="-25" width="215.127" height="120.459" fill="white"/>
+            <path d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-bubble-left-and-bubble-right-mask-0)" d="M34.823 61.571L37.126 61.571L37.126 74.317C37.126 78.036 39.064 80.451 42.493 80.451C44.907 80.451 46.565 79.176 49.465 76.556L66.353 61.571L97.694 61.571C112.219 61.571 120.056 53.506 120.056 39.209L120.056 1.86C120.056-12.448 112.219-20.502 97.694-20.502L34.823-20.502C20.298-20.502 12.461-12.521 12.461 1.86L12.461 39.209C12.461 53.579 20.298 61.571 34.823 61.571ZM34.844 53.717C24.95 53.717 20.314 48.719 20.314 39.188L20.314 1.881C20.314-7.651 24.95-12.659 34.844-12.659L97.673-12.659C107.524-12.659 112.202-7.651 112.202 1.881L112.202 39.188C112.202 48.719 107.524 53.717 97.673 53.717L66.034 53.717C63.349 53.717 61.95 54.122 60.104 56.05L44.492 71.52L44.492 57.385C44.492 54.712 43.497 53.717 40.824 53.717Z"/>
+        <path fill="currentColor" d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343ZM86.023 65.489C76.477 65.489 72.324 61.006 72.324 51.822L72.335 25.622C72.335 16.49 76.477 11.975 86.023 11.975L131.117 11.975C140.675 11.975 144.764 16.49 144.764 25.622L144.764 51.79C144.764 60.934 140.664 65.489 131.117 65.489L126.671 65.489C124.548 65.489 122.859 66.743 122.859 69.509L122.859 82.278L106.39 67.532C104.72 65.987 103.373 65.489 101.392 65.489Z"/>
+        </svg>
+      </span>
+      <span data-slot="forums"><!-- Forums --></span>
+    </a>
+  </nav>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Sign out" data-aria-label="signOut">
+    <a href="/logout/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.38282em; overflow: visible;">
+        <defs>
+          <mask id="sf-rectangle-portrait-and-arrow-right-mask-0">
+            <rect x="-25" y="-25" width="188.282" height="120.459" fill="white"/>
+            <path d="M58.186 48.243L120.556 48.243C127.658 48.243 133.497 42.353 133.497 35.198C133.497 28.043 127.658 22.154 120.556 22.154L58.186 22.154C51.083 22.154 45.193 28.043 45.193 35.198C45.193 42.353 51.083 48.243 58.186 48.243Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-rectangle-portrait-and-arrow-right-mask-0)" d="M32.893 87.552L74.164 87.552C87.266 87.552 94.586 80.285 94.586 67.12L94.586 3.318C94.586-9.794 87.266-17.113 74.164-17.113L32.893-17.113C19.791-17.113 12.461-9.794 12.461 3.318L12.461 67.12C12.461 80.285 19.791 87.552 32.893 87.552ZM32.882 79.699C24.847 79.699 20.314 75.156 20.314 67.12L20.314 3.308C20.314-4.717 24.847-9.26 32.882-9.26L74.175-9.26C82.2-9.26 86.691-4.717 86.691 3.308L86.691 67.12C86.691 75.156 82.2 79.699 74.175 79.699Z"/>
+        <path fill="currentColor" d="M54.363 35.198C54.363 37.271 56.103 39.073 58.186 39.073L107.808 39.073L120.98 38.494C122.783 38.39 124.275 37.001 124.275 35.198C124.275 33.396 122.783 32.007 120.98 31.903L107.808 31.323L58.186 31.323C56.103 31.323 54.363 33.126 54.363 35.198ZM102.999 18.645C102.999 19.578 103.393 20.614 104.159 21.329L112.206 28.858L118.971 35.198L112.206 41.528L104.159 49.057C103.393 49.772 102.999 50.756 102.999 51.689C102.999 53.74 104.439 55.284 106.46 55.284C107.485 55.284 108.252 54.849 109.019 54.082L124.515 38.027C125.489 37.053 125.821 36.183 125.821 35.198C125.821 34.214 125.489 33.344 124.515 32.37L109.019 16.304C108.252 15.537 107.485 15.102 106.46 15.102C104.439 15.102 102.999 16.584 102.999 18.645Z"/>
+        </svg>
+      </span>
+      <span data-slot="signOut"><!-- Sign out --></span>
+    </a>
+  </nav>
+</template>
+
+<link rel="stylesheet" href="/assets/includes/global-session-nav/session.css" type="text/css" />
+
+<script>
+  // Synchronously disables the account link before first paint so the user
+  // cannot navigate away before session.js registers its click listener.
+  (function () {
+    var accountLink = document.querySelector(".globalnav-link-account");
+
+    if (accountLink) {
+      var href = accountLink.getAttribute("href");
+
+      if (href) {
+        accountLink.dataset.pendingHref = href;
+        accountLink.removeAttribute("href");
+        accountLink.style.cursor = "default";
+      }
+    }
+  })();
+</script>
+
+<script type="module" src="/assets/includes/global-session-nav/session.js"></script>
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Meet the Evaluations framework - WWDC26 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Meet the Evaluations framework - WWDC26 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Learn how to evaluate model-driven experiences using the Evaluations framework. In a probabilistic world, unit tests alone won't suffice...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2026/298/" />
+	<meta property="og:title" content="Meet the Evaluations framework - WWDC26 - Videos - Apple Developer" />
+	<meta property="og:description" content="Learn how to evaluate model-driven experiences using the Evaluations framework. In a probabilistic world, unit tests alone won't suffice..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2026/298/5/0ffb7161-1edb-4e6f-872d-55be82c4402d/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2026/298/5/0ffb7161-1edb-4e6f-872d-55be82c4402d/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10842/10842_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2026-06-08">
+	<meta itemprop="uploadDate" content="2026-06-08">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2026/298/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2026/298/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2026/298/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2026/298/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2026/298/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2026/298/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2026/298/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2026/298/" />
+
+</head>
+<body class="view-play"
+	>
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?34212621148" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?35212621148"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?34212621148" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;" data-aa-content-module="global-header">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?35212621148"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10842/10842_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2026/298/5/0ffb7161-1edb-4e6f-872d-55be82c4402d/cmaf.m3u8" data-id="wwdc2026-298" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10842/10842_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10842/10842_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+															<ul class="tabs">
+						
+						<li class="tab"
+							data-supplement-id="details"
+							data-language-code="en"
+							data-video-id="wwdc2026-298"
+													>
+							<a href="#">
+								<span class="smaller">
+									About
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="summary"
+							data-language-code="en"
+							data-video-id="wwdc2026-298"
+						>
+							<a href="#">
+								<span class="smaller">
+									Summary
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="transcript"
+							data-language-code="en"
+							data-video-id="wwdc2026-298"
+						>
+							<a href="#">
+								<span class="smaller">
+									Transcript
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="sample-code"
+							data-language-code="en"
+							data-video-id="wwdc2026-298"
+						>
+							<a href="#">
+								<span class="smaller">
+									Code
+								</span>
+							</a>
+						</li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+																<h1>Meet the Evaluations framework</h1>
+							</div>
+
+							<p>Learn how to evaluate model-driven experiences using the Evaluations framework. In a probabilistic world, unit tests alone won't suffice. Discover how to define metrics, automatically grade outputs, and aggregate statistics to ensure your AI-powered features perform reliably across Apple's platforms.</p>
+
+															
+								<h2>Chapters</h2>
+								<ul class="no-bullet chapter-list">
+																	<li class="chapter-item" data-start-time="0">0:00 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=0" data-start-time="0" data-chapter-end-time="190" data-chapter-lenght="190" data-chapter-index="1">Introduction</a></li>
+																	<li class="chapter-item" data-start-time="190">3:10 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=190" data-start-time="190" data-chapter-end-time="271" data-chapter-lenght="81" data-chapter-index="2">Demo app Book Tacker: a manual evaluation</a></li>
+																	<li class="chapter-item" data-start-time="271">4:31 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=271" data-start-time="271" data-chapter-end-time="486" data-chapter-lenght="215" data-chapter-index="3">Building your first evaluation</a></li>
+																	<li class="chapter-item" data-start-time="486">8:06 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=486" data-start-time="486" data-chapter-end-time="657" data-chapter-lenght="171" data-chapter-index="4">Running the evaluation and reading the report</a></li>
+																	<li class="chapter-item" data-start-time="657">10:57 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=657" data-start-time="657" data-chapter-end-time="860" data-chapter-lenght="203" data-chapter-index="5">Building robust datasets</a></li>
+																	<li class="chapter-item" data-start-time="860">14:20 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=860" data-start-time="860" data-chapter-end-time="941" data-chapter-lenght="81" data-chapter-index="6">Refining metrics and evaluators</a></li>
+																	<li class="chapter-item" data-start-time="941">15:41 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=941" data-start-time="941" data-chapter-end-time="972" data-chapter-lenght="31" data-chapter-index="7">Evaluation-driven development and hill-climbing</a></li>
+																	<li class="chapter-item" data-start-time="972">16:12 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=972" data-start-time="972" data-chapter-end-time="1122" data-chapter-lenght="150" data-chapter-index="8">Model judges: qualitative metrics</a></li>
+																	<li class="chapter-item" data-start-time="1122">18:42 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=1122" data-start-time="1122" data-chapter-end-time="1279" data-chapter-lenght="157" data-chapter-index="9">Building a model judge</a></li>
+																	<li class="chapter-item" data-start-time="1279">21:19 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=1279" data-start-time="1279" data-chapter-end-time="1425" data-chapter-lenght="146" data-chapter-index="10">Refining with score dimensions</a></li>
+																	<li class="chapter-item" data-start-time="1425">23:45 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=1425" data-start-time="1425" data-chapter-end-time="1460" data-chapter-lenght="35" data-chapter-index="11">Reviewing dimension results</a></li>
+																	<li class="chapter-item" data-start-time="1460">24:20 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=1460" data-start-time="1460" data-chapter-end-time="1538" data-chapter-lenght="78" data-chapter-index="12">Best practices</a></li>
+																	<li class="chapter-item" data-start-time="1538">25:38 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=1538" data-start-time="1538" data-chapter-end-time="1546" data-chapter-lenght="8" data-chapter-index="13">Next steps</a></li>
+																</ul>
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="download"><a href="https://developer.apple.com/documentation/Evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature" target="_blank">Book Tracker: Using Evaluations to evaluate an intelligent feature</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/Evaluations/designing-evaluation-datasets" target="_blank">Designing datasets to test your feature</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/Evaluations/designing-effective-evaluations" target="_blank">Designing effective evaluations</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/Evaluations/evaluating-language-model-responses" target="_blank">Evaluating language model responses</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2026/298/5/0ffb7161-1edb-4e6f-872d-55be82c4402d/downloads/wwdc2026-298_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2026/298/5/0ffb7161-1edb-4e6f-872d-55be82c4402d/downloads/wwdc2026-298_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+							
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2026/298/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="8.0">Hi, I'm Yada. </span></span><span class="sentence"><span data-start="9.0">And I'm Rob. </span></span><span class="sentence"><span data-start="10.0">We're excited to introduce the Evaluations framework. </span></span><span class="sentence"><span data-start="13.0">A new framework that measures the quality of your intelligent features </span></span><span class="sentence"><span data-start="16.0">so you can deliver your apps with confidence.</p><p></span></span><span class="sentence"><span data-start="20.0">Last year we introduced the Foundation Models framework, </span></span><span class="sentence"><span data-start="23.0">which helped you add intelligent features to your apps, using our on-device models.</p><p></span></span><span class="sentence"><span data-start="28.0">The same models which power Apple Intelligence.</p><p></span></span><span class="sentence"><span data-start="32.0">Building app features with generative AI poses new testing challenges, </span></span><span class="sentence"><span data-start="36.0">because the same input can produce different outputs. </span></span><span class="sentence"><span data-start="40.0">These models break a contract that is fundamental to software testing.</p><p></span></span><span class="sentence"><span data-start="45.0">Consider traditional software, </span></span><span class="sentence"><span data-start="47.0">where a particular input always produces a particular output. </span></span><span class="sentence"><span data-start="51.0">You can easily verify this behavior with a unit test.</p><p></span></span><span class="sentence"><span data-start="56.0">You're guaranteed the same input will produce the same output </span></span><span class="sentence"><span data-start="59.0">on any device, including your customers'.</p><p></span></span><span class="sentence"><span data-start="63.0">With intelligent software, </span></span><span class="sentence"><span data-start="65.0">you cannot rely on functional consistency to verify behavior. </span></span><span class="sentence"><span data-start="69.0">Which means that unit tests are insufficient. </span></span><span class="sentence"><span data-start="72.0">Unverified behavior can erode customer confidence. </span></span><span class="sentence"><span data-start="76.0">Your customers expect intelligent features in your app, </span></span><span class="sentence"><span data-start="79.0">like any feature, to be safe, trustworthy, and reliable. </span></span><span class="sentence"><span data-start="83.0">Shipping a feature with unpredictable behavior, </span></span><span class="sentence"><span data-start="86.0">can have adverse consequences on your app's reputation.</p><p></span></span><span class="sentence"><span data-start="90.0">It's important we measure our intelligent features </span></span><span class="sentence"><span data-start="93.0">and understand how they respond to different inputs. </span></span><span class="sentence"><span data-start="96.0">And since functional tests can't verify probabilistic behavior, </span></span><span class="sentence"><span data-start="100.0">we need new a form of test that is more robust.</p><p></span></span><span class="sentence"><span data-start="104.0">We need to know: how often does my app produce unexpected results? </span></span><span class="sentence"><span data-start="109.0">How often does the agent take an unexpected path to generate answers? </span></span><span class="sentence"><span data-start="114.0">And under what circumstances does the feature produce unsafe results? </span></span><span class="sentence"><span data-start="119.0">The challenges of testing intelligence features </span></span><span class="sentence"><span data-start="122.0">powered by generative AI </span></span><span class="sentence"><span data-start="123.0">is exactly why we built the Evaluations framework.</p><p></span></span><span class="sentence"><span data-start="128.0">The Evaluations framework is a flexible system </span></span><span class="sentence"><span data-start="131.0">of provided types and protocols. </span></span><span class="sentence"><span data-start="134.0">This video will focus on evaluating intelligent features </span></span><span class="sentence"><span data-start="137.0">powered by language models.</p><p></span></span><span class="sentence"><span data-start="140.0">But you can evaluate any stochastic system, </span></span><span class="sentence"><span data-start="142.0">such as classifiers and linear regression models.</p><p></span></span><span class="sentence"><span data-start="146.0">Yada and I will introduce you to several types in the framework.</p><p></span></span><span class="sentence"><span data-start="151.0">We'll cover data loading and building a diverse dataset.</p><p></span></span><span class="sentence"><span data-start="155.0">Building quantitative metrics with Evaluator and Metric.</p><p></span></span><span class="sentence"><span data-start="159.0">And refining your measurements using model judges and score dimensions </span></span><span class="sentence"><span data-start="163.0">to create qualitative metrics. </span></span><span class="sentence"><span data-start="166.0">In this video, you'll get started with Evaluations. </span></span><span class="sentence"><span data-start="169.0">After building your first evaluation, </span></span><span class="sentence"><span data-start="171.0">we'll show you how to scale that evaluation, </span></span><span class="sentence"><span data-start="173.0">with more data, and more measurements.</p><p></span></span><span class="sentence"><span data-start="176.0">Then we'll teach you how to build powerful model judges using our simple API.</p><p></span></span><span class="sentence"><span data-start="181.0">Let's get started with Evaluations.</p><p></span></span><span class="sentence"><span data-start="185.0">Yada and I are building an app called Book Tracker. </span></span><span class="sentence"><span data-start="188.0">We both love books and wanted an app to manage our libraries. </span></span><span class="sentence"><span data-start="192.0">Yada just added a new feature, called BookTaggingService. </span></span><span class="sentence"><span data-start="196.0">It automatically tags books based on a review we've written in Book Tracker.</p><p></span></span><span class="sentence"><span data-start="201.0">I can't wait to open Xcode and try it out.</p><p></span></span><span class="sentence"><span data-start="206.0">Let's add a #Playground macro to BookTaggingService.swift. </span></span><span class="sentence"><span data-start="210.0">Here's the review of "Pride & Prejudice" Yada added to Book Tracker. </span></span><span class="sentence"><span data-start="214.0">Have to say I'm a fan myself. </span></span><span class="sentence"><span data-start="217.0">Let's see what tags we get back.</p><p></span></span><span class="sentence"><span data-start="219.0">This a good start, but as I'm reading some of the tags, </span></span><span class="sentence"><span data-start="223.0">I can see our service will need a little work.</p><p></span></span><span class="sentence"><span data-start="226.0">9 tags is more than I was expecting.</p><p></span></span><span class="sentence"><span data-start="229.0">And I don't want the book's name as a tag, either.</p><p></span></span><span class="sentence"><span data-start="233.0">Multi-word tags are gonna be a problem in the UI, </span></span><span class="sentence"><span data-start="236.0">so we should avoid those as well.</p><p></span></span><span class="sentence"><span data-start="239.0">Let's see if we have better luck with another review: "Dracula".</p><p></span></span><span class="sentence"><span data-start="248.0">7 tags is within our expected amount. </span></span><span class="sentence"><span data-start="251.0">Let's take a closer look at them. </span></span><span class="sentence"><span data-start="253.0">There are some behaviors that I'd like to see more of.</p><p></span></span><span class="sentence"><span data-start="257.0">It identified literary genres, </span></span><span class="sentence"><span data-start="260.0">and some categories that would help me browse a larger library.</p><p></span></span><span class="sentence"><span data-start="264.0">Okay, we've just completed our first evaluation of the service.</p><p></span></span><span class="sentence"><span data-start="268.0">We created a list of expectations </span></span><span class="sentence"><span data-start="270.0">and used our human judgement to measure how the service performed. </span></span><span class="sentence"><span data-start="274.0">Every evaluation measures how well an intelligent feature </span></span><span class="sentence"><span data-start="277.0">performs against our expectations.</p><p></span></span><span class="sentence"><span data-start="280.0">Unfortunately human judgement doesn't scale.</p><p></span></span><span class="sentence"><span data-start="285.0">But we've created a way to automate and scale evaluations. </span></span><span class="sentence"><span data-start="288.0">All you have to do is add import Evaluations, </span></span><span class="sentence"><span data-start="291.0">and implement the Evaluation protocol.</p><p></span></span><span class="sentence"><span data-start="294.0">Let's build an evaluation in code.</p><p></span></span><span class="sentence"><span data-start="298.0">And we'll start with our first expectation: </span></span><span class="sentence"><span data-start="300.0">measuring that our service generates the correct number of tags. </span></span><span class="sentence"><span data-start="304.0">There are five steps to building and running an evaluation. </span></span><span class="sentence"><span data-start="307.0">You define what code you're measuring. </span></span><span class="sentence"><span data-start="310.0">Then, define what data you're sending the code. </span></span><span class="sentence"><span data-start="313.0">Next, define what measurements you're making and how.</p><p></span></span><span class="sentence"><span data-start="318.0">Then, summarize your measurements. </span></span><span class="sentence"><span data-start="320.0">And then, finally, create a test to run your evaluation.</p><p></span></span><span class="sentence"><span data-start="324.0">First, we add the call to the BookTaggingService, </span></span><span class="sentence"><span data-start="327.0">and return it's output inside of the subject(from:) method.</p><p></span></span><span class="sentence"><span data-start="331.0">These generated tags are the subject of our evaluation. </span></span><span class="sentence"><span data-start="335.0">Next, define the input samples we'll feed the code we're measuring.</p><p></span></span><span class="sentence"><span data-start="340.0">Then, we'll use ModelSample to wrap the same reviews </span></span><span class="sentence"><span data-start="343.0">we tested in the #Playground earlier: </span></span><span class="sentence"><span data-start="345.0">"Pride & Prejudice" and "Dracula". </span></span><span class="sentence"><span data-start="348.0">Notice we define expected tags as well. </span></span><span class="sentence"><span data-start="351.0">These are the ideal tags we'd like to see from the service.</p><p></span></span><span class="sentence"><span data-start="356.0">Now, its time to define our measurements, using the Metric type.</p><p></span></span><span class="sentence"><span data-start="361.0">We add a Metric called "TagCount", </span></span><span class="sentence"><span data-start="363.0">which will track the number of generated tags returned by the service. </span></span><span class="sentence"><span data-start="367.0">We need something to measure the generated tags. </span></span><span class="sentence"><span data-start="369.0">Evaluator takes a closure, </span></span><span class="sentence"><span data-start="371.0">that gets passed the output from the service, for a given sample. </span></span><span class="sentence"><span data-start="375.0">We can check the number of generated tags by using the count of the tags property.</p><p></span></span><span class="sentence"><span data-start="381.0">If the length of the tags array is between 3 and 8, </span></span><span class="sentence"><span data-start="384.0">we return a passing metric from our Evaluator.</p><p></span></span><span class="sentence"><span data-start="388.0">If not, we return a failing metric.</p><p></span></span><span class="sentence"><span data-start="392.0">Evaluators run over a single sample at a time. </span></span><span class="sentence"><span data-start="396.0">But we can measure trends and look for patterns </span></span><span class="sentence"><span data-start="398.0">measured over all of our samples in the aggregateMetrics(using:) method. </span></span><span class="sentence"><span data-start="404.0">Let's calculate the average number of times </span></span><span class="sentence"><span data-start="406.0">the service generates the correct number of tags.</p><p></span></span><span class="sentence"><span data-start="411.0">Then we'll have a ratio for how often the service behaves correctly.</p><p></span></span><span class="sentence"><span data-start="416.0">Okay, we've written our first evaluation. </span></span><span class="sentence"><span data-start="419.0">Next, let's write some code to run it.</p><p></span></span><span class="sentence"><span data-start="423.0">Evaluations integrates with Swift Testing, </span></span><span class="sentence"><span data-start="426.0">so you can run your evaluations in your app's test targets. </span></span><span class="sentence"><span data-start="430.0">Here we instantiate our BookTaggingEvaluation </span></span><span class="sentence"><span data-start="432.0">inside of a Test Suite. </span></span><span class="sentence"><span data-start="434.0">We add some notes to our evaluation run, </span></span><span class="sentence"><span data-start="436.0">so we can keep track of the configuration we're evaluating. </span></span><span class="sentence"><span data-start="440.0">This will be helpful later, </span></span><span class="sentence"><span data-start="441.0">when we compare across different evaluation runs.</p><p></span></span><span class="sentence"><span data-start="445.0">Next, we add a test function, using the @Test macro, </span></span><span class="sentence"><span data-start="448.0">and a new @Test trait .evaluates. </span></span><span class="sentence"><span data-start="451.0">This trait takes our evaluation and a notes dictionary, </span></span><span class="sentence"><span data-start="454.0">like the one we've created earlier in the @Suite.</p><p></span></span><span class="sentence"><span data-start="458.0">Inside our @Test, we can access an evaluation results bundle. </span></span><span class="sentence"><span data-start="462.0">This contains all of the metrics </span></span><span class="sentence"><span data-start="464.0">and aggregate metrics from our evaluation run. </span></span><span class="sentence"><span data-start="467.0">Let's grab all of our tagCount metrics from the results, </span></span><span class="sentence"><span data-start="470.0">and assert against its average value. </span></span><span class="sentence"><span data-start="472.0">We'll use the aggregateValue method on the results bundle. </span></span><span class="sentence"><span data-start="476.0">Then, assert against the average in an #expect macro.</p><p></span></span><span class="sentence"><span data-start="480.0">Here, I expect the service to produce the correct number of tags 80% of the time.</p><p></span></span><span class="sentence"><span data-start="485.0">Why 80%? </span></span><span class="sentence"><span data-start="487.0">If the service performance dips below 80%, I want to know </span></span><span class="sentence"><span data-start="490.0">and a failing test is great signal. </span></span><span class="sentence"><span data-start="493.0">But what if I want even more insight into what happened during the evaluation? </span></span><span class="sentence"><span data-start="498.0">We have a new test report for evaluations. </span></span><span class="sentence"><span data-start="501.0">It's a great way to dive into the details of your evaluation and analyze further.</p><p></span></span><span class="sentence"><span data-start="507.0">Let's run our test, and I'll walk you through the report. </span></span><span class="sentence"><span data-start="510.0">Based on what the service returned earlier in my #Playground, </span></span><span class="sentence"><span data-start="513.0">specifically how many tags it generated for "Pride & Prejudice", </span></span><span class="sentence"><span data-start="517.0">I don't expect the test to pass.</p><p></span></span><span class="sentence"><span data-start="521.0">Okay, the test didn't pass. </span></span><span class="sentence"><span data-start="523.0">Let's go to the report and review what happened. </span></span><span class="sentence"><span data-start="526.0">Click on the report navigator, </span></span><span class="sentence"><span data-start="527.0">and then select Evaluations in the test report.</p><p></span></span><span class="sentence"><span data-start="531.0">Here's the evaluation report for the test suite. </span></span><span class="sentence"><span data-start="534.0">Let's double click the row to find out more.</p><p></span></span><span class="sentence"><span data-start="537.0">And I see my TagCount metric only passed 50% of the time. </span></span><span class="sentence"><span data-start="542.0">And a quick look at the full results table shows me </span></span><span class="sentence"><span data-start="545.0">that my "Pride & Prejudice" sample produced a failure. </span></span><span class="sentence"><span data-start="547.0">But my "Dracula" sample produced the correct number of tags.</p><p></span></span><span class="sentence"><span data-start="552.0">I can select each row in the table to see more details, </span></span><span class="sentence"><span data-start="556.0">using the assistant editor in Xcode. </span></span><span class="sentence"><span data-start="559.0">The detail panel shows the prompt, and each measurement for the ModelSample. </span></span><span class="sentence"><span data-start="563.0">At the bottom, you see the entire response from the model.</p><p></span></span><span class="sentence"><span data-start="568.0">Let's recap a little. </span></span><span class="sentence"><span data-start="570.0">We built an evaluation for BookTaggingService. </span></span><span class="sentence"><span data-start="573.0">Ran that evaluation and it failed to meet our optimization target.</p><p></span></span><span class="sentence"><span data-start="578.0">Remember back in our test definition? </span></span><span class="sentence"><span data-start="580.0">This is where we defined our optimization target. </span></span><span class="sentence"><span data-start="583.0">We're saying the feature behaves as expected, </span></span><span class="sentence"><span data-start="586.0">if the correct number of tags were generated, 80% of the time.</p><p></span></span><span class="sentence"><span data-start="591.0">Beyond the automated check of our optimization target </span></span><span class="sentence"><span data-start="594.0">we need to analyze deeper into our results and gather insights. </span></span><span class="sentence"><span data-start="598.0">Specifically, think about the changes </span></span><span class="sentence"><span data-start="600.0">that could be made to improve the feature's performance.</p><p></span></span><span class="sentence"><span data-start="604.0">I have a hunch, so I look back at the @Generable type, BookTags, </span></span><span class="sentence"><span data-start="608.0">that the service is generating.</p><p></span></span><span class="sentence"><span data-start="610.0">We already have a @Guide macro giving the model additional instructions </span></span><span class="sentence"><span data-start="614.0">for the tags property.</p><p></span></span><span class="sentence"><span data-start="616.0">I could specify a count property in that @Guide, </span></span><span class="sentence"><span data-start="619.0">which can take a range. </span></span><span class="sentence"><span data-start="620.0">That should instruct the model to only generate between 3 and 8 tags.</p><p></span></span><span class="sentence"><span data-start="625.0">This is an interesting theory. </span></span><span class="sentence"><span data-start="627.0">Let's make that change.</p><p></span></span><span class="sentence"><span data-start="631.0">Then re-run the evaluation to see if I'm right. </span></span><span class="sentence"><span data-start="633.0">We call this process hill-climbing.</p><p></span></span><span class="sentence"><span data-start="637.0">All right, I made the change and I re-ran the evaluation. </span></span><span class="sentence"><span data-start="641.0">My test passed, and my TagCount passes a 100% of the time. </span></span><span class="sentence"><span data-start="645.0">But I notice a potentially strange behavior: </span></span><span class="sentence"><span data-start="648.0">after my change, the service always generates eight tags. </span></span><span class="sentence"><span data-start="652.0">Hmmm.</p><p></span></span><span class="sentence"><span data-start="654.0">Now that we have the Evaluations set up, </span></span><span class="sentence"><span data-start="657.0">let's collect more measurements across more samples, </span></span><span class="sentence"><span data-start="660.0">and let's see if that strange behavior persists.</p><p></span></span><span class="sentence"><span data-start="663.0">We started our evaluation with only two data samples. </span></span><span class="sentence"><span data-start="666.0">As we saw, that only gave us two measurements to extract trends.</p><p></span></span><span class="sentence"><span data-start="671.0">Good evaluations have thousands of samples to extract trends, </span></span><span class="sentence"><span data-start="675.0">but also to exercise your feature in many different ways.</p><p></span></span><span class="sentence"><span data-start="680.0">We should consider variety in our dataset. </span></span><span class="sentence"><span data-start="682.0">For example… </span></span><span class="sentence"><span data-start="684.0">We want the service to recognize different genres. </span></span><span class="sentence"><span data-start="687.0">We can't assume every user will give it a verbose review, </span></span><span class="sentence"><span data-start="690.0">so our reviews should be different lengths.</p><p></span></span><span class="sentence"><span data-start="693.0">You browse for fiction and non-fiction using different categories, </span></span><span class="sentence"><span data-start="697.0">your samples should represent that variety.</p><p></span></span><span class="sentence"><span data-start="700.0">Finally, you should consider different forms: </span></span><span class="sentence"><span data-start="703.0">novels, short stories, and essays.</p><p></span></span><span class="sentence"><span data-start="707.0">Let's makes it hard on the model too. </span></span><span class="sentence"><span data-start="709.0">Sprinkle in personal opinions, </span></span><span class="sentence"><span data-start="710.0">so we can measure how well the service ignores those in the reviews.</p><p></span></span><span class="sentence"><span data-start="715.0">If you want to teach the feature how to write tags like you, </span></span><span class="sentence"><span data-start="718.0">start by including more of your personal style </span></span><span class="sentence"><span data-start="721.0">in the expected values of the samples.</p><p></span></span><span class="sentence"><span data-start="724.0">Let's look at a few examples in code. </span></span><span class="sentence"><span data-start="727.0">This review of "The Secret Garden" </span></span><span class="sentence"><span data-start="729.0">reads very different than the reviews we started with </span></span><span class="sentence"><span data-start="732.0">because we wrote it as though we were an avid gardener.</p><p></span></span><span class="sentence"><span data-start="735.0">Here we challenge the model, </span></span><span class="sentence"><span data-start="737.0">including a personal review from a mother reading "Treasure Island" to her son. </span></span><span class="sentence"><span data-start="741.0">Lots of personal opinions in this review.</p><p></span></span><span class="sentence"><span data-start="745.0">This board game enthusiast needed multiple paragraphs </span></span><span class="sentence"><span data-start="748.0">for their review of the Chinese classic, "Romance of the Three Kingdoms".</p><p></span></span><span class="sentence"><span data-start="754.0">While this casual reader described a famous British detective's sidekick </span></span><span class="sentence"><span data-start="758.0">in a single sentence.</p><p></span></span><span class="sentence"><span data-start="760.0">The game is afoot, when the model tries to decipher this one.</p><p></span></span><span class="sentence"><span data-start="766.0">And while it's fun to come up with these examples, </span></span><span class="sentence"><span data-start="768.0">human data creation doesn't scale, either.</p><p></span></span><span class="sentence"><span data-start="771.0">Consider these sentence completion pairs, </span></span><span class="sentence"><span data-start="774.0">where the output of the feature </span></span><span class="sentence"><span data-start="775.0">is compared directly to the expected answer. </span></span><span class="sentence"><span data-start="778.0">You need thousands of examples for this evaluation to be effective.</p><p></span></span><span class="sentence"><span data-start="783.0">Fortunately, we include a SampleGenerator as part of the Evaluations framework. </span></span><span class="sentence"><span data-start="788.0">You can call it directly on an array of ModelSamples </span></span><span class="sentence"><span data-start="791.0">and it will synthetically generate more samples using a model of your choice.</p><p></span></span><span class="sentence"><span data-start="796.0">To hear more about how you can synthesize larger datasets, </span></span><span class="sentence"><span data-start="799.0">and learn more about advanced uses of ModelSample, </span></span><span class="sentence"><span data-start="802.0">please check out our video </span></span><span class="sentence"><span data-start="804.0">"Create robust evaluations for agentic apps".</p><p></span></span><span class="sentence"><span data-start="809.0">Back to BookTagging. </span></span><span class="sentence"><span data-start="810.0">I'm going to update my dataset property </span></span><span class="sentence"><span data-start="812.0">to include all of the book reviews from our library, </span></span><span class="sentence"><span data-start="815.0">including the four we showed earlier.</p><p></span></span><span class="sentence"><span data-start="818.0">When I re-run my evaluation with the expanded dataset, </span></span><span class="sentence"><span data-start="822.0">my test passes, my TagCount average is still 100%, </span></span><span class="sentence"><span data-start="826.0">and the service generated eight tags for all of them. </span></span><span class="sentence"><span data-start="829.0">Now we know there's a weird behavior in the service.</p><p></span></span><span class="sentence"><span data-start="833.0">Looking back at my expectations, </span></span><span class="sentence"><span data-start="835.0">I've built an evaluator to track if the number of tags are in range. </span></span><span class="sentence"><span data-start="839.0">I think I still need to refine that a little. </span></span><span class="sentence"><span data-start="842.0">Here's my current Metric and Evaluators setup.</p><p></span></span><span class="sentence"><span data-start="845.0">First, I define a new Metric, "TagTotal", </span></span><span class="sentence"><span data-start="848.0">that will record the number of generated tags.</p><p></span></span><span class="sentence"><span data-start="851.0">Then I build a simple Evaluator, </span></span><span class="sentence"><span data-start="853.0">which records the length of the generated tags array. </span></span><span class="sentence"><span data-start="856.0">Then, we record a measurement using a scoring value, </span></span><span class="sentence"><span data-start="859.0">instead of a pass/fail value.</p><p></span></span><span class="sentence"><span data-start="862.0">Using the "TagTotal" and "TagCount" metrics we evaluate range compliance </span></span><span class="sentence"><span data-start="868.0">and the distribution of generated tags.</p><p></span></span><span class="sentence"><span data-start="871.0">We can follow a similar pattern for checking the number of words in tags. </span></span><span class="sentence"><span data-start="876.0">Here, we check each tag for a space, </span></span><span class="sentence"><span data-start="878.0">then returning a failing metric if it does. </span></span><span class="sentence"><span data-start="881.0">Identifying a literary genre is equally straightforward </span></span><span class="sentence"><span data-start="885.0">assuming you're looking for a known set of genres. </span></span><span class="sentence"><span data-start="888.0">We check the BookTaggingService for knownGenres. </span></span><span class="sentence"><span data-start="891.0">Then compare each of the generated tags for a match.</p><p></span></span><span class="sentence"><span data-start="895.0">Our evaluation is really filling out. </span></span><span class="sentence"><span data-start="897.0">We can already measure three of our original five expectations. </span></span><span class="sentence"><span data-start="902.0">And our evaluation report provides a rich picture </span></span><span class="sentence"><span data-start="905.0">of how our tagging service is performing. </span></span><span class="sentence"><span data-start="907.0">We track our three expectations using five aggregate metrics. </span></span><span class="sentence"><span data-start="912.0">Here, we can see the distribution of tags, </span></span><span class="sentence"><span data-start="914.0">along with range compliance and containing genre tags.</p><p></span></span><span class="sentence"><span data-start="919.0">Using our hill-climbing methodology, </span></span><span class="sentence"><span data-start="921.0">we've iterated on our instructions for the service. </span></span><span class="sentence"><span data-start="924.0">Here's where we started at the beginning.</p><p></span></span><span class="sentence"><span data-start="927.0">After several updates to our evaluation and multiple runs through our loop.</p><p></span></span><span class="sentence"><span data-start="933.0">And we can track each change to our instructions, </span></span><span class="sentence"><span data-start="936.0">by an expectation we added to our evaluation to verify that change.</p><p></span></span><span class="sentence"><span data-start="941.0">When you take our hill-climbing feedback loop, </span></span><span class="sentence"><span data-start="944.0">and center your development process around it, </span></span><span class="sentence"><span data-start="947.0">we call it evaluation-driven development.</p><p></span></span><span class="sentence"><span data-start="951.0">But we're not done getting our service up to spec.</p><p></span></span><span class="sentence"><span data-start="954.0">We still expect our tags to be informative, </span></span><span class="sentence"><span data-start="957.0">relevant to the book and helpful for browsing your library. </span></span><span class="sentence"><span data-start="961.0">Here's Yada to tell you about model judges, </span></span><span class="sentence"><span data-start="964.0">and how they'll take your evaluation to the next level. </span></span><span class="sentence"><span data-start="967.0">Thanks Rob. </span></span><span class="sentence"><span data-start="968.0">Model judges are how we measure qualitative metrics at scale. </span></span><span class="sentence"><span data-start="972.0">Let me show you how to build and refine one. </span></span><span class="sentence"><span data-start="975.0">Let's take a look at a concrete example. </span></span><span class="sentence"><span data-start="979.0">Here's a review of "Alice in Wonderland" that Rob wrote in Book Tracker.</p><p></span></span><span class="sentence"><span data-start="985.0">And here are the tags that our service generated.</p><p></span></span><span class="sentence"><span data-start="989.0">Six tags, single word or hyphenated, with tags identifying genre. </span></span><span class="sentence"><span data-start="995.0">Every quantitative metric we built with Rob passed.</p><p></span></span><span class="sentence"><span data-start="999.0">But look closer. </span></span><span class="sentence"><span data-start="1001.0">'Overrated' and 'pretentious' doesn't describe the book — </span></span><span class="sentence"><span data-start="1005.0">they describe how the reader felt about it. </span></span><span class="sentence"><span data-start="1008.0">And 'whodunit' isn't even the right genre. </span></span><span class="sentence"><span data-start="1011.0">The model picked it up from 'riddles he never answers.' </span></span><span class="sentence"><span data-start="1014.0">It latched onto the language of the review without understanding the book. </span></span><span class="sentence"><span data-start="1019.0">Our metrics are passing, but they're not giving us the right signals back.</p><p></span></span><span class="sentence"><span data-start="1025.0">But, I think we can ask a model to help us here. </span></span><span class="sentence"><span data-start="1028.0">If a person can read these tags and tell us which ones work, </span></span><span class="sentence"><span data-start="1032.0">maybe a model can too.</p><p></span></span><span class="sentence"><span data-start="1035.0">Oh nice! </span></span><span class="sentence"><span data-start="1036.0">The model actually captured that certain tags are not helpful.</p><p></span></span><span class="sentence"><span data-start="1040.0">I think I can ask the model to evaluate all of the tags </span></span><span class="sentence"><span data-start="1044.0">that my feature generated! </span></span><span class="sentence"><span data-start="1047.0">And that's exactly what a Model Judge is. </span></span><span class="sentence"><span data-start="1050.0">A Model Judge is a language model used to score your feature's output. </span></span><span class="sentence"><span data-start="1055.0">It gives you a subjective rating — </span></span><span class="sentence"><span data-start="1058.0">the kind of judgment call a person would make — </span></span><span class="sentence"><span data-start="1060.0">but applied consistently across your entire dataset.</p><p></span></span><span class="sentence"><span data-start="1065.0">So let's talk about how this works. </span></span><span class="sentence"><span data-start="1068.0">Here's the model powering your intelligence feature. </span></span><span class="sentence"><span data-start="1072.0">Our BookTaggingService runs on-device </span></span><span class="sentence"><span data-start="1075.0">because it needs to be fast and local for every user interaction. </span></span><span class="sentence"><span data-start="1080.0">You can use a second model as a judge to evaluate your feature. </span></span><span class="sentence"><span data-start="1084.0">Your judge should be at least as capable as the model you're evaluating. </span></span><span class="sentence"><span data-start="1089.0">In our case, </span></span><span class="sentence"><span data-start="1090.0">we can use a more capable model from Private Cloud Compute.</p><p></span></span><span class="sentence"><span data-start="1095.0">The model judge has a few key components.</p><p></span></span><span class="sentence"><span data-start="1098.0">The instruction tells the model it will be given book reviews, </span></span><span class="sentence"><span data-start="1102.0">and how it should evaluate it.</p><p></span></span><span class="sentence"><span data-start="1104.0">The feature input is the prompt given to the feature being judged, </span></span><span class="sentence"><span data-start="1109.0">in our case, its the book review.</p><p></span></span><span class="sentence"><span data-start="1112.0">The feature output is the tags our service generated.</p><p></span></span><span class="sentence"><span data-start="1117.0">And finally, the scoring guide tells the model how to evaluate </span></span><span class="sentence"><span data-start="1121.0">and score the feature. </span></span><span class="sentence"><span data-start="1123.0">The Evaluations framework handles most of this for you, </span></span><span class="sentence"><span data-start="1126.0">so you can focus on the scoring guide.</p><p></span></span><span class="sentence"><span data-start="1131.0">Putting it all together, here's a simple model judge. </span></span><span class="sentence"><span data-start="1135.0">We've defined a "TagQuality" metric on a 1 to 4 scale, </span></span><span class="sentence"><span data-start="1140.0">with each level describing what that score means. </span></span><span class="sentence"><span data-start="1143.0">An even number of options prevents the judge from defaulting </span></span><span class="sentence"><span data-start="1147.0">to a neutral middle score.</p><p></span></span><span class="sentence"><span data-start="1149.0">Four levels provides just enough distinction </span></span><span class="sentence"><span data-start="1153.0">without diluting the meaning of each rating.</p><p></span></span><span class="sentence"><span data-start="1156.0">And finally, we've specified Private Cloud Compute as our judge model, </span></span><span class="sentence"><span data-start="1161.0">giving us a more capable evaluator </span></span><span class="sentence"><span data-start="1164.0">than the on-device model we're evaluating.</p><p></span></span><span class="sentence"><span data-start="1168.0">In the Evaluations framework, a model judge is just another Evaluator. </span></span><span class="sentence"><span data-start="1173.0">It conforms to the same protocol as the quantitative evaluators </span></span><span class="sentence"><span data-start="1177.0">and produces the same Metric type. </span></span><span class="sentence"><span data-start="1180.0">So you can mix them freely within a single evaluation. </span></span><span class="sentence"><span data-start="1184.0">Alright, let's run it! </span></span><span class="sentence"><span data-start="1187.0">Every sample received a 3 or 4 quality score.</p><p></span></span><span class="sentence"><span data-start="1192.0">Lets go back to our "Alice in Wonderland" sample.</p><p></span></span><span class="sentence"><span data-start="1196.0">The model judge gave this a quality score of 3.</p><p></span></span><span class="sentence"><span data-start="1200.0">If we look at the rationale, </span></span><span class="sentence"><span data-start="1202.0">we can identify that the model flagged 'whodunit' </span></span><span class="sentence"><span data-start="1205.0">and 'detective-fiction' as not relevant to the book. </span></span><span class="sentence"><span data-start="1209.0">But, we also expected it to flag all of these other tags </span></span><span class="sentence"><span data-start="1214.0">that either reflect the reader's opinion or are not helpful for browsing.</p><p></span></span><span class="sentence"><span data-start="1220.0">With model judges, rationales are essential. </span></span><span class="sentence"><span data-start="1223.0">They give you a window into why the judge scored what it scored.</p><p></span></span><span class="sentence"><span data-start="1227.0">And here's the thing: </span></span><span class="sentence"><span data-start="1229.0">by the scale we wrote, the judge is actually right. </span></span><span class="sentence"><span data-start="1233.0">Every tag connects to something that the user wrote. </span></span><span class="sentence"><span data-start="1236.0">The judge is faithfully following the scoring guide we provided. </span></span><span class="sentence"><span data-start="1240.0">We meant something specific by relevant and useful for browsing, </span></span><span class="sentence"><span data-start="1245.0">and the judge interpreted those words differently than we did.</p><p></span></span><span class="sentence"><span data-start="1250.0">By asking the model to provide judgement for my feature, in my place, </span></span><span class="sentence"><span data-start="1255.0">I expected it to provide a similar score </span></span><span class="sentence"><span data-start="1258.0">to how I would have scored these tags.</p><p></span></span><span class="sentence"><span data-start="1261.0">When there is a mismatch between the model judge and us, </span></span><span class="sentence"><span data-start="1265.0">we can refine the model judge </span></span><span class="sentence"><span data-start="1267.0">until it can stand in for our own judgement.</p><p></span></span><span class="sentence"><span data-start="1271.0">Looking back, the problem with our first model judge </span></span><span class="sentence"><span data-start="1275.0">was that it was too broad. </span></span><span class="sentence"><span data-start="1277.0">It was asking two different questions.</p><p></span></span><span class="sentence"><span data-start="1280.0">When you find yourself disagreeing with a score, </span></span><span class="sentence"><span data-start="1282.0">you should try and see if you can split the questions. </span></span><span class="sentence"><span data-start="1286.0">In our case, relevance and usefulness are actually two different metrics. </span></span><span class="sentence"><span data-start="1292.0">Lets take a look at defining "Relevance" as a ScoreDimension.</p><p></span></span><span class="sentence"><span data-start="1297.0">When we say the tags are relevant we mean that each tag describes a quality, </span></span><span class="sentence"><span data-start="1303.0">theme, or tone of the book itself </span></span><span class="sentence"><span data-start="1305.0">rather than small details or the reader's personal reactions.</p><p></span></span><span class="sentence"><span data-start="1310.0">And we can write that as the description for our ScoreDimension.</p><p></span></span><span class="sentence"><span data-start="1315.0">To score these tags, you'd walk through each one. </span></span><span class="sentence"><span data-start="1319.0">Identify which tags are bad and which are good, </span></span><span class="sentence"><span data-start="1322.0">based on whether or not they meaningfully describe the book.</p><p></span></span><span class="sentence"><span data-start="1326.0">You'd repeat this for every tag. </span></span><span class="sentence"><span data-start="1329.0">In this case, all of the tags are good, </span></span><span class="sentence"><span data-start="1331.0">which earns a score of 4 on our 1 to 4 scale. </span></span><span class="sentence"><span data-start="1336.0">You would repeat the same process to define each scale in the scoring guide.</p><p></span></span><span class="sentence"><span data-start="1341.0">And that's our "Relevance" metric with the metric name, description, </span></span><span class="sentence"><span data-start="1346.0">and scale that the model judge can use.</p><p></span></span><span class="sentence"><span data-start="1349.0">I can use the same process to define "Usefulness". </span></span><span class="sentence"><span data-start="1352.0">Now, I can add both dimensions to the ModelJudgeEvaluator.</p><p></span></span><span class="sentence"><span data-start="1358.0">But dimensions alone aren't enough. </span></span><span class="sentence"><span data-start="1361.0">They tell the judge what to measure, but not how to think about your app. </span></span><span class="sentence"><span data-start="1365.0">Without that context, a judge evaluating tags for Book Tracker </span></span><span class="sentence"><span data-start="1370.0">might treat a reader's criticism as a valid book descriptor. </span></span><span class="sentence"><span data-start="1374.0">It has no way to know that Book Tracker is a personal library, </span></span><span class="sentence"><span data-start="1378.0">not a review platform. </span></span><span class="sentence"><span data-start="1381.0">And that's where the ModelJudgePrompt comes in.</p><p></span></span><span class="sentence"><span data-start="1384.0">This is an example of a ModelJudgePrompt. </span></span><span class="sentence"><span data-start="1388.0">We can tell the judge its evaluating tags </span></span><span class="sentence"><span data-start="1391.0">for a personal library app in the instructions.</p><p></span></span><span class="sentence"><span data-start="1394.0">Format the response in the evaluationTarget, </span></span><span class="sentence"><span data-start="1397.0">and pass the expectedTags as reference for the model to compare against.</p><p></span></span><span class="sentence"><span data-start="1403.0">For more details on ModelJudgePrompt please see our documentation. </span></span><span class="sentence"><span data-start="1408.0">Now that our model judge has the context it needs, </span></span><span class="sentence"><span data-start="1411.0">lets rerun our evaluation.</p><p></span></span><span class="sentence"><span data-start="1413.0">In place of Quality we now have a relevance and usefulness score. </span></span><span class="sentence"><span data-start="1419.0">And here is the evaluation result of our "Alice in Wonderland" book sample.</p><p></span></span><span class="sentence"><span data-start="1424.0">Notice how the two rationales separate the diagnosis. </span></span><span class="sentence"><span data-start="1428.0">Relevance tells us what kind of tag is wrong. </span></span><span class="sentence"><span data-start="1431.0">And Usefulness tells us how the wrong tags fail at browsing. </span></span><span class="sentence"><span data-start="1436.0">With these results, I now have a clear path forward. </span></span><span class="sentence"><span data-start="1439.0">I can update my BookTaggingService instructions, </span></span><span class="sentence"><span data-start="1443.0">run the evaluation again, and watch the scores change. </span></span><span class="sentence"><span data-start="1446.0">That's the feedback loop Rob walked us through, </span></span><span class="sentence"><span data-start="1449.0">now powered by qualitative metrics. </span></span><span class="sentence"><span data-start="1452.0">When are you uploading to TestFlight? </span></span><span class="sentence"><span data-start="1454.0">Well Rob, I've been a little busy! </span></span><span class="sentence"><span data-start="1458.0">Let's wrap-up with a few best practices for evaluating your apps.</p><p></span></span><span class="sentence"><span data-start="1463.0">Start small. </span></span><span class="sentence"><span data-start="1464.0">A focused dataset of 20 to 30 samples is a great place to get started. </span></span><span class="sentence"><span data-start="1468.0">Spec out your app by thinking about how you want the model to behave.</p><p></span></span><span class="sentence"><span data-start="1473.0">Use heuristics to measure quantifiable traits. </span></span><span class="sentence"><span data-start="1476.0">These rule-of-thumb metrics are a great way to start understanding your feature. </span></span><span class="sentence"><span data-start="1481.0">The rule-of-thumb is: if you can measure it in code, then it's quantitative. </span></span><span class="sentence"><span data-start="1486.0">And if you can only describe it in words, then you need a qualitative metric, </span></span><span class="sentence"><span data-start="1491.0">using a ModelJudgeEvaluator. </span></span><span class="sentence"><span data-start="1494.0">Start simple with your model judge. </span></span><span class="sentence"><span data-start="1496.0">Define your scoring dimension, run it, and read the rationales. </span></span><span class="sentence"><span data-start="1500.0">You'll learn more from a single run than from hours of careful planning. </span></span><span class="sentence"><span data-start="1505.0">Use rationales to drive your next change. </span></span><span class="sentence"><span data-start="1508.0">If the scores are all the same, your question is too broad. </span></span><span class="sentence"><span data-start="1512.0">If you can't isolate the problem, split the dimensions. </span></span><span class="sentence"><span data-start="1516.0">And if the judge doesn't understand your app, add context. </span></span><span class="sentence"><span data-start="1520.0">Well, I guess we should get back to work. </span></span><span class="sentence"><span data-start="1523.0">Be sure to check out our documentation. </span></span><span class="sentence"><span data-start="1525.0">And our sample code. </span></span><span class="sentence"><span data-start="1526.0">And check out our other videos featuring the Evaluations framework: </span></span><span class="sentence"><span data-start="1530.0">"Improve your prompts by hill climbing with Evaluations", </span></span><span class="sentence"><span data-start="1533.0">and "Create robust evaluations for agentic apps". </span></span><span class="sentence"><span data-start="1536.0">Later!</p><p></span></span><span class="sentence"><span data-start="1537.0">Bye!</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>4:54 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=294" data-start-time="294">Define an Evaluation</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Evaluations</span>
+  <span class="syntax-keyword">import</span> Evaluations
+
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">BookTaggingEvaluation</span>: <span class="syntax-title class_">Evaluation</span> {
+  
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>8:02 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=482" data-start-time="482">Run with Swift Testing and an optimization target</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Optimization Target</span>
+  <span class="syntax-meta">@Test</span>(<span class="syntax-string">&quot;Book Tag Evaluations&quot;</span>, .evaluates(evaluation, info: evaluationInfo))
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">evaluateBookTagging</span>() <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> {
+      <span class="syntax-keyword">let</span> result <span class="syntax-operator">=</span> <span class="syntax-type">EvaluationContext</span>.current.result
+  
+      <span class="syntax-keyword">let</span> rangeMetric <span class="syntax-operator">=</span> <span class="syntax-type">BookTagEvaluationTests</span>.evaluation.tagCount
+      #expect(result.aggregateValue(.mean(of: rangeMetric)) <span class="syntax-operator">&gt;=</span> <span class="syntax-number">0.8</span>)
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>10:09 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=609" data-start-time="609">Constrain output with a Generable @Guide</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// BookTags.swift</span>
+  <span class="syntax-meta">@Generable</span>
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">BookTags</span>: <span class="syntax-title class_">Codable</span> {
+      <span class="syntax-meta">@Guide</span>(description: <span class="syntax-string">&quot;Descriptive tags capturing themes, genres, moods, and topics from the summary&quot;</span>, .count(<span class="syntax-number">3</span><span class="syntax-operator">...</span><span class="syntax-number">8</span>))
+      <span class="syntax-keyword">var</span> tags: [<span class="syntax-type">String</span>]
+  } snippet.</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>11:15 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=675" data-start-time="675">Define the dataset with ModelSample</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// BookTaggingEvaluation</span>
+  <span class="syntax-keyword">var</span> dataset <span class="syntax-operator">=</span> <span class="syntax-type">ArrayLoader</span>(samples: [
+      <span class="syntax-type">ModelSample</span>(prompt: <span class="syntax-string">&quot;okay I am OBSESSED and I need everyone to read this RIGHT NOW...&quot;</span>,
+                  expected: <span class="syntax-type">BookTags</span>(tags: [<span class="syntax-string">&quot;classic&quot;</span>, <span class="syntax-string">&quot;romance&quot;</span>, <span class="syntax-string">&quot;wit&quot;</span>, <span class="syntax-string">&quot;regency&quot;</span>])),
+
+      <span class="syntax-type">ModelSample</span>(prompt: <span class="syntax-string">&quot;Read this in one sitting between midnight and 4am and I cannot...&quot;</span>,
+                  expected: <span class="syntax-type">BookTags</span>(tags: [<span class="syntax-string">&quot;classic&quot;</span>, <span class="syntax-string">&quot;gothic&quot;</span>, <span class="syntax-string">&quot;horror&quot;</span>, <span class="syntax-string">&quot;vampire&quot;</span>, <span class="syntax-string">&quot;suspense&quot;</span>])),
+  ])
+  
+  <span class="syntax-comment">// Or load your whole library:</span>
+  <span class="syntax-keyword">var</span> dataset <span class="syntax-operator">=</span> <span class="syntax-type">ArrayLoader</span>(samples:
+      <span class="syntax-type">Book</span>.sampleBooks.map { book <span class="syntax-keyword">in</span>
+          <span class="syntax-type">ModelSample</span>(prompt: book.review, expected: <span class="syntax-type">BookTags</span>(tags: book.tags))
+      }
+  )</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>12:53 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=773" data-start-time="773">Synthesize more samples with a SampleGenerator</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Synthesizing more inputs</span>
+  <span class="syntax-keyword">let</span> samples: [<span class="syntax-type">ModelSample</span>&lt;<span class="syntax-type">String</span>&gt;] <span class="syntax-operator">=</span> [
+      <span class="syntax-type">ModelSample</span>(prompt: <span class="syntax-string">&quot;The largest planet in our solar system...&quot;</span>, expected: <span class="syntax-string">&quot;Jupiter.&quot;</span>),
+      <span class="syntax-type">ModelSample</span>(prompt: <span class="syntax-string">&quot;The capital of Thailand...&quot;</span>, expected: <span class="syntax-string">&quot;Bangkok.&quot;</span>),
+      <span class="syntax-type">ModelSample</span>(prompt: <span class="syntax-string">&quot;Swift is...&quot;</span>, expected: <span class="syntax-string">&quot;a powerful programming language.&quot;</span>),
+      <span class="syntax-type">ModelSample</span>(prompt: <span class="syntax-string">&quot;All those moments will be lost in time...&quot;</span>, expected: <span class="syntax-string">&quot;Like tears in rain.&quot;</span>)
+  ]
+  
+  <span class="syntax-keyword">for</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> sample <span class="syntax-keyword">in</span> samples.makeSamples(
+      <span class="syntax-string">&quot;&quot;&quot;
+      Generate diverse sentence completions about the listed topics:
+        - The Solar System
+        - World Capitals 
+      &quot;&quot;&quot;</span>,
+      targetCount: <span class="syntax-number">1000</span>) {
+          samples.append(sample)
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>14:02 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=842" data-start-time="842">More evaluators: word count and genre</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">let</span> wordCount <span class="syntax-operator">=</span> <span class="syntax-type">Metric</span>(<span class="syntax-string">&quot;WordCount&quot;</span>)
+
+  <span class="syntax-type">Evaluator</span> { <span class="syntax-keyword">_</span>, subject <span class="syntax-keyword">in</span>
+      <span class="syntax-keyword">for</span> tag <span class="syntax-keyword">in</span> subject.value.tags {
+          <span class="syntax-keyword">if</span> tag.contains(<span class="syntax-string">&quot; &quot;</span>) {
+              <span class="syntax-keyword">return</span> wordCount.failing(rationale: <span class="syntax-string">&quot;Tag <span class="syntax-subst">\(tag)</span> contains multiple words&quot;</span>)
+          }
+      }
+      <span class="syntax-keyword">return</span> wordCount.passing()
+  }
+
+  <span class="syntax-keyword">let</span> hasGenreTag <span class="syntax-operator">=</span> <span class="syntax-type">Metric</span>(<span class="syntax-string">&quot;HasGenreTag&quot;</span>)
+  
+  <span class="syntax-type">Evaluator</span> { <span class="syntax-keyword">_</span>, subject <span class="syntax-keyword">in</span>
+      <span class="syntax-keyword">let</span> tags <span class="syntax-operator">=</span> subject.value.tags.map { <span class="syntax-variable">$0</span>.lowercased() }
+      <span class="syntax-keyword">let</span> knownGenres <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> <span class="syntax-type">BookTaggingService</span>.knownGenres
+      <span class="syntax-keyword">for</span> tag <span class="syntax-keyword">in</span> tags {
+          <span class="syntax-keyword">if</span> knownGenres.contains(tag) {
+              <span class="syntax-keyword">return</span> hasGenreTag.passing(rationale: <span class="syntax-string">&quot;Matched <span class="syntax-subst">\(tag)</span>&quot;</span>)
+          }
+      }
+      <span class="syntax-keyword">return</span> hasGenreTag.failing() 
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>14:03 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=843" data-start-time="843">Define a Metric and Evaluator</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">let</span> tagCount <span class="syntax-operator">=</span> <span class="syntax-type">Metric</span>(<span class="syntax-string">&quot;TagCount&quot;</span>)
+
+  <span class="syntax-keyword">var</span> evaluators: <span class="syntax-type">Evaluators</span> {
+
+      <span class="syntax-comment">// Tag count is within the required 3–8 range</span>
+      <span class="syntax-type">Evaluator</span> { <span class="syntax-keyword">_</span>, subject <span class="syntax-keyword">in</span> 
+          <span class="syntax-keyword">let</span> count <span class="syntax-operator">=</span> subject.value.tags.count
+          <span class="syntax-keyword">if</span> (count <span class="syntax-operator">&gt;=</span> <span class="syntax-number">3</span> <span class="syntax-operator">&amp;&amp;</span> count <span class="syntax-operator">&lt;=</span> <span class="syntax-number">8</span>) {
+              <span class="syntax-keyword">return</span> tagCount.passing(rationale: <span class="syntax-string">&quot;<span class="syntax-subst">\(count)</span> tags&quot;</span>)
+          } 
+          <span class="syntax-keyword">return</span> tagCount.failing(rationale: <span class="syntax-string">&quot;Got <span class="syntax-subst">\(count)</span> tags, expected 3–8&quot;</span>)
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>14:27 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=867" data-start-time="867">Aggregate metrics across samples</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">let</span> tagCount <span class="syntax-operator">=</span> <span class="syntax-type">Metric</span>(<span class="syntax-string">&quot;TagCount&quot;</span>)
+  <span class="syntax-keyword">let</span> tagTotal <span class="syntax-operator">=</span> <span class="syntax-type">Metric</span>(<span class="syntax-string">&quot;TagTotal&quot;</span>)
+  
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">aggregateMetrics</span>(<span class="syntax-params">using</span> <span class="syntax-params">aggregator</span>: <span class="syntax-keyword">inout</span> <span class="syntax-type">MetricsAggregator</span>) {
+      aggregator.computeMean(of: tagCount)
+      aggregator.group(<span class="syntax-string">&quot;Distribution of Tag Totals&quot;</span>) { aggregator <span class="syntax-keyword">in</span>
+          aggregator.computeStandardDeviation(of: tagTotal)
+          aggregator.computeMean(of: tagTotal)
+          aggregator.computeVariance(of: tagTotal)
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>15:33 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=933" data-start-time="933">Iterate the feature's instructions (hill-climbing)</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// BookTaggingService.swift</span>
+  <span class="syntax-keyword">let</span> instructions <span class="syntax-operator">=</span> <span class="syntax-type">Instructions</span> {
+      <span class="syntax-string">&quot;&quot;&quot;
+      You are a librarian and literary analyst. Given a reader&#x27;s
+      freeform summary of a book they read — describing their
+      thoughts, feelings, and what stood out — generate a set of
+      descriptive tags reflected in the summary.
+
+      Rules:
+       - Return between 3 and 8 tags.
+       - Tags should be lowercase, concise (single word or hyphenated), and descriptive.
+       - Tags should include the book&#x27;s genre, chosen from the included list of known genres.
+  
+      Known Genres:
+       - <span class="syntax-subst">\(<span class="syntax-keyword">Self</span>.knownGenres.joined(separator: <span class="syntax-string">&quot;, &quot;</span>))</span>
+      &quot;&quot;&quot;</span>
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>18:53 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=1133" data-start-time="1133">Build a model judge</a></p>
+											<pre class="code-source"><code><span class="syntax-type">ModelJudgeEvaluator</span>(
+      <span class="syntax-string">&quot;TagQuality&quot;</span>,
+      scale: .numeric([
+          <span class="syntax-number">4</span>: <span class="syntax-string">&quot;Tags are relevant and helpful for browsing&quot;</span>,
+          <span class="syntax-number">3</span>: <span class="syntax-string">&quot;Mostly relevant, one tag too vague or generic&quot;</span>,
+          <span class="syntax-number">2</span>: <span class="syntax-string">&quot;Several tags are wrong or generic&quot;</span>,
+          <span class="syntax-number">1</span>: <span class="syntax-string">&quot;Unhelpful or irrelevant&quot;</span>
+      ]),   
+      judge: <span class="syntax-type">PrivateCloudComputeLanguageModel</span>()
+  )</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>22:17 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=1337" data-start-time="1337">Split into score dimensions</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// BookTaggingEvaluation.swift</span>
+  <span class="syntax-type">ScoreDimension</span>(
+      <span class="syntax-string">&quot;Relevance&quot;</span>,
+      description: <span class="syntax-string">&quot;&quot;&quot;
+          Whether each tag describes a quality, theme, or tone
+          of the book itself rather than incidental details or
+          the reader&#x27;s personal reactions.
+          &quot;&quot;&quot;</span>,
+      scale: .numeric([
+          <span class="syntax-number">4</span>: <span class="syntax-string">&quot;Every tag describes the book itself&quot;</span>,
+          <span class="syntax-number">3</span>: <span class="syntax-string">&quot;Most tags describe the book&quot;</span>,
+          <span class="syntax-number">2</span>: <span class="syntax-string">&quot;Some tags describe personal reactions&quot;</span>,
+          <span class="syntax-number">1</span>: <span class="syntax-string">&quot;Tags don&#x27;t meaningfully describe the book&quot;</span>
+      ])    
+  )
+  <span class="syntax-comment">// Define `usefulness` the same way as a second ScoreDimension.</span></code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>22:32 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=1352" data-start-time="1352">Add dimensions to the judge</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// BookTaggingEvaluation.swift</span>
+  <span class="syntax-keyword">var</span> evaluators: <span class="syntax-type">Evaluators</span> {
+
+      <span class="syntax-type">Evaluator</span> {  }  
+
+      <span class="syntax-type">Evaluator</span> {  }
+
+      <span class="syntax-type">Evaluator</span> {  }
+  
+      <span class="syntax-type">ModelJudgeEvaluator</span>(
+          judge: <span class="syntax-type">PrivateCloudComputeLanguageModel</span>(),
+          dimensions: [relevance, usefulness]
+      )
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>23:17 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/298/?time=1397" data-start-time="1397">Add app context with a ModelJudgePrompt</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// BookTaggingEvaluation.swift</span>
+  <span class="syntax-type">ModelJudgeEvaluator</span>(
+      judge: <span class="syntax-type">PrivateCloudComputeLanguageModel</span>(),
+      dimensions: [relevance, usefulness],
+      prompt: <span class="syntax-type">ModelJudgePrompt</span>( 
+          instructions: <span class="syntax-string">&quot;&quot;&quot;
+              You are evaluating tags generated for a personal book-tracking app where users
+              organize their library by browsing and filtering tags.
+              &quot;&quot;&quot;</span>,
+          evaluationTarget: { value <span class="syntax-keyword">in</span>
+              <span class="syntax-string">&quot;<span class="syntax-subst">\(value.tags.count)</span> Generated tags: &quot;</span> <span class="syntax-operator">+</span> value.tags.joined(separator: <span class="syntax-string">&quot;, &quot;</span>)
+          },
+          reference: { input, <span class="syntax-keyword">_</span> <span class="syntax-keyword">in</span> 
+              <span class="syntax-keyword">let</span> expectedTags <span class="syntax-operator">=</span> input.expected<span class="syntax-operator">?</span>.tags.joined(separator: <span class="syntax-string">&quot;, &quot;</span>)
+              <span class="syntax-keyword">return</span> [<span class="syntax-string">&quot;Expected Tags&quot;</span>: expectedTags <span class="syntax-operator">??</span> <span class="syntax-string">&quot;No expected tags defined&quot;</span>]
+          }
+      )
+  )</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+												<!-- summary -->
+						<li class="supplement summary margin-top-small" data-supplement-id="summary">
+							<section>
+								<ul class="no-bullet">
+																		<li>0:00 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=0" data-start-time="0" data-chapter-end-time="190" data-chapter-lenght="190" data-chapter-index="1">Introduction</a></li>
+										<li class="chapter-summary"><p>Rob Rhyne and Yada introduce the Evaluations framework. Generative-AI features break the "same input, same output" contract that unit tests rely on, so a new, more robust form of testing is needed to measure how often features produce unexpected or unsafe results.</p></li>																		<li>3:10 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=190" data-start-time="190" data-chapter-end-time="271" data-chapter-lenght="81" data-chapter-index="2">Demo app Book Tacker: a manual evaluation</a></li>
+										<li class="chapter-summary"><p>Introduces the Book Tracker demo app and its BookTaggingService, which auto-tags books from reviews. Trying it in a #playground surfaces issues (too many tags, book title as a tag, multi-word tags) and produces a first human-judged list of expectations.</p></li>																		<li>4:31 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=271" data-start-time="271" data-chapter-end-time="486" data-chapter-lenght="215" data-chapter-index="3">Building your first evaluation</a></li>
+										<li class="chapter-summary"><p>Implement the Evaluation protocol in five steps: define the subject (the code under test), the dataset of ModelSample inputs with expected values, a Metric and Evaluator (pass/fail on tag count), and an aggregateMetrics summary.</p></li>																		<li>8:06 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=486" data-start-time="486" data-chapter-end-time="657" data-chapter-lenght="171" data-chapter-index="4">Running the evaluation and reading the report</a></li>
+										<li class="chapter-summary"><p>Run evaluations through Swift Testing with the evaluates trait and an optimization target (#expect average at least 80%). The new evaluation test report breaks down per-sample results, prompts, measurements, and the full model response.</p></li>																		<li>10:57 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=657" data-start-time="657" data-chapter-end-time="860" data-chapter-lenght="203" data-chapter-index="5">Building robust datasets</a></li>
+										<li class="chapter-summary"><p>Two samples aren't enough; good datasets have thousands with variety (genres, review lengths, fiction/non-fiction, forms, personal opinions). Hand-authoring doesn't scale, so the framework's SampleGenerator synthesizes more samples from a seed set.</p></li>																		<li>14:20 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=860" data-start-time="860" data-chapter-end-time="941" data-chapter-lenght="81" data-chapter-index="6">Refining metrics and evaluators</a></li>
+										<li class="chapter-summary"><p>Add metrics for deeper insight: TagTotal with a scoring (not pass/fail) evaluator, range-compliance and distribution, word-count, and genre checks against knownGenres, covering three of the five original expectations, tracked alongside instruction changes.</p></li>																		<li>15:41 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=941" data-start-time="941" data-chapter-end-time="972" data-chapter-lenght="31" data-chapter-index="7">Evaluation-driven development and hill-climbing</a></li>
+										<li class="chapter-summary"><p>Recap the loop: a failing optimization target prompts analysis and a change (adding a count range to the @Guide on the BookTags Generable). Re-running to check the result is hill-climbing; centering development on it is evaluation-driven development.</p></li>																		<li>16:12 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=972" data-start-time="972" data-chapter-end-time="1122" data-chapter-lenght="150" data-chapter-index="8">Model judges: qualitative metrics</a></li>
+										<li class="chapter-summary"><p>Quantitative metrics can pass while tags are still wrong (reader opinions, mis-inferred genres). A model judge uses a second, at-least-as-capable model (here, Private Cloud Compute) to score output the way a person would, consistently across the dataset.</p></li>																		<li>18:42 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=1122" data-start-time="1122" data-chapter-end-time="1279" data-chapter-lenght="157" data-chapter-index="9">Building a model judge</a></li>
+										<li class="chapter-summary"><p>A ModelJudgeEvaluator is just another Evaluator producing the same Metric type. Define a TagQuality metric on a 1-to-4 scale (an even number of levels avoids a neutral default), specify the judge model, run it, and read the rationales.</p></li>																		<li>21:19 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=1279" data-start-time="1279" data-chapter-end-time="1425" data-chapter-lenght="146" data-chapter-index="10">Refining with score dimensions</a></li>
+										<li class="chapter-summary"><p>When you disagree with a score, the question is often too broad. Split it into ScoreDimensions (Relevance vs. Usefulness), each with its own description and scale, and add a ModelJudgePrompt to give the judge context about your app.</p></li>																		<li>23:45 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=1425" data-start-time="1425" data-chapter-end-time="1460" data-chapter-lenght="35" data-chapter-index="11">Reviewing dimension results</a></li>
+										<li class="chapter-summary"><p>Re-running yields separate relevance and usefulness scores whose rationales split the diagnosis: relevance shows what kind of tag is wrong, usefulness shows how it fails at browsing, giving a clear path back into the hill-climbing loop.</p></li>																		<li>24:20 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=1460" data-start-time="1460" data-chapter-end-time="1538" data-chapter-lenght="78" data-chapter-index="12">Best practices</a></li>
+										<li class="chapter-summary"><p>Start small (20 to 30 focused samples), use heuristics for quantitative traits (if you can measure it in code), use ModelJudgeEvaluator for qualitative ones, start simple with the judge, and let rationales drive the next change.</p></li>																		<li>25:38 - <a class="jump-to-time" href="/videos/play/wwdc2026/298/?time=1538" data-start-time="1538" data-chapter-end-time="1546" data-chapter-lenght="8" data-chapter-index="13">Next steps</a></li>
+										<li class="chapter-summary"><p>Pointers to the Evaluations framework documentation, the Book Tracker sample code, and the companion sessions on hill-climbing prompts and creating robust evaluations for agentic apps.</p></li>																</ul>
+							</section>
+						</li>
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC26" 
+		data-event-id="wwdc2026-298" 
+		data-session-id="298" 
+		data-video-name="Meet the Evaluations framework" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?34212621148">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+	<developer-breadcrumbs>
+		<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+		<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2026/">WWDC26</a></li>		<li class="footer-breadcrumbs-item">Meet the Evaluations framework</li>
+	</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?35212621148">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?35212621148"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?03042643159"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?18162640138"></script>
+	<script src="/videos/scripts/hls/hls.min.js?18162640138"></script>
+</body>
+</html>

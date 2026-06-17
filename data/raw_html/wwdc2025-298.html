@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?34212621148" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?34212621148" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?34212621148" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?35212621148"></script>
+<script src="/assets/scripts/settings.js?35212621148"></script>
+<script src="/assets/scripts/language-locales.js?35212621148"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?35212621148"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?35212621148"></script>
+
+<script async src="/assets/scripts/retinate.js?35212621148"></script>
+<script src="/assets/scripts/global-logout.js?35212621148"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?01142642168"></script>
+
+
+
+<template id="account-menu-authenticated-template">
+  <div
+    class="account-menu-user-header"
+    role="banner"
+    aria-label="User information"
+    data-aria-label="userInformation"
+  >
+    <div
+      class="account-menu-avatar"
+      data-slot="initial"
+      aria-hidden="true"
+    ></div>
+    <div class="account-menu-user-info">
+      <div class="account-menu-user-name" data-slot="name"></div>
+      <div class="account-menu-user-email" data-slot="email"></div>
+    </div>
+  </div>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Account actions" data-aria-label="accountActions">
+    <a href="/account" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117.045 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.17045em; overflow: visible;">
+        <path fill="currentColor" d="M58.496 84.972C85.999 84.972 108.321 62.701 108.321 35.198C108.321 7.695 85.999-14.575 58.496-14.575C31.045-14.575 8.723 7.695 8.723 35.198C8.723 62.701 31.045 84.972 58.496 84.972ZM58.496 76.704C35.551 76.704 17.031 58.143 17.031 35.198C17.031 12.254 35.551-6.308 58.496-6.308C81.441-6.308 100.002 12.254 100.002 35.198C100.002 58.143 81.441 76.704 58.496 76.704ZM91.931 67.386L91.775 66.837C89.342 59.663 76.437 51.8 58.496 51.8C40.576 51.8 27.723 59.652 25.269 66.805L25.113 67.386C33.938 76.078 49.004 81.148 58.507 81.148C68.082 81.148 83.032 76.12 91.931 67.386ZM58.496 43.534C67.894 43.637 75.255 35.61 75.255 25.113C75.255 15.238 67.862 7.065 58.496 7.065C49.182 7.065 41.727 15.238 41.789 25.113C41.841 35.61 49.099 43.43 58.496 43.534Z"/>
+        </svg>
+      </span>
+      <span data-slot="accountOverview"><!-- Account --></span>
+    </a>
+    <a href="https://appstoreconnect.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114.927 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.14927em; overflow: visible;">
+        <defs>
+          <mask id="sf-app-badge-mask-0">
+            <rect x="-25" y="-25" width="164.927" height="120.459" fill="white"/>
+            <path d="M94.508 21.908C107.427 21.908 118.135 11.252 118.135-1.719C118.135-14.637 107.427-25.294 94.508-25.294C81.59-25.294 70.933-14.637 70.933-1.719C70.933 11.252 81.59 21.908 94.508 21.908Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-app-badge-mask-0)" d="M39.031 80.204L75.902 80.204C84.459 80.204 91.145 77.713 95.537 73.321C100.084 68.877 102.472 62.18 102.472 53.633L102.472 16.825C102.472 8.279 100.095 1.592 95.537-2.862C91.083-7.316 84.459-9.745 75.902-9.745L39.031-9.745C30.475-9.745 23.736-7.254 19.344-2.862C14.849 1.582 12.461 8.279 12.461 16.825L12.461 53.633C12.461 62.18 14.838 68.867 19.344 73.321C23.757 77.734 30.475 80.204 39.031 80.204ZM39.031 72.35C32.941 72.35 28.223 70.626 25.125 67.591C21.987 64.442 20.314 59.776 20.314 53.633L20.314 16.825C20.314 10.683 21.987 6.017 25.125 2.868C28.171-0.115 32.941-1.891 39.031-1.891L75.902-1.891C81.941-1.891 86.7-0.167 89.797 2.868C92.946 6.017 94.619 10.683 94.619 16.825L94.619 53.633C94.619 59.776 92.946 64.442 89.797 67.591C86.752 70.574 81.941 72.35 75.902 72.35Z"/>
+        <path fill="currentColor" d="M94.508 15.282C103.767 15.282 111.458 7.643 111.458-1.667C111.458-10.936 103.767-18.565 94.508-18.565C85.25-18.565 77.61-10.936 77.61-1.667C77.61 7.643 85.25 15.282 94.508 15.282Z"/>
+        </svg>
+      </span>
+      <span data-slot="appStoreConnect"><!-- App Store Connect --></span>
+    </a>
+    <a href="/account/resources/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.28282em; overflow: visible;">
+        <path fill="currentColor" d="M34.577 77.349L45.175 77.349C46.163 77.349 46.88 77.608 47.607 78.336L55.151 85.817C61.313 92.021 66.975 91.969 73.137 85.817L80.681 78.336C81.409 77.608 82.126 77.349 83.165 77.349L93.712 77.349C102.405 77.349 106.47 73.325 106.47 64.59L106.47 53.991C106.47 53.004 106.792 52.287 107.509 51.549L114.939 44.015C121.142 37.853 121.091 32.192 114.939 25.967L107.509 18.486C106.792 17.758 106.47 16.989 106.47 15.991L106.47 5.455C106.47-3.239 102.457-7.366 93.712-7.366L83.165-7.366C82.126-7.366 81.409-7.626 80.681-8.353L73.137-15.772C66.965-21.997 61.313-22.007 55.141-15.772L47.607-8.353C46.89-7.636 46.163-7.366 45.175-7.366L34.577-7.366C25.831-7.366 21.818-3.342 21.818 5.455L21.818 15.991C21.818 16.989 21.548 17.758 20.831 18.486L13.349 25.967C7.146 32.192 7.198 37.853 13.349 44.015L20.831 51.549C21.548 52.287 21.818 53.004 21.818 53.991L21.818 64.59C21.818 73.284 25.831 77.349 34.577 77.349ZM34.577 69.599C30.256 69.599 29.568 68.911 29.568 64.59L29.568 51.431C29.568 49.926 29.091 48.795 28.063 47.768L18.81 38.555C15.745 35.45 15.745 34.585 18.81 31.427L28.063 22.277C29.091 21.198 29.568 20.056 29.568 18.603L29.568 5.455C29.568 1.009 30.193 0.436 34.577 0.436L47.725 0.436C49.23 0.436 50.371 0.01 51.399-1.121L60.601-10.323C63.707-13.428 64.582-13.428 67.688-10.323L76.889-1.121C77.969 0.01 79.11 0.436 80.564 0.436L93.712 0.436C98.033 0.436 98.731 1.071 98.731 5.455L98.731 18.603C98.731 20.056 99.208 21.198 100.277 22.277L109.489 31.427C112.595 34.585 112.595 35.45 109.489 38.555L100.277 47.768C99.208 48.795 98.731 49.926 98.731 51.431L98.731 64.59C98.731 68.911 98.033 69.599 93.712 69.599L80.564 69.599C79.11 69.599 77.969 70.024 76.889 71.103L67.688 80.357C64.582 83.411 63.707 83.411 60.601 80.357L51.399 71.103C50.371 70.024 49.23 69.599 47.725 69.599Z"/>
+        <path fill="currentColor" d="M58.849 58.158C60.475 58.158 61.832 57.391 62.776 55.89L85.125 20.782C85.653 19.819 86.296 18.721 86.296 17.643C86.296 15.478 84.337 14.079 82.317 14.079C81.063 14.079 79.799 14.805 78.918 16.265L58.631 48.77L49.02 36.306C47.881 34.742 46.793 34.348 45.466 34.348C43.301 34.348 41.695 36.036 41.695 38.223C41.695 39.269 42.089 40.316 42.804 41.259L54.663 55.89C55.917 57.505 57.201 58.158 58.849 58.158Z"/>
+        </svg>
+      </span>
+      <span data-slot="certificatesIDsProfiles"
+        ><!-- Certificates, IDs & Profiles --></span
+      >
+    </a>
+    <a href="/events/view/my-events" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.046 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.07046em; overflow: visible;">
+        <path fill="currentColor" d="M27.572 87.552L79.423 87.552C89.479 87.552 94.586 82.415 94.586 72.234L94.586-1.796C94.586-12.028 89.51-17.113 79.423-17.113L64.916-17.113C63.29-17.113 62.15-15.963 62.15-14.171C62.15-9.111 58.679-5.566 53.523-5.566C48.327-5.566 44.793-9.111 44.793-14.171C44.793-15.963 43.705-17.113 42.027-17.113L27.572-17.113C17.495-17.113 12.461-12.028 12.461-1.796L12.461 72.234C12.461 82.415 17.516 87.552 27.572 87.552ZM28.007 79.699C22.924 79.699 20.314 76.944 20.314 72.11L20.314-1.671C20.314-6.547 22.924-9.26 28.007-9.26L41.902-9.26L37.353-12.068C38.234-3.494 44.566 2.08 53.523 2.08C62.439 2.08 68.813-3.494 69.693-12.068L65.093-9.26L79.04-9.26C84.071-9.26 86.691-6.547 86.691-1.671L86.691 72.11C86.691 76.944 84.071 79.699 79.04 79.699Z"/>
+        <path fill="currentColor" d="M35.043 19.226L72.065 19.226C73.786 19.226 75.061 17.91 75.061 16.179C75.061 14.5 73.786 13.225 72.065 13.225L35.043 13.225C33.271 13.225 31.986 14.5 31.986 16.179C31.986 17.91 33.271 19.226 35.043 19.226Z"/>
+        <path fill="currentColor" d="M35.043 36.582L52.571 36.582C54.302 36.582 55.587 35.245 55.587 33.587C55.587 31.866 54.302 30.54 52.571 30.54L35.043 30.54C33.271 30.54 31.986 31.866 31.986 33.587C31.986 35.245 33.271 36.582 35.043 36.582Z"/>
+        </svg>
+      </span>
+      <span data-slot="viewEvents"><!-- Events --></span>
+    </a>
+    <a href="https://feedbackassistant.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.507 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.32507em; overflow: visible;">
+        <path fill="currentColor" d="M42.493 88.831C44.907 88.831 46.565 87.566 49.465 84.946L66.353 69.961L97.694 69.961C112.219 69.961 120.056 61.896 120.056 47.599L120.056 10.188C120.056-4.109 112.219-12.174 97.694-12.174L34.823-12.174C20.298-12.174 12.461-4.13 12.461 10.188L12.461 47.599C12.461 61.917 20.298 69.961 34.823 69.961L37.126 69.961L37.126 82.645C37.126 86.427 39.064 88.831 42.493 88.831ZM44.492 79.91L44.492 65.776C44.492 63.103 43.497 62.108 40.824 62.108L34.844 62.108C24.95 62.108 20.314 57.099 20.314 47.578L20.314 10.209C20.314 0.729 24.95-4.269 34.844-4.269L97.673-4.269C107.524-4.269 112.202 0.729 112.202 10.209L112.202 47.578C112.202 57.099 107.524 62.108 97.673 62.108L66.034 62.108C63.349 62.108 61.95 62.512 60.104 64.43Z"/>
+        <path fill="currentColor" d="M66.232 37.704C68.595 37.704 69.943 36.398 69.994 33.827L70.709 8.082C70.709 5.615 68.792 3.739 66.181 3.739C63.558 3.739 61.693 5.563 61.745 8.03L62.419 33.827C62.47 36.346 63.808 37.704 66.232 37.704ZM66.232 53.574C69.053 53.574 71.511 51.365 71.511 48.503C71.511 45.641 69.105 43.432 66.232 43.432C63.401 43.432 60.995 45.693 60.995 48.503C60.995 51.313 63.453 53.574 66.232 53.574Z"/>
+        </svg>
+      </span>
+      <span data-slot="feedbackAssistant"><!-- Feedback Assistant --></span>
+    </a>
+    <a href="/forums/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.127 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.65127em; overflow: visible;">
+        <defs>
+          <mask id="sf-bubble-left-and-bubble-right-mask-0">
+            <rect x="-25" y="-25" width="215.127" height="120.459" fill="white"/>
+            <path d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-bubble-left-and-bubble-right-mask-0)" d="M34.823 61.571L37.126 61.571L37.126 74.317C37.126 78.036 39.064 80.451 42.493 80.451C44.907 80.451 46.565 79.176 49.465 76.556L66.353 61.571L97.694 61.571C112.219 61.571 120.056 53.506 120.056 39.209L120.056 1.86C120.056-12.448 112.219-20.502 97.694-20.502L34.823-20.502C20.298-20.502 12.461-12.521 12.461 1.86L12.461 39.209C12.461 53.579 20.298 61.571 34.823 61.571ZM34.844 53.717C24.95 53.717 20.314 48.719 20.314 39.188L20.314 1.881C20.314-7.651 24.95-12.659 34.844-12.659L97.673-12.659C107.524-12.659 112.202-7.651 112.202 1.881L112.202 39.188C112.202 48.719 107.524 53.717 97.673 53.717L66.034 53.717C63.349 53.717 61.95 54.122 60.104 56.05L44.492 71.52L44.492 57.385C44.492 54.712 43.497 53.717 40.824 53.717Z"/>
+        <path fill="currentColor" d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343ZM86.023 65.489C76.477 65.489 72.324 61.006 72.324 51.822L72.335 25.622C72.335 16.49 76.477 11.975 86.023 11.975L131.117 11.975C140.675 11.975 144.764 16.49 144.764 25.622L144.764 51.79C144.764 60.934 140.664 65.489 131.117 65.489L126.671 65.489C124.548 65.489 122.859 66.743 122.859 69.509L122.859 82.278L106.39 67.532C104.72 65.987 103.373 65.489 101.392 65.489Z"/>
+        </svg>
+      </span>
+      <span data-slot="forums"><!-- Forums --></span>
+    </a>
+  </nav>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Sign out" data-aria-label="signOut">
+    <a href="/logout/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.38282em; overflow: visible;">
+        <defs>
+          <mask id="sf-rectangle-portrait-and-arrow-right-mask-0">
+            <rect x="-25" y="-25" width="188.282" height="120.459" fill="white"/>
+            <path d="M58.186 48.243L120.556 48.243C127.658 48.243 133.497 42.353 133.497 35.198C133.497 28.043 127.658 22.154 120.556 22.154L58.186 22.154C51.083 22.154 45.193 28.043 45.193 35.198C45.193 42.353 51.083 48.243 58.186 48.243Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-rectangle-portrait-and-arrow-right-mask-0)" d="M32.893 87.552L74.164 87.552C87.266 87.552 94.586 80.285 94.586 67.12L94.586 3.318C94.586-9.794 87.266-17.113 74.164-17.113L32.893-17.113C19.791-17.113 12.461-9.794 12.461 3.318L12.461 67.12C12.461 80.285 19.791 87.552 32.893 87.552ZM32.882 79.699C24.847 79.699 20.314 75.156 20.314 67.12L20.314 3.308C20.314-4.717 24.847-9.26 32.882-9.26L74.175-9.26C82.2-9.26 86.691-4.717 86.691 3.308L86.691 67.12C86.691 75.156 82.2 79.699 74.175 79.699Z"/>
+        <path fill="currentColor" d="M54.363 35.198C54.363 37.271 56.103 39.073 58.186 39.073L107.808 39.073L120.98 38.494C122.783 38.39 124.275 37.001 124.275 35.198C124.275 33.396 122.783 32.007 120.98 31.903L107.808 31.323L58.186 31.323C56.103 31.323 54.363 33.126 54.363 35.198ZM102.999 18.645C102.999 19.578 103.393 20.614 104.159 21.329L112.206 28.858L118.971 35.198L112.206 41.528L104.159 49.057C103.393 49.772 102.999 50.756 102.999 51.689C102.999 53.74 104.439 55.284 106.46 55.284C107.485 55.284 108.252 54.849 109.019 54.082L124.515 38.027C125.489 37.053 125.821 36.183 125.821 35.198C125.821 34.214 125.489 33.344 124.515 32.37L109.019 16.304C108.252 15.537 107.485 15.102 106.46 15.102C104.439 15.102 102.999 16.584 102.999 18.645Z"/>
+        </svg>
+      </span>
+      <span data-slot="signOut"><!-- Sign out --></span>
+    </a>
+  </nav>
+</template>
+
+<link rel="stylesheet" href="/assets/includes/global-session-nav/session.css" type="text/css" />
+
+<script>
+  // Synchronously disables the account link before first paint so the user
+  // cannot navigate away before session.js registers its click listener.
+  (function () {
+    var accountLink = document.querySelector(".globalnav-link-account");
+
+    if (accountLink) {
+      var href = accountLink.getAttribute("href");
+
+      if (href) {
+        accountLink.dataset.pendingHref = href;
+        accountLink.removeAttribute("href");
+        accountLink.style.cursor = "default";
+      }
+    }
+  })();
+</script>
+
+<script type="module" src="/assets/includes/global-session-nav/session.js"></script>
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Explore large language models on Apple silicon with MLX - WWDC25 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Explore large language models on Apple silicon with MLX - WWDC25 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Discover MLX LM – designed specifically to make working with large language models simple and efficient on Apple silicon. We'll cover how...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2025/298/" />
+	<meta property="og:title" content="Explore large language models on Apple silicon with MLX - WWDC25 - Videos - Apple Developer" />
+	<meta property="og:description" content="Discover MLX LM – designed specifically to make working with large language models simple and efficient on Apple silicon. We'll cover how..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2025/298/4/fc7619f7-0729-4d62-9a01-ba6020832cb8/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2025/298/4/fc7619f7-0729-4d62-9a01-ba6020832cb8/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/10061/10061_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2025-06-09">
+	<meta itemprop="uploadDate" content="2025-06-09">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2025/298/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2025/298/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2025/298/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2025/298/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2025/298/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2025/298/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2025/298/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2025/298/" />
+
+</head>
+<body class="view-play"
+	>
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?34212621148" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?35212621148"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?34212621148" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;" data-aa-content-module="global-header">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?35212621148"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/10061/10061_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2025/298/4/fc7619f7-0729-4d62-9a01-ba6020832cb8/cmaf.m3u8" data-id="wwdc2025-298" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/10061/10061_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/10061/10061_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																 
+																					 
+																					 
+																					 
+																					 
+																					 
+															<ul class="tabs">
+						
+						<li class="tab"
+							data-supplement-id="details"
+							data-language-code="en"
+							data-video-id="wwdc2025-298"
+													>
+							<a href="#">
+								<span class="smaller">
+									About
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="summary"
+							data-language-code="en"
+							data-video-id="wwdc2025-298"
+						>
+							<a href="#">
+								<span class="smaller">
+									Summary
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="transcript"
+							data-language-code="en"
+							data-video-id="wwdc2025-298"
+						>
+							<a href="#">
+								<span class="smaller">
+									Transcript
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="sample-code"
+							data-language-code="en"
+							data-video-id="wwdc2025-298"
+						>
+							<a href="#">
+								<span class="smaller">
+									Code
+								</span>
+							</a>
+						</li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+																<h1>Explore large language models on Apple silicon with MLX</h1>
+							</div>
+
+							<p>Discover MLX LM – designed specifically to make working with large language models simple and efficient on Apple silicon. We'll cover how to fine-tune and run inference on state-of-the-art large language models on your Mac, and how to seamlessly integrate them into Swift-based applications and projects.</p>
+
+															
+								<h2>Chapters</h2>
+								<ul class="no-bullet chapter-list">
+																	<li class="chapter-item" data-start-time="0">0:00 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=0" data-start-time="0" data-chapter-end-time="187" data-chapter-lenght="187" data-chapter-index="1">Introduction</a></li>
+																	<li class="chapter-item" data-start-time="187">3:07 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=187" data-start-time="187" data-chapter-end-time="231" data-chapter-lenght="44" data-chapter-index="2">MLX LM Introduction</a></li>
+																	<li class="chapter-item" data-start-time="231">3:51 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=231" data-start-time="231" data-chapter-end-time="522" data-chapter-lenght="291" data-chapter-index="3">Text generation</a></li>
+																	<li class="chapter-item" data-start-time="522">8:42 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=522" data-start-time="522" data-chapter-end-time="699" data-chapter-lenght="177" data-chapter-index="4">Quantization</a></li>
+																	<li class="chapter-item" data-start-time="699">11:39 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=699" data-start-time="699" data-chapter-end-time="1022" data-chapter-lenght="323" data-chapter-index="5">Fine-tuning</a></li>
+																	<li class="chapter-item" data-start-time="1022">17:02 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=1022" data-start-time="1022" data-chapter-end-time="1208" data-chapter-lenght="186" data-chapter-index="6">LLMs in MLXSwift</a></li>
+																</ul>
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="download"><a href="https://github.com/ml-explore/mlx-swift-examples" target="_blank">MLX Swift Examples</a></li>
+																																							<li class="download"><a href="https://github.com/ml-explore/mlx-examples" target="_blank">MLX Examples</a></li>
+																																							<li class="document"><a href="https://github.com/ml-explore/mlx-swift" target="_blank">MLX Swift</a></li>
+																																							<li class="document"><a href="https://github.com/ml-explore/mlx-lm" target="_blank">MLX  LM - Python API</a></li>
+																																							<li class="document"><a href="https://github.com/ml-explore/mlx" target="_blank">MLX Explore - Python API</a></li>
+																																							<li class="document"><a href="https://mlx-framework.org" target="_blank">MLX Framework</a></li>
+																																							<li class="document"><a href="https://ml-explore.github.io/mlx/build/html/examples/llama-inference.html" target="_blank">MLX Llama Inference</a></li>
+																																							<li class="document"><a href="https://ml-explore.github.io/mlx/" target="_blank">MLX</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2025/298/4/fc7619f7-0729-4d62-9a01-ba6020832cb8/downloads/wwdc2025-298_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2025/298/4/fc7619f7-0729-4d62-9a01-ba6020832cb8/downloads/wwdc2025-298_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>WWDC25</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2025/315">Get started with MLX for Apple silicon</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2025/298/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="7.0">Hi, I’m Angelos, an engineer in the MLX team. </span></span><span class="sentence"><span data-start="10.0">Today, I’ll show you how MLX is perfect </span></span><span class="sentence"><span data-start="12.0">for large-language models on Apple Silicon. </span></span><span class="sentence"><span data-start="15.0">With it, you can perform inference and fine-tune massive models </span></span><span class="sentence"><span data-start="18.0">right from your Mac. </span></span><span class="sentence"><span data-start="20.0">And you can do all this with CLI applications or from Python or Swift. </span></span><span class="sentence"><span data-start="25.0">If you are new to MLX, it is an open-source library </span></span><span class="sentence"><span data-start="27.0">that is purpose-built for doing machine learning on Apple Silicon. </span></span><span class="sentence"><span data-start="31.0">It utilizes Metal for acceleration on the GPU </span></span><span class="sentence"><span data-start="34.0">and takes advantage of unified memory </span></span><span class="sentence"><span data-start="36.0">so that operations on the CPU and GPU can work on the same data simultaneously. </span></span><span class="sentence"><span data-start="42.0">You can use MLX in your favorite language since it provides APIs </span></span><span class="sentence"><span data-start="46.0">in Python, Swift, C++ and even C. </span></span><span class="sentence"><span data-start="50.0">To learn more check out our session “Get Started with MLX for Apple Silicon”. </span></span><span class="sentence"><span data-start="55.0">When it comes to running large language models on </span></span><span class="sentence"><span data-start="57.0">on Apple Silicon, MLX unlocks powerful new capabilities, </span></span><span class="sentence"><span data-start="61.0">allowing you to run the latest state-of-the-art models </span></span><span class="sentence"><span data-start="63.0">right on your Mac with a single-line command. </span></span><span class="sentence"><span data-start="66.0">Let’s load DeepSeek AI’s latest model, </span></span><span class="sentence"><span data-start="68.0">which has an impressive 670 billion parameters.</p><p></span></span><span class="sentence"><span data-start="74.0">Even when quantized to 4.5-bits per weight, </span></span><span class="sentence"><span data-start="76.0">the model’s weights alone still require around 380 gigabytes of memory. </span></span><span class="sentence"><span data-start="81.0">To handle that, we're using an M3 Ultra </span></span><span class="sentence"><span data-start="83.0">with its massive 512 gigabytes of unified memory, </span></span><span class="sentence"><span data-start="87.0">no other consumer device comes close. </span></span><span class="sentence"><span data-start="90.0">Now that the model is loaded, we can start interacting with it. </span></span><span class="sentence"><span data-start="93.0">We can ask it questions like, </span></span><span class="sentence"><span data-start="94.0">“What is the deepest lake in the United States?” </span></span><span class="sentence"><span data-start="104.0">Or have it write code for us.</p><p></span></span><span class="sentence"><span data-start="112.0">As you can see, MLX enables smooth, real-time interaction </span></span><span class="sentence"><span data-start="116.0">and generation at faster than reading speeds, </span></span><span class="sentence"><span data-start="118.0">even with models containing hundreds of billions of parameters, </span></span><span class="sentence"><span data-start="121.0">all running locally right on your Mac desktop. </span></span><span class="sentence"><span data-start="124.0">Now that you've seen what's possible, let's dive into how you can use MLX </span></span><span class="sentence"><span data-start="128.0">to run these powerful models on your own Mac. </span></span><span class="sentence"><span data-start="131.0">We will start by introducing MLX LM, a Python library </span></span><span class="sentence"><span data-start="134.0">and a set of command line applications </span></span><span class="sentence"><span data-start="136.0">that can address all of your large language model requirements, </span></span><span class="sentence"><span data-start="139.0">providing a robust and versatile solution </span></span><span class="sentence"><span data-start="142.0">for a wide range of applications.</p><p></span></span><span class="sentence"><span data-start="144.0">Subsequently, we will delve into text generation with MLX LM </span></span><span class="sentence"><span data-start="148.0">and show how easy it is to generate text either from Python </span></span><span class="sentence"><span data-start="151.0">or from the terminal. </span></span><span class="sentence"><span data-start="153.0">In addition, we will go over downloading models </span></span><span class="sentence"><span data-start="155.0">from Hugging Face and quantizing them for faster inference on device.</p><p></span></span><span class="sentence"><span data-start="160.0">MLX can do much more than just inference, though. </span></span><span class="sentence"><span data-start="163.0">So next, we will use MLX LM to fine tune a language model </span></span><span class="sentence"><span data-start="167.0">on our own data. </span></span><span class="sentence"><span data-start="168.0">In particular, we will train a low-rank adapter, </span></span><span class="sentence"><span data-start="171.0">which we can then fuse into the model for easier deployment </span></span><span class="sentence"><span data-start="174.0">and faster inference.</p><p></span></span><span class="sentence"><span data-start="176.0">Finally, we will go over using </span></span><span class="sentence"><span data-start="177.0">MLX from Swift, where we will see how you can </span></span><span class="sentence"><span data-start="180.0">integrate a large language model </span></span><span class="sentence"><span data-start="182.0">in your Swift application with only a few lines of code.</p><p></span></span><span class="sentence"><span data-start="186.0">The easiest way to get started with language models in MLX </span></span><span class="sentence"><span data-start="189.0">is by using MLX LM. </span></span><span class="sentence"><span data-start="191.0">MLX LM is a Python package built on top of MLX, </span></span><span class="sentence"><span data-start="195.0">designed for running and experimenting with large language models. </span></span><span class="sentence"><span data-start="198.0">It provides a set of command line tools </span></span><span class="sentence"><span data-start="200.0">that let you generate text or fine-tune models </span></span><span class="sentence"><span data-start="204.0">all without writing any code. </span></span><span class="sentence"><span data-start="206.0">And if you do want more control, it also provides a Python API </span></span><span class="sentence"><span data-start="210.0">so you can customize the generation or training process as much as you like. </span></span><span class="sentence"><span data-start="215.0">It’s also tightly integrated with Hugging Face. </span></span><span class="sentence"><span data-start="218.0">That means you can quickly download thousands of models from the internet </span></span><span class="sentence"><span data-start="221.0">and even upload your own to share with the community.</p><p></span></span><span class="sentence"><span data-start="225.0">Getting started is easy; just run pip install mlx-lm.</p><p></span></span><span class="sentence"><span data-start="230.0">Let's now delve into the details </span></span><span class="sentence"><span data-start="232.0">for the most common use case for language models: generating text.</p><p></span></span><span class="sentence"><span data-start="236.0">This is a command line tool that lets you generate text </span></span><span class="sentence"><span data-start="238.0">using a language model, right from your terminal, no code required. </span></span><span class="sentence"><span data-start="243.0">Here’s how it works; you give it a model </span></span><span class="sentence"><span data-start="245.0">from Hugging Face or a local path, a text prompt, and it handles the rest. </span></span><span class="sentence"><span data-start="250.0">It downloads the model if needed, it runs the prompt through it, </span></span><span class="sentence"><span data-start="253.0">and prints the generated response. </span></span><span class="sentence"><span data-start="256.0">So instead of just talking about it, let’s run this command.</p><p></span></span><span class="sentence"><span data-start="271.0">Within just a few seconds, we get a Swift implementation of Quick Sort.</p><p></span></span><span class="sentence"><span data-start="276.0">You can tweak the behavior of the model by adding </span></span><span class="sentence"><span data-start="278.0">flags for things like sampling temperature, </span></span><span class="sentence"><span data-start="281.0">top-p or max tokens, just like with any standard text generation setup. </span></span><span class="sentence"><span data-start="286.0">And if you’re curious about all the available options, </span></span><span class="sentence"><span data-start="289.0">you can always run mlx_lm.generate --help </span></span><span class="sentence"><span data-start="293.0">So whether you’re prototyping ideas, generating code, </span></span><span class="sentence"><span data-start="297.0">or just exploring what the model can do, this is the simplest place to start. </span></span><span class="sentence"><span data-start="302.0">We just saw how easy it is to generate text </span></span><span class="sentence"><span data-start="304.0">from the command line using mlx_lm.generate. </span></span><span class="sentence"><span data-start="307.0">But one of the real strengths of MLX LM is that it's not limited to terminal tools. </span></span><span class="sentence"><span data-start="312.0">It also provides a clean and flexible Python API, </span></span><span class="sentence"><span data-start="315.0">perfect when you want more fine-grained control </span></span><span class="sentence"><span data-start="317.0">or need to integrate generation into a larger workflow. </span></span><span class="sentence"><span data-start="321.0">Let’s take a look at how we can do the same thing, </span></span><span class="sentence"><span data-start="323.0">generating text, using just a few lines of Python.</p><p></span></span><span class="sentence"><span data-start="328.0">First, we import two utilities; load and generate. </span></span><span class="sentence"><span data-start="332.0">Load, as the name suggests, handles everything  related to model loading. </span></span><span class="sentence"><span data-start="336.0">It fetches the requested model, either from your local disk </span></span><span class="sentence"><span data-start="340.0">or directly from Hugging Face and sets up the model object </span></span><span class="sentence"><span data-start="343.0">along with the tokenizer. </span></span><span class="sentence"><span data-start="345.0">Then we call generate. </span></span><span class="sentence"><span data-start="347.0">This function performs a token generation loop </span></span><span class="sentence"><span data-start="349.0">and returns the output text, which we can process further </span></span><span class="sentence"><span data-start="352.0">in Python, log, or feed into other systems.</p><p></span></span><span class="sentence"><span data-start="356.0">So with just these two steps, load, then generate, </span></span><span class="sentence"><span data-start="359.0">we get the same functionality as the CLI, </span></span><span class="sentence"><span data-start="361.0">but with full control and flexibility in Python. </span></span><span class="sentence"><span data-start="365.0">So here’s another powerful aspect of MLX LM’s Python API. </span></span><span class="sentence"><span data-start="369.0">The model you get from load isn’t some opaque object </span></span><span class="sentence"><span data-start="372.0">you can only interact with through a fixed interface. </span></span><span class="sentence"><span data-start="375.0">It’s a fully structured MLX neural network, which means you can inspect it, </span></span><span class="sentence"><span data-start="379.0">explore its architecture, and even modify it. </span></span><span class="sentence"><span data-start="382.0">Let me show you a quick demo.</p><p></span></span><span class="sentence"><span data-start="385.0">We can start by printing the list of layers that make up the model.</p><p></span></span><span class="sentence"><span data-start="390.0">This gives us a full breakdown of the transformer stack, layer by layer. </span></span><span class="sentence"><span data-start="394.0">We can also take a look at the model’s parameters, </span></span><span class="sentence"><span data-start="396.0">essentially the weights and biases that the model has learned.</p><p></span></span><span class="sentence"><span data-start="409.0">And if we want to dig into a specific part of the network, </span></span><span class="sentence"><span data-start="411.0">say the self-attention module in the first layer, we can do that too.</p><p></span></span><span class="sentence"><span data-start="423.0">This level of transparency is really useful, </span></span><span class="sentence"><span data-start="425.0">not just for debugging or learning, but also </span></span><span class="sentence"><span data-start="427.0">if you want to experiment with things like layer swapping, </span></span><span class="sentence"><span data-start="430.0">custom fine-tuning routines, or low-level model surgery.</p><p></span></span><span class="sentence"><span data-start="435.0">So far, we’ve seen how to generate text from a single prompt. </span></span><span class="sentence"><span data-start="438.0">But what if you want to maintain a conversation, </span></span><span class="sentence"><span data-start="440.0">or generate responses in multiple turns where </span></span><span class="sentence"><span data-start="444.0">each new prompt builds on the previous one? </span></span><span class="sentence"><span data-start="447.0">That’s where the key value cache, or KV cache, comes in. </span></span><span class="sentence"><span data-start="450.0">Language models use attention mechanisms to process </span></span><span class="sentence"><span data-start="453.0">input tokens and during generation they repeatedly </span></span><span class="sentence"><span data-start="456.0">compute attention over all previously generated tokens. </span></span><span class="sentence"><span data-start="460.0">This can get expensive, especially for long prompts or multi-turn scenarios. </span></span><span class="sentence"><span data-start="465.0">A KV cache solves this by storing intermediate results from earlier steps, </span></span><span class="sentence"><span data-start="469.0">specifically the keys and values.</p><p></span></span><span class="sentence"><span data-start="472.0">Instead of recomputing everything from scratch, </span></span><span class="sentence"><span data-start="474.0">the model reuses this cache, saving time and computation. </span></span><span class="sentence"><span data-start="478.0">In MLX LM, using a KV cache is straightforward.</p><p></span></span><span class="sentence"><span data-start="483.0">Let’s update the previous Python example </span></span><span class="sentence"><span data-start="485.0">with an explicitly created KV cache that we can reuse for multiple generations.</p><p></span></span><span class="sentence"><span data-start="490.0">We first create the cache object using the make_prompt_cache function. </span></span><span class="sentence"><span data-start="494.0">We can use it to edit the history in place, </span></span><span class="sentence"><span data-start="497.0">save it for later usage, or swap between conversations seamlessly.</p><p></span></span><span class="sentence"><span data-start="502.0">Then, we pass it into the generate function. </span></span><span class="sentence"><span data-start="505.0">And as new tokens are generated, the cache gets updated. </span></span><span class="sentence"><span data-start="508.0">Each call continues from where the last one left off, </span></span><span class="sentence"><span data-start="510.0">maintaining context across turns. </span></span><span class="sentence"><span data-start="513.0">This is especially useful when building chatbots, </span></span><span class="sentence"><span data-start="516.0">virtual assistants, or any interactive application </span></span><span class="sentence"><span data-start="519.0">where keeping track of history matters.</p><p></span></span><span class="sentence"><span data-start="522.0">Now let’s switch gears a bit and talk about model quantization. </span></span><span class="sentence"><span data-start="525.0">We’ve seen how to generate text and work with models interactively. </span></span><span class="sentence"><span data-start="529.0">But for real-world deployment, efficiency </span></span><span class="sentence"><span data-start="531.0">becomes just as important as functionality. </span></span><span class="sentence"><span data-start="534.0">Models are usually released in the same precision they were trained with, </span></span><span class="sentence"><span data-start="537.0">like float32 or float16. </span></span><span class="sentence"><span data-start="540.0">That is accurate, but it makes them large and slow, especially on smaller devices. </span></span><span class="sentence"><span data-start="546.0">That's where quantization comes in.</p><p></span></span><span class="sentence"><span data-start="548.0">It reduces the model to lower precision, like Int8 or even 4-bit, </span></span><span class="sentence"><span data-start="553.0">which reduces memory use and speeds up inference, </span></span><span class="sentence"><span data-start="556.0">often with little impact on quality. </span></span><span class="sentence"><span data-start="559.0">But usually, quantization involves extra tools, conversion scripts, </span></span><span class="sentence"><span data-start="562.0">and compatibility headaches. In MLX, it's much simpler. </span></span><span class="sentence"><span data-start="567.0">Quantization is built-in. </span></span><span class="sentence"><span data-start="569.0">You can compress models at various levels </span></span><span class="sentence"><span data-start="571.0">and use them right away for inference or training  with no extra setup. </span></span><span class="sentence"><span data-start="576.0">Let's take a look at how this works.</p><p></span></span><span class="sentence"><span data-start="578.0">To quantize, or generally convert a model with MLX, </span></span><span class="sentence"><span data-start="582.0">you use the mlx_lm.convert command. </span></span><span class="sentence"><span data-start="585.0">This tool takes care of downloading a model from Hugging Face, </span></span><span class="sentence"><span data-start="588.0">converting it to a different precision, and saving it locally all in one step.</p><p></span></span><span class="sentence"><span data-start="593.0">In this example, we’re fetching the original 16-bit Mistral model </span></span><span class="sentence"><span data-start="596.0">and quantizing it to around 4-bits per weight.</p><p></span></span><span class="sentence"><span data-start="601.0">The result is a significantly smaller model </span></span><span class="sentence"><span data-start="603.0">that’s faster to run and requires less memory. </span></span><span class="sentence"><span data-start="606.0">Once converted, the model is saved to the specified folder and can be used </span></span><span class="sentence"><span data-start="610.0">immediately for inference or training using the same MLX LM tools.</p><p></span></span><span class="sentence"><span data-start="616.0">And if you want to share your quantize model with others, </span></span><span class="sentence"><span data-start="618.0">you can easily upload it back to </span></span><span class="sentence"><span data-start="620.0">Hugging Face by passing in a repository name. </span></span><span class="sentence"><span data-start="623.0">So whether you’re optimizing for speed, </span></span><span class="sentence"><span data-start="626.0">saving space, or contributing back to the community, </span></span><span class="sentence"><span data-start="629.0">this one command is all you need.</p><p></span></span><span class="sentence"><span data-start="633.0">Just like with text generation, using the Python API </span></span><span class="sentence"><span data-start="635.0">to convert and quantize models </span></span><span class="sentence"><span data-start="638.0">gives you more flexibility without adding complexity. </span></span><span class="sentence"><span data-start="641.0">In fact, MLX LM makes it easy to apply </span></span><span class="sentence"><span data-start="644.0">different quantization settings </span></span><span class="sentence"><span data-start="645.0">to different parts of the model or from Python.</p><p></span></span><span class="sentence"><span data-start="649.0">For example, it’s common practice to keep the embedding </span></span><span class="sentence"><span data-start="652.0">and final projection layers in higher precision </span></span><span class="sentence"><span data-start="654.0">since they tend to be more sensitive to quantization. </span></span><span class="sentence"><span data-start="657.0">In this example, we quantize those layers to 6-bits while the rest of </span></span><span class="sentence"><span data-start="661.0">the model uses 4-bits, striking a great balance between quality and efficiency. </span></span><span class="sentence"><span data-start="667.0">This is done by passing a quantization predicate function, a small function that </span></span><span class="sentence"><span data-start="671.0">receives each layer and returns the quantization parameters to use for it. </span></span><span class="sentence"><span data-start="676.0">Everything else works exactly the same. </span></span><span class="sentence"><span data-start="678.0">We call convert, pass the Hugging Face path </span></span><span class="sentence"><span data-start="681.0">and local output directory, and MLX handles the rest, </span></span><span class="sentence"><span data-start="684.0">including downloading the model and saving the quantized result. </span></span><span class="sentence"><span data-start="688.0">This fine-grained control is especially useful </span></span><span class="sentence"><span data-start="691.0">when you’re experimenting with model compression or trying to find </span></span><span class="sentence"><span data-start="694.0">the best trade-off between performance and accuracy.</p><p></span></span><span class="sentence"><span data-start="699.0">So far, we've seen how to generate text </span></span><span class="sentence"><span data-start="701.0">using large language models and how to quantize them </span></span><span class="sentence"><span data-start="704.0">for faster inference and lighter deployment. </span></span><span class="sentence"><span data-start="706.0">But MLX can do more, especially when it comes to training. </span></span><span class="sentence"><span data-start="709.0">With MLX LM, you can fine-tune a large language model </span></span><span class="sentence"><span data-start="712.0">on your own data right on your Mac, </span></span><span class="sentence"><span data-start="714.0">and crucially, without that data ever leaving your device. </span></span><span class="sentence"><span data-start="718.0">And the best part, you can do it without writing a single line of code. </span></span><span class="sentence"><span data-start="722.0">Let’s take a look at how fine-tuning works.</p><p></span></span><span class="sentence"><span data-start="726.0">Large language models are usually trained on massive, </span></span><span class="sentence"><span data-start="729.0">general-purpose datasets from across the Internet. </span></span><span class="sentence"><span data-start="732.0">That gives them broad knowledge, </span></span><span class="sentence"><span data-start="733.0">but it also means they might lack depth in specialized domains </span></span><span class="sentence"><span data-start="737.0">or miss the tone and language of a specific task. </span></span><span class="sentence"><span data-start="740.0">Fine-tuning is how we adapt these models to new contexts. </span></span><span class="sentence"><span data-start="744.0">By training them further on a smaller, </span></span><span class="sentence"><span data-start="746.0">domain-specific dataset, we can give them new capabilities </span></span><span class="sentence"><span data-start="750.0">or tailor their responses to particular needs. </span></span><span class="sentence"><span data-start="752.0">Traditionally, this process is done in the cloud, </span></span><span class="sentence"><span data-start="755.0">which can be expensive and often not ideal </span></span><span class="sentence"><span data-start="758.0">when you’re working with private or sensitive data. </span></span><span class="sentence"><span data-start="761.0">But with MLX, you can fine-tune large language models </span></span><span class="sentence"><span data-start="764.0">locally on your Mac, no cloud required, and no data ever leaves your machine. </span></span><span class="sentence"><span data-start="770.0">It is efficient, secure, and seamlessly integrated </span></span><span class="sentence"><span data-start="773.0">into the MLX workflow.</p><p></span></span><span class="sentence"><span data-start="776.0">MLX LM supports two types of fine-tuning out of the box: </span></span><span class="sentence"><span data-start="780.0">full model fine-tuning and low-rank adapter training. </span></span><span class="sentence"><span data-start="783.0">In full fine-tuning, we update all the parameters of the pre-trained model. </span></span><span class="sentence"><span data-start="787.0">This gives you maximum flexibility, but it's also more resource intensive. </span></span><span class="sentence"><span data-start="792.0">In contrast, adapter training, specifically low-rank adapters, </span></span><span class="sentence"><span data-start="796.0">adds a small number of new parameters to the model </span></span><span class="sentence"><span data-start="798.0">and trains only those, while keeping the original network frozen. </span></span><span class="sentence"><span data-start="803.0">This makes training faster, lighter, and often more memory efficient, </span></span><span class="sentence"><span data-start="807.0">especially on local hardware. </span></span><span class="sentence"><span data-start="809.0">Let’s look at how we can apply this in practice </span></span><span class="sentence"><span data-start="812.0">by fine-tuning the Mistral model on a custom dataset. </span></span><span class="sentence"><span data-start="816.0">Let’s take a look at how easy it is to launch a fine-tuning job with MLX LM. </span></span><span class="sentence"><span data-start="820.0">It only takes a single command and just a few key arguments. </span></span><span class="sentence"><span data-start="824.0">We specify the model we want to fine-tune, </span></span><span class="sentence"><span data-start="826.0">the path to the dataset, and how long we want to train. </span></span><span class="sentence"><span data-start="830.0">Because quantization is deeply integrated into MLX, </span></span><span class="sentence"><span data-start="833.0">the mlx_lm.lora command can even train adapters </span></span><span class="sentence"><span data-start="836.0">on top of quantized models. </span></span><span class="sentence"><span data-start="838.0">This dramatically reduces memory usage </span></span><span class="sentence"><span data-start="840.0">without sacrificing the ability to fine-tune effectively.</p><p></span></span><span class="sentence"><span data-start="844.0">In this example, we're training on a 4-bit quantized version of Mistral, </span></span><span class="sentence"><span data-start="848.0">which cuts memory usage for the model weights by about 3.5 times </span></span><span class="sentence"><span data-start="851.0">compared to the full precision version. </span></span><span class="sentence"><span data-start="854.0">So even with large models, fine-tuning remains </span></span><span class="sentence"><span data-start="856.0">practical and efficient right on your Mac.</p><p></span></span><span class="sentence"><span data-start="860.0">That single line command is perfect for a quick training run, </span></span><span class="sentence"><span data-start="863.0">especially when you’re just getting started. </span></span><span class="sentence"><span data-start="865.0">But if you want to really fine tune performance, </span></span><span class="sentence"><span data-start="867.0">you’ll likely need more control over the training process. </span></span><span class="sentence"><span data-start="871.0">That’s where the training configuration file comes in. </span></span><span class="sentence"><span data-start="874.0">MLX LM supports config files that give you fine-grained control </span></span><span class="sentence"><span data-start="878.0">over all aspects of training, including path size, </span></span><span class="sentence"><span data-start="882.0">learning rate schedules, </span></span><span class="sentence"><span data-start="883.0">optimizer settings, evaluation intervals, and more. </span></span><span class="sentence"><span data-start="887.0">This lets you tailor the training setup </span></span><span class="sentence"><span data-start="888.0">to your specific data set, hardware, or optimization goals, </span></span><span class="sentence"><span data-start="892.0">and get the most out of your adapter. </span></span><span class="sentence"><span data-start="894.0">Let’s now see fine-tuning in action and how it can update a model’s knowledge. </span></span><span class="sentence"><span data-start="899.0">We start by asking Mistral 7b who won the latest Super Bowl.</p><p></span></span><span class="sentence"><span data-start="911.0">As expected, the answer is correct, but outdated. </span></span><span class="sentence"><span data-start="915.0">The model’s knowledge cutoff means it doesn’t have access to recent events. </span></span><span class="sentence"><span data-start="919.0">But the beauty of fine tuning is that we can fix this in just a few minutes. </span></span><span class="sentence"><span data-start="923.0">By training on a small dataset with questions and answers </span></span><span class="sentence"><span data-start="925.0">about the latest Super Bowl, we can update the model’s knowledge </span></span><span class="sentence"><span data-start="928.0">and have it answer accurately.</p><p></span></span><span class="sentence"><span data-start="939.0">After just a few minutes of fine-tuning, the model is now able to respond </span></span><span class="sentence"><span data-start="943.0">with up-to-date answers about teams, players, scores and more.</p><p></span></span><span class="sentence"><span data-start="956.0">Now that we've trained our adapters, </span></span><span class="sentence"><span data-start="957.0">we can use MLX LM to fuse them back into the base model. </span></span><span class="sentence"><span data-start="961.0">This is especially useful for deployment and sharing </span></span><span class="sentence"><span data-start="964.0">because it produces a single self-contained model </span></span><span class="sentence"><span data-start="966.0">that's easy to distribute and use.</p><p></span></span><span class="sentence"><span data-start="970.0">The fusion process combines the adapter with the original weights, </span></span><span class="sentence"><span data-start="973.0">resulting in a model that has the same architecture and number of parameters </span></span><span class="sentence"><span data-start="978.0">as the pre-trained version, just with updated capabilities. </span></span><span class="sentence"><span data-start="982.0">So from the outside it behaves like any other model, </span></span><span class="sentence"><span data-start="985.0">but with your fine-tuned knowledge built in.</p><p></span></span><span class="sentence"><span data-start="989.0">To fuse the adapter into the model, we use the mlx_lm.fuse command. </span></span><span class="sentence"><span data-start="994.0">It computes the fused weights </span></span><span class="sentence"><span data-start="995.0">and saves the results to the specified path, all in one step. </span></span><span class="sentence"><span data-start="999.0">There’s no need to manually dequantize or requantize anything. </span></span><span class="sentence"><span data-start="1003.0">MLX handles that automatically and preserves </span></span><span class="sentence"><span data-start="1006.0">the same quantization used during training. </span></span><span class="sentence"><span data-start="1009.0">And if you want to share your newly fine-tuned model </span></span><span class="sentence"><span data-start="1012.0">with others, it’s just as easy. </span></span><span class="sentence"><span data-start="1015.0">You simply provide a Huggin Face repository name </span></span><span class="sentence"><span data-start="1018.0">and the fused model will be uploaded and ready to use. </span></span><span class="sentence"><span data-start="1021.0">So far, we’ve used Python to generate text fine-tune large language models. </span></span><span class="sentence"><span data-start="1026.0">But one of MLX’s standout features is that </span></span><span class="sentence"><span data-start="1029.0">it brings the same simplicity and flexibility to Swift. </span></span><span class="sentence"><span data-start="1033.0">Let’s take a look at just how easy it is to use </span></span><span class="sentence"><span data-start="1035.0">a large language model in Swift with MLX.</p><p></span></span><span class="sentence"><span data-start="1039.0">Here’s a complete example of how to load a quantized Mistral model </span></span><span class="sentence"><span data-start="1042.0">and generate text all from Swift. </span></span><span class="sentence"><span data-start="1045.0">And the entire thing fits in just 28 lines of code. </span></span><span class="sentence"><span data-start="1048.0">We start by importing MLX and the language model libraries. </span></span><span class="sentence"><span data-start="1053.0">Then we create a model container, </span></span><span class="sentence"><span data-start="1055.0">an actor that safely manages concurrent access to the model and tokenizer. </span></span><span class="sentence"><span data-start="1060.0">Next, we prepare the input. </span></span><span class="sentence"><span data-start="1062.0">We tokenize the prompt, </span></span><span class="sentence"><span data-start="1063.0">converting it into the numerical format the model understands. </span></span><span class="sentence"><span data-start="1068.0">Finally, we run the generation loop and print the result, </span></span><span class="sentence"><span data-start="1071.0">just like we saw earlier in Python. It’s the same workflow, </span></span><span class="sentence"><span data-start="1075.0">the same capabilities, but now fully native in Swift. </span></span><span class="sentence"><span data-start="1079.0">Let’s now see what it takes to retain the history </span></span><span class="sentence"><span data-start="1081.0">of a conversation across multiple interactions </span></span><span class="sentence"><span data-start="1084.0">with a model, just like we did in Python earlier. </span></span><span class="sentence"><span data-start="1087.0">In Swift, this requires just a few extra lines.</p><p></span></span><span class="sentence"><span data-start="1091.0">The key idea is the same, we need to explicitly </span></span><span class="sentence"><span data-start="1093.0">create a key value cache so we can reuse it across multiple generations. </span></span><span class="sentence"><span data-start="1098.0">This is done with a single additional line of code. </span></span><span class="sentence"><span data-start="1101.0">No complexity added. </span></span><span class="sentence"><span data-start="1103.0">To manage the interaction more precisely, </span></span><span class="sentence"><span data-start="1105.0">we also use a token iterator, which allows us </span></span><span class="sentence"><span data-start="1107.0">to set the key value cast directly and control generations step by step. </span></span><span class="sentence"><span data-start="1112.0">This setup gives us the flexibility to handle </span></span><span class="sentence"><span data-start="1114.0">multi-turn conversations and advanced prompting, all from Swift. </span></span><span class="sentence"><span data-start="1119.0">Throughout this session, we’ve seen just how </span></span><span class="sentence"><span data-start="1121.0">simple it is to perform inference, training, and quantization with MLX, </span></span><span class="sentence"><span data-start="1126.0">whether through code or terminal commands. </span></span><span class="sentence"><span data-start="1129.0">Everything we’ve used, from the higher-level language model APIs </span></span><span class="sentence"><span data-start="1132.0">down to the Metal kernels that power them, is fully open-source. </span></span><span class="sentence"><span data-start="1136.0">MLX provides core operations </span></span><span class="sentence"><span data-start="1138.0">in C, C++, Python, and Swift, with high-level APIs in Python and Swift, </span></span><span class="sentence"><span data-start="1144.0">giving you both flexibility and control across the entire stack. </span></span><span class="sentence"><span data-start="1149.0">This makes MLX uniquely powerful for running language models </span></span><span class="sentence"><span data-start="1152.0">and machine learning workflows on Apple hardware. </span></span><span class="sentence"><span data-start="1156.0">Let’s now take a look at where you can go from here. </span></span><span class="sentence"><span data-start="1159.0">We’ve explored some of the key features of MLX LM, </span></span><span class="sentence"><span data-start="1162.0">but there’s much more you can do. </span></span><span class="sentence"><span data-start="1164.0">Our documentation dives deeper into advanced features </span></span><span class="sentence"><span data-start="1167.0">like distributed inference and training, learned quantization, </span></span><span class="sentence"><span data-start="1170.0">and custom training loops. </span></span><span class="sentence"><span data-start="1172.0">To get hands-on quickly, the MLX and MLX Swift example repositories </span></span><span class="sentence"><span data-start="1177.0">offer ready-to-run projects for tasks like </span></span><span class="sentence"><span data-start="1179.0">image generation with diffusion models, </span></span><span class="sentence"><span data-start="1182.0">speech recognition, and full language model training. </span></span><span class="sentence"><span data-start="1185.0">Whether you’re building your own AI application </span></span><span class="sentence"><span data-start="1187.0">or exploring under the hood, everything you need </span></span><span class="sentence"><span data-start="1190.0">is just a few clicks away to get started. </span></span><span class="sentence"><span data-start="1193.0">We can’t wait to see the amazing experiences </span></span><span class="sentence"><span data-start="1195.0">you will create on Apple hardware using MLX </span></span><span class="sentence"><span data-start="1198.0">and the power of large language models.</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>1:12 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=72" data-start-time="72">Running DeepSeek AI's model with MLX LM</a></p>
+											<pre class="code-source"><code>mlx_lm.chat --model mlx-community/DeepSeek-V3-0324-4bit</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>3:51 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=231" data-start-time="231">Text generation with MLX LM</a></p>
+											<pre class="code-source"><code>mlx_lm.generate --model <span class="syntax-string">&quot;mlx-community/Mistral-7B-Instruct-v0.3-4bit&quot;</span> \
+                --prompt <span class="syntax-string">&quot;Write a quick sort in Swift&quot;</span></code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>4:35 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=275" data-start-time="275">Changing the model's behavior with flags</a></p>
+											<pre class="code-source"><code>mlx_lm.generate --model <span class="syntax-string">&quot;mlx-community/Mistral-7B-Instruct-v0.3-4bit&quot;</span> \
+                --prompt <span class="syntax-string">&quot;Write a quick sort in Swift&quot;</span> \
+                --top-p 0.5 \
+                --temp 0.2 \
+                --max-tokens 1024</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>4:48 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=288" data-start-time="288">Getting help for MLX LM</a></p>
+											<pre class="code-source"><code>mlx_lm.generate --<span class="syntax-built_in">help</span></code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>5:26 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=326" data-start-time="326">MLX LM Python API</a></p>
+											<pre class="code-source"><code><span class="syntax-comment"># Using MLX LM from Python</span>
+
+<span class="syntax-keyword">from</span> mlx_lm <span class="syntax-keyword">import</span> load, generate
+
+<span class="syntax-comment"># Load the model and tokenizer directly from HF</span>
+model, tokenizer = load(<span class="syntax-string">&quot;mlx-community/Mistral-7B-Instruct-v0.3-4bit&quot;</span>)
+
+<span class="syntax-comment"># Prepare the prompt for the model</span>
+prompt = <span class="syntax-string">&quot;Write a quick sort in Swift&quot;</span>
+messages = [{<span class="syntax-string">&quot;role&quot;</span>: <span class="syntax-string">&quot;user&quot;</span>, <span class="syntax-string">&quot;content&quot;</span>: prompt}]
+prompt = tokenizer.apply_chat_template(
+    messages, add_generation_prompt=<span class="syntax-literal">True</span>
+)
+
+<span class="syntax-comment"># Generate the text</span>
+text = generate(model, tokenizer, prompt=prompt, verbose=<span class="syntax-literal">True</span>)</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>6:24 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=384" data-start-time="384">Inspecting model architecture</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">from</span> mlx_lm <span class="syntax-keyword">import</span> load, generate
+
+model, tokenizer = load(<span class="syntax-string">&quot;mlx-community/Mistral-7B-Instruct-v0.3-4bit&quot;</span>)
+
+<span class="syntax-built_in">print</span>(model)
+<span class="syntax-built_in">print</span>(model.parameters())
+<span class="syntax-built_in">print</span>(model.layers[<span class="syntax-number">0</span>].self_attn)</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>8:01 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=481" data-start-time="481">Generation with KV cache</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">from</span> mlx_lm <span class="syntax-keyword">import</span> load, generate
+<span class="syntax-keyword">from</span> mlx_lm.models.cache <span class="syntax-keyword">import</span> make_prompt_cache
+
+<span class="syntax-comment"># Load the model and tokenizer directly from HF</span>
+model, tokenizer = load(<span class="syntax-string">&quot;mlx-community/Mistral-7B-Instruct-v0.3-4bit&quot;</span>)
+
+<span class="syntax-comment"># Prepare the prompt for the model</span>
+prompt = <span class="syntax-string">&quot;Write a quick sort in Swift&quot;</span>
+messages = [{<span class="syntax-string">&quot;role&quot;</span>: <span class="syntax-string">&quot;user&quot;</span>, <span class="syntax-string">&quot;content&quot;</span>: prompt}]
+prompt = tokenizer.apply_chat_template(
+    messages, add_generation_prompt=<span class="syntax-literal">True</span>
+)
+
+cache = make_prompt_cache(model)
+
+<span class="syntax-comment"># Generate the text</span>
+text = generate(model, tokenizer, prompt=prompt, prompt_cache=cache, verbose=<span class="syntax-literal">True</span>)</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>9:37 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=577" data-start-time="577">Quantization</a></p>
+											<pre class="code-source"><code>mlx_lm.convert --hf-path <span class="syntax-string">&quot;mistralai/Mistral-7B-Instruct-v0.3&quot;</span> \
+               --mlx-path <span class="syntax-string">&quot;./mistral-7b-v0.3-4bit&quot;</span> \
+               --dtype float16 \
+               --quantize --q-bits 4 --q-group-size 64</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>10:33 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=633" data-start-time="633">Model quantization with MLX LM in Python</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">from</span> mlx_lm.convert <span class="syntax-keyword">import</span> convert
+
+<span class="syntax-comment"># We can choose a different quantization per layer</span>
+<span class="syntax-keyword">def</span> <span class="syntax-title function_">mixed_quantization</span>(<span class="syntax-params">layer_path, layer, model_config</span>):
+    <span class="syntax-keyword">if</span> <span class="syntax-string">&quot;lm_head&quot;</span> <span class="syntax-keyword">in</span> layer_path <span class="syntax-keyword">or</span> <span class="syntax-string">&quot;embed_tokens&quot;</span> <span class="syntax-keyword">in</span> layer_path:
+        <span class="syntax-keyword">return</span> {<span class="syntax-string">&quot;bits&quot;</span>: <span class="syntax-number">6</span>, <span class="syntax-string">&quot;group_size&quot;</span>: <span class="syntax-number">64</span>}
+    <span class="syntax-keyword">elif</span> <span class="syntax-built_in">hasattr</span>(layer, <span class="syntax-string">&quot;to_quantized&quot;</span>):
+        <span class="syntax-keyword">return</span> {<span class="syntax-string">&quot;bits&quot;</span>: <span class="syntax-number">4</span>, <span class="syntax-string">&quot;group_size&quot;</span>: <span class="syntax-number">64</span>}
+    <span class="syntax-keyword">else</span>:
+        <span class="syntax-keyword">return</span> <span class="syntax-literal">False</span>
+
+<span class="syntax-comment"># Convert can be used to change precision, quantize and upload models to HF</span>
+convert(
+    hf_path=<span class="syntax-string">&quot;mistralai/Mistral-7B-Instruct-v0.3&quot;</span>,
+    mlx_path=<span class="syntax-string">&quot;./mistral-7b-v0.3-mixed-4-6-bit&quot;</span>,
+    quantize=<span class="syntax-literal">True</span>,
+    quant_predicate=mixed_quantization
+)</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>13:37 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=817" data-start-time="817">Model fine-tuning</a></p>
+											<pre class="code-source"><code>mlx_lm.lora --model <span class="syntax-string">&quot;mlx-community/Mistral-7B-Instruct-v0.3-4bit&quot;</span> 
+						--train 
+            --data /path/to/our/data/folder
+            --iters 300 
+            --batch-size 16</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>15:06 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=906" data-start-time="906">Prompting before fine-tuning</a></p>
+											<pre class="code-source"><code>mlx_lm.generate --model <span class="syntax-string">&quot;./mistral-7b-v0.3-4bit&quot;</span> \
+    --prompt <span class="syntax-string">&quot;Who won the latest super bowl?&quot;</span></code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>15:34 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=934" data-start-time="934">Fine-tuning to learn new knowledge</a></p>
+											<pre class="code-source"><code>mlx_lm.lora --model <span class="syntax-string">&quot;./mistral-7b-v0.3-4bit&quot;</span> 
+						--train 
+            --data ./data 
+            --iters 300 
+            --batch-size 8 
+            --mask-prompt 
+            --learning-rate 1e-5</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>15:48 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=948" data-start-time="948">Prompting after fine-tuning</a></p>
+											<pre class="code-source"><code>mlx_lm.generate --model <span class="syntax-string">&quot;mlx-community/Mistral-7B-Instruct-v0.3-4bit&quot;</span> \
+                --prompt <span class="syntax-string">&quot;Who won the latest super bowl?&quot;</span> \
+                --adapter <span class="syntax-string">&quot;adapters&quot;</span></code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>16:29 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=989" data-start-time="989">Fusing models</a></p>
+											<pre class="code-source"><code>mlx_lm.fuse --model <span class="syntax-string">&quot;mlx-community/Mistral-7B-Instruct-v0.3-4bit&quot;</span>
+            --adapter-path <span class="syntax-string">&quot;path/to/trained/adapters&quot;</span> \
+            --save-path <span class="syntax-string">&quot;fused-mistral-7b-v0.3-4bit&quot;</span> \
+            --upload-repo <span class="syntax-string">&quot;my-name/fused-mistral-7b-v0.3-4bit&quot;</span>
+            
+<span class="syntax-comment"># Fusing our fine-tuned model adapters</span>
+mlx_lm.fuse --model <span class="syntax-string">&quot;./mistral-7b-v0.3-4bit&quot;</span> \
+            --adapter-path <span class="syntax-string">&quot;adapters&quot;</span> \
+            --save-path <span class="syntax-string">&quot;fused-mistral-7b-v0.3-4bit&quot;</span></code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:14 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=1034" data-start-time="1034">LLMs in MLX Swift</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">import</span> Foundation
+<span class="syntax-keyword">import</span> MLX
+<span class="syntax-keyword">import</span> MLXLMCommon
+<span class="syntax-keyword">import</span> MLXLLM
+
+<span class="syntax-keyword">@main</span>
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">LLM</span> {
+    <span class="syntax-keyword">static</span> <span class="syntax-keyword">func</span> <span class="syntax-title function_">main</span>() <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> {
+        <span class="syntax-comment">// Load the model and tokenizer directly from HF</span>
+        <span class="syntax-keyword">let</span> modelId <span class="syntax-operator">=</span> <span class="syntax-string">&quot;mlx-community/Mistral-7B-Instruct-v0.3-4bit&quot;</span>
+        <span class="syntax-keyword">let</span> modelFactory <span class="syntax-operator">=</span> <span class="syntax-type">LLMModelFactory</span>.shared
+        <span class="syntax-keyword">let</span> configuration <span class="syntax-operator">=</span> <span class="syntax-type">ModelConfiguration</span>(id: modelId)
+        <span class="syntax-keyword">let</span> model <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> modelFactory.loadContainer(configuration: configuration)
+        
+        <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> model.perform({context <span class="syntax-keyword">in</span>
+            <span class="syntax-comment">// Prepare the prompt for the model</span>
+            <span class="syntax-keyword">let</span> prompt <span class="syntax-operator">=</span> <span class="syntax-string">&quot;Write a quicksort in Swift&quot;</span>
+            <span class="syntax-keyword">let</span> input <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> context.processor.prepare(input: <span class="syntax-type">UserInput</span>(prompt: prompt))
+            
+            <span class="syntax-comment">// Generate the text</span>
+            <span class="syntax-keyword">let</span> params <span class="syntax-operator">=</span> <span class="syntax-type">GenerateParameters</span>(temperature: <span class="syntax-number">0.0</span>)
+            <span class="syntax-keyword">let</span> tokenStream <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> generate(input: input, parameters: params, context: context)
+            <span class="syntax-keyword">for</span> <span class="syntax-keyword">await</span> part <span class="syntax-keyword">in</span> tokenStream {
+                <span class="syntax-built_in">print</span>(part.chunk <span class="syntax-operator">??</span> <span class="syntax-string">&quot;&quot;</span>, terminator: <span class="syntax-string">&quot;&quot;</span>)
+            }
+        })
+    }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>18:00 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/298/?time=1080" data-start-time="1080">Generation with KV cache in MLX Swift</a></p>
+											<pre class="code-source"><code><span class="syntax-keyword">import</span> Foundation
+<span class="syntax-keyword">import</span> MLX
+<span class="syntax-keyword">import</span> MLXLMCommon
+<span class="syntax-keyword">import</span> MLXLLM
+
+<span class="syntax-keyword">@main</span>
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">LLM</span> {
+    <span class="syntax-keyword">static</span> <span class="syntax-keyword">func</span> <span class="syntax-title function_">main</span>() <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> {
+        <span class="syntax-comment">// Load the model and tokenizer directly from HF</span>
+        <span class="syntax-keyword">let</span> modelId <span class="syntax-operator">=</span> <span class="syntax-string">&quot;mlx-community/Mistral-7B-Instruct-v0.3-4bit&quot;</span>
+        <span class="syntax-keyword">let</span> modelFactory <span class="syntax-operator">=</span> <span class="syntax-type">LLMModelFactory</span>.shared
+        <span class="syntax-keyword">let</span> configuration <span class="syntax-operator">=</span> <span class="syntax-type">ModelConfiguration</span>(id: modelId)
+        <span class="syntax-keyword">let</span> model <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> modelFactory.loadContainer(configuration: configuration)
+        
+        <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> model.perform({context <span class="syntax-keyword">in</span>
+            <span class="syntax-comment">// Prepare the prompt for the model</span>
+            <span class="syntax-keyword">let</span> prompt <span class="syntax-operator">=</span> <span class="syntax-string">&quot;Write a quicksort in Swift&quot;</span>
+            <span class="syntax-keyword">let</span> input <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> context.processor.prepare(input: <span class="syntax-type">UserInput</span>(prompt: prompt))
+
+            <span class="syntax-comment">// Create the key-value cache</span>
+            <span class="syntax-keyword">let</span> generateParameters <span class="syntax-operator">=</span> <span class="syntax-type">GenerateParameters</span>()
+            <span class="syntax-keyword">let</span> cache <span class="syntax-operator">=</span> context.model.newCache(parameters: generateParameters)
+
+            <span class="syntax-comment">// Low level token iterator</span>
+            <span class="syntax-keyword">let</span> tokenIter <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-type">TokenIterator</span>(input: input,
+                                              model: context.model,
+                                              cache: cache,
+                                              parameters: generateParameters)
+            <span class="syntax-keyword">let</span> tokenStream <span class="syntax-operator">=</span> generate(input: input, context: context, iterator: tokenIter)
+            <span class="syntax-keyword">for</span> <span class="syntax-keyword">await</span> part <span class="syntax-keyword">in</span> tokenStream {
+                <span class="syntax-built_in">print</span>(part.chunk <span class="syntax-operator">??</span> <span class="syntax-string">&quot;&quot;</span>, terminator: <span class="syntax-string">&quot;&quot;</span>)
+            }
+        })
+    }
+}</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+												<!-- summary -->
+						<li class="supplement summary margin-top-small" data-supplement-id="summary">
+							<section>
+								<ul class="no-bullet">
+																		<li>0:00 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=0" data-start-time="0" data-chapter-end-time="187" data-chapter-lenght="187" data-chapter-index="1">Introduction</a></li>
+										<li class="chapter-summary"><p>MLX is an open-source library optimized for Apple silicon, enabling efficient machine learning on Macs. It utilizes Metal for GPU acceleration and unified memory for seamless CPU-GPU collaboration. MLX supports Python, Swift, C++, and C.
+
+MLX LM, a Python library and CLI tools, simplifies running, fine-tuning, and integrating large language models on Apple silicon. You can load, interact with, and generate text from state-of-the-art models, such as DeepSeek AI's 670B parameter model, locally on your Mac with impressive speed and performance.</p></li>																		<li>3:07 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=187" data-start-time="187" data-chapter-end-time="231" data-chapter-lenght="44" data-chapter-index="2">MLX LM Introduction</a></li>
+										<li class="chapter-summary"><p>MLX LM is a Python package built on MLX for running and experimenting with large language models. It offers command-line tools and a Python API for text generation and fine-tuning, with integration with Hugging Face for model downloading and sharing. You install it via pip install mlx-lm.</p></li>																		<li>3:51 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=231" data-start-time="231" data-chapter-end-time="522" data-chapter-lenght="291" data-chapter-index="3">Text generation</a></li>
+										<li class="chapter-summary"><p>MLX LM is a tool that enables text generation using language models from Hugging Face or locally stored models. It provides two main interfaces: a command-line tool and a Python API. 
+
+The command-line tool allows you to generate text with simple prompts and basic customization options. The Python API offers more control, enabling you to load models, generate text, and inspect and modify the model's architecture.
+
+The Python API also supports multi-turn conversations through a key-value cache, which efficiently stores intermediate results, saving time and computation. This makes MLX LM suitable for building chatbots, virtual assistants, and other interactive applications that require context retention across multiple prompts.</p></li>																		<li>8:42 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=522" data-start-time="522" data-chapter-end-time="699" data-chapter-lenght="177" data-chapter-index="4">Quantization</a></li>
+										<li class="chapter-summary"><p>Model quantization is a technique used to reduce the precision of machine learning models, making them smaller and faster, especially for deployment on smaller devices. MLX simplifies this process with its quantization API. 
+
+You can utilize the 'mlx_lm.convert' command to download, convert, and save models in one step. This command allows fine-grained control, enabling you to apply different quantization settings to various parts of the model, striking a balance between quality and efficiency. The quantized models can then be immediately used for inference or training within MLX or shared with others via Hugging Face.</p></li>																		<li>11:39 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=699" data-start-time="699" data-chapter-end-time="1022" data-chapter-lenght="323" data-chapter-index="5">Fine-tuning</a></li>
+										<li class="chapter-summary"><p>MLX LM enables you to fine-tune large language models locally on a Mac without writing code or sending data to the cloud. This process adapts general-purpose models to specific domains or tasks using smaller, domain-specific datasets.
+
+MLX LM supports two main fine-tuning methods: full model fine-tuning and low-rank adapter training. Adapter training is faster, lighter, and more memory-efficient, making it ideal for local hardware.
+
+You can initiate fine-tuning with a single command, specifying the model, dataset, and training duration. For more control, training configuration files are available. After fine-tuning, the adapters can be fused back into the base model, creating a self-contained, updated model that can be easily distributed and used, and even uploaded to Hugging Face repositories for sharing.</p></li>																		<li>17:02 - <a class="jump-to-time" href="/videos/play/wwdc2025/298/?time=1022" data-start-time="1022" data-chapter-end-time="1208" data-chapter-lenght="186" data-chapter-index="6">LLMs in MLXSwift</a></li>
+										<li class="chapter-summary"><p>MLX brings simplicity and flexibility to Swift for using large language models. It allows loading, tokenizing, and generating text with quantized models using just a few lines of code.
+
+Managing multi-turn conversations requires only a few extra lines to create a key-value cache. MLX provides open-source core operations in C, C++, Python, and Swift, with high-level APIs in Python and Swift, enabling efficient machine learning workflows on Apple hardware.</p></li>																</ul>
+							</section>
+						</li>
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC25" 
+		data-event-id="wwdc2025-298" 
+		data-session-id="298" 
+		data-video-name="Explore large language models on Apple silicon with MLX" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?34212621148">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+	<developer-breadcrumbs>
+		<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+		<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2025/">WWDC25</a></li>		<li class="footer-breadcrumbs-item">Explore large language models on Apple silicon with MLX</li>
+	</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?35212621148">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?35212621148"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?03042643159"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?18162640138"></script>
+	<script src="/videos/scripts/hls/hls.min.js?18162640138"></script>
+</body>
+</html>

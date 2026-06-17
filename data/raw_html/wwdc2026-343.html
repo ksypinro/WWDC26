@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?34212621148" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?34212621148" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?34212621148" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?35212621148"></script>
+<script src="/assets/scripts/settings.js?35212621148"></script>
+<script src="/assets/scripts/language-locales.js?35212621148"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?35212621148"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?35212621148"></script>
+
+<script async src="/assets/scripts/retinate.js?35212621148"></script>
+<script src="/assets/scripts/global-logout.js?35212621148"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?22142634168"></script>
+
+
+
+<template id="account-menu-authenticated-template">
+  <div
+    class="account-menu-user-header"
+    role="banner"
+    aria-label="User information"
+    data-aria-label="userInformation"
+  >
+    <div
+      class="account-menu-avatar"
+      data-slot="initial"
+      aria-hidden="true"
+    ></div>
+    <div class="account-menu-user-info">
+      <div class="account-menu-user-name" data-slot="name"></div>
+      <div class="account-menu-user-email" data-slot="email"></div>
+    </div>
+  </div>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Account actions" data-aria-label="accountActions">
+    <a href="/account" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117.045 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.17045em; overflow: visible;">
+        <path fill="currentColor" d="M58.496 84.972C85.999 84.972 108.321 62.701 108.321 35.198C108.321 7.695 85.999-14.575 58.496-14.575C31.045-14.575 8.723 7.695 8.723 35.198C8.723 62.701 31.045 84.972 58.496 84.972ZM58.496 76.704C35.551 76.704 17.031 58.143 17.031 35.198C17.031 12.254 35.551-6.308 58.496-6.308C81.441-6.308 100.002 12.254 100.002 35.198C100.002 58.143 81.441 76.704 58.496 76.704ZM91.931 67.386L91.775 66.837C89.342 59.663 76.437 51.8 58.496 51.8C40.576 51.8 27.723 59.652 25.269 66.805L25.113 67.386C33.938 76.078 49.004 81.148 58.507 81.148C68.082 81.148 83.032 76.12 91.931 67.386ZM58.496 43.534C67.894 43.637 75.255 35.61 75.255 25.113C75.255 15.238 67.862 7.065 58.496 7.065C49.182 7.065 41.727 15.238 41.789 25.113C41.841 35.61 49.099 43.43 58.496 43.534Z"/>
+        </svg>
+      </span>
+      <span data-slot="accountOverview"><!-- Account --></span>
+    </a>
+    <a href="https://appstoreconnect.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114.927 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.14927em; overflow: visible;">
+        <defs>
+          <mask id="sf-app-badge-mask-0">
+            <rect x="-25" y="-25" width="164.927" height="120.459" fill="white"/>
+            <path d="M94.508 21.908C107.427 21.908 118.135 11.252 118.135-1.719C118.135-14.637 107.427-25.294 94.508-25.294C81.59-25.294 70.933-14.637 70.933-1.719C70.933 11.252 81.59 21.908 94.508 21.908Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-app-badge-mask-0)" d="M39.031 80.204L75.902 80.204C84.459 80.204 91.145 77.713 95.537 73.321C100.084 68.877 102.472 62.18 102.472 53.633L102.472 16.825C102.472 8.279 100.095 1.592 95.537-2.862C91.083-7.316 84.459-9.745 75.902-9.745L39.031-9.745C30.475-9.745 23.736-7.254 19.344-2.862C14.849 1.582 12.461 8.279 12.461 16.825L12.461 53.633C12.461 62.18 14.838 68.867 19.344 73.321C23.757 77.734 30.475 80.204 39.031 80.204ZM39.031 72.35C32.941 72.35 28.223 70.626 25.125 67.591C21.987 64.442 20.314 59.776 20.314 53.633L20.314 16.825C20.314 10.683 21.987 6.017 25.125 2.868C28.171-0.115 32.941-1.891 39.031-1.891L75.902-1.891C81.941-1.891 86.7-0.167 89.797 2.868C92.946 6.017 94.619 10.683 94.619 16.825L94.619 53.633C94.619 59.776 92.946 64.442 89.797 67.591C86.752 70.574 81.941 72.35 75.902 72.35Z"/>
+        <path fill="currentColor" d="M94.508 15.282C103.767 15.282 111.458 7.643 111.458-1.667C111.458-10.936 103.767-18.565 94.508-18.565C85.25-18.565 77.61-10.936 77.61-1.667C77.61 7.643 85.25 15.282 94.508 15.282Z"/>
+        </svg>
+      </span>
+      <span data-slot="appStoreConnect"><!-- App Store Connect --></span>
+    </a>
+    <a href="/account/resources/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.28282em; overflow: visible;">
+        <path fill="currentColor" d="M34.577 77.349L45.175 77.349C46.163 77.349 46.88 77.608 47.607 78.336L55.151 85.817C61.313 92.021 66.975 91.969 73.137 85.817L80.681 78.336C81.409 77.608 82.126 77.349 83.165 77.349L93.712 77.349C102.405 77.349 106.47 73.325 106.47 64.59L106.47 53.991C106.47 53.004 106.792 52.287 107.509 51.549L114.939 44.015C121.142 37.853 121.091 32.192 114.939 25.967L107.509 18.486C106.792 17.758 106.47 16.989 106.47 15.991L106.47 5.455C106.47-3.239 102.457-7.366 93.712-7.366L83.165-7.366C82.126-7.366 81.409-7.626 80.681-8.353L73.137-15.772C66.965-21.997 61.313-22.007 55.141-15.772L47.607-8.353C46.89-7.636 46.163-7.366 45.175-7.366L34.577-7.366C25.831-7.366 21.818-3.342 21.818 5.455L21.818 15.991C21.818 16.989 21.548 17.758 20.831 18.486L13.349 25.967C7.146 32.192 7.198 37.853 13.349 44.015L20.831 51.549C21.548 52.287 21.818 53.004 21.818 53.991L21.818 64.59C21.818 73.284 25.831 77.349 34.577 77.349ZM34.577 69.599C30.256 69.599 29.568 68.911 29.568 64.59L29.568 51.431C29.568 49.926 29.091 48.795 28.063 47.768L18.81 38.555C15.745 35.45 15.745 34.585 18.81 31.427L28.063 22.277C29.091 21.198 29.568 20.056 29.568 18.603L29.568 5.455C29.568 1.009 30.193 0.436 34.577 0.436L47.725 0.436C49.23 0.436 50.371 0.01 51.399-1.121L60.601-10.323C63.707-13.428 64.582-13.428 67.688-10.323L76.889-1.121C77.969 0.01 79.11 0.436 80.564 0.436L93.712 0.436C98.033 0.436 98.731 1.071 98.731 5.455L98.731 18.603C98.731 20.056 99.208 21.198 100.277 22.277L109.489 31.427C112.595 34.585 112.595 35.45 109.489 38.555L100.277 47.768C99.208 48.795 98.731 49.926 98.731 51.431L98.731 64.59C98.731 68.911 98.033 69.599 93.712 69.599L80.564 69.599C79.11 69.599 77.969 70.024 76.889 71.103L67.688 80.357C64.582 83.411 63.707 83.411 60.601 80.357L51.399 71.103C50.371 70.024 49.23 69.599 47.725 69.599Z"/>
+        <path fill="currentColor" d="M58.849 58.158C60.475 58.158 61.832 57.391 62.776 55.89L85.125 20.782C85.653 19.819 86.296 18.721 86.296 17.643C86.296 15.478 84.337 14.079 82.317 14.079C81.063 14.079 79.799 14.805 78.918 16.265L58.631 48.77L49.02 36.306C47.881 34.742 46.793 34.348 45.466 34.348C43.301 34.348 41.695 36.036 41.695 38.223C41.695 39.269 42.089 40.316 42.804 41.259L54.663 55.89C55.917 57.505 57.201 58.158 58.849 58.158Z"/>
+        </svg>
+      </span>
+      <span data-slot="certificatesIDsProfiles"
+        ><!-- Certificates, IDs & Profiles --></span
+      >
+    </a>
+    <a href="/events/view/my-events" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.046 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.07046em; overflow: visible;">
+        <path fill="currentColor" d="M27.572 87.552L79.423 87.552C89.479 87.552 94.586 82.415 94.586 72.234L94.586-1.796C94.586-12.028 89.51-17.113 79.423-17.113L64.916-17.113C63.29-17.113 62.15-15.963 62.15-14.171C62.15-9.111 58.679-5.566 53.523-5.566C48.327-5.566 44.793-9.111 44.793-14.171C44.793-15.963 43.705-17.113 42.027-17.113L27.572-17.113C17.495-17.113 12.461-12.028 12.461-1.796L12.461 72.234C12.461 82.415 17.516 87.552 27.572 87.552ZM28.007 79.699C22.924 79.699 20.314 76.944 20.314 72.11L20.314-1.671C20.314-6.547 22.924-9.26 28.007-9.26L41.902-9.26L37.353-12.068C38.234-3.494 44.566 2.08 53.523 2.08C62.439 2.08 68.813-3.494 69.693-12.068L65.093-9.26L79.04-9.26C84.071-9.26 86.691-6.547 86.691-1.671L86.691 72.11C86.691 76.944 84.071 79.699 79.04 79.699Z"/>
+        <path fill="currentColor" d="M35.043 19.226L72.065 19.226C73.786 19.226 75.061 17.91 75.061 16.179C75.061 14.5 73.786 13.225 72.065 13.225L35.043 13.225C33.271 13.225 31.986 14.5 31.986 16.179C31.986 17.91 33.271 19.226 35.043 19.226Z"/>
+        <path fill="currentColor" d="M35.043 36.582L52.571 36.582C54.302 36.582 55.587 35.245 55.587 33.587C55.587 31.866 54.302 30.54 52.571 30.54L35.043 30.54C33.271 30.54 31.986 31.866 31.986 33.587C31.986 35.245 33.271 36.582 35.043 36.582Z"/>
+        </svg>
+      </span>
+      <span data-slot="viewEvents"><!-- Events --></span>
+    </a>
+    <a href="https://feedbackassistant.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.507 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.32507em; overflow: visible;">
+        <path fill="currentColor" d="M42.493 88.831C44.907 88.831 46.565 87.566 49.465 84.946L66.353 69.961L97.694 69.961C112.219 69.961 120.056 61.896 120.056 47.599L120.056 10.188C120.056-4.109 112.219-12.174 97.694-12.174L34.823-12.174C20.298-12.174 12.461-4.13 12.461 10.188L12.461 47.599C12.461 61.917 20.298 69.961 34.823 69.961L37.126 69.961L37.126 82.645C37.126 86.427 39.064 88.831 42.493 88.831ZM44.492 79.91L44.492 65.776C44.492 63.103 43.497 62.108 40.824 62.108L34.844 62.108C24.95 62.108 20.314 57.099 20.314 47.578L20.314 10.209C20.314 0.729 24.95-4.269 34.844-4.269L97.673-4.269C107.524-4.269 112.202 0.729 112.202 10.209L112.202 47.578C112.202 57.099 107.524 62.108 97.673 62.108L66.034 62.108C63.349 62.108 61.95 62.512 60.104 64.43Z"/>
+        <path fill="currentColor" d="M66.232 37.704C68.595 37.704 69.943 36.398 69.994 33.827L70.709 8.082C70.709 5.615 68.792 3.739 66.181 3.739C63.558 3.739 61.693 5.563 61.745 8.03L62.419 33.827C62.47 36.346 63.808 37.704 66.232 37.704ZM66.232 53.574C69.053 53.574 71.511 51.365 71.511 48.503C71.511 45.641 69.105 43.432 66.232 43.432C63.401 43.432 60.995 45.693 60.995 48.503C60.995 51.313 63.453 53.574 66.232 53.574Z"/>
+        </svg>
+      </span>
+      <span data-slot="feedbackAssistant"><!-- Feedback Assistant --></span>
+    </a>
+    <a href="/forums/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.127 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.65127em; overflow: visible;">
+        <defs>
+          <mask id="sf-bubble-left-and-bubble-right-mask-0">
+            <rect x="-25" y="-25" width="215.127" height="120.459" fill="white"/>
+            <path d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-bubble-left-and-bubble-right-mask-0)" d="M34.823 61.571L37.126 61.571L37.126 74.317C37.126 78.036 39.064 80.451 42.493 80.451C44.907 80.451 46.565 79.176 49.465 76.556L66.353 61.571L97.694 61.571C112.219 61.571 120.056 53.506 120.056 39.209L120.056 1.86C120.056-12.448 112.219-20.502 97.694-20.502L34.823-20.502C20.298-20.502 12.461-12.521 12.461 1.86L12.461 39.209C12.461 53.579 20.298 61.571 34.823 61.571ZM34.844 53.717C24.95 53.717 20.314 48.719 20.314 39.188L20.314 1.881C20.314-7.651 24.95-12.659 34.844-12.659L97.673-12.659C107.524-12.659 112.202-7.651 112.202 1.881L112.202 39.188C112.202 48.719 107.524 53.717 97.673 53.717L66.034 53.717C63.349 53.717 61.95 54.122 60.104 56.05L44.492 71.52L44.492 57.385C44.492 54.712 43.497 53.717 40.824 53.717Z"/>
+        <path fill="currentColor" d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343ZM86.023 65.489C76.477 65.489 72.324 61.006 72.324 51.822L72.335 25.622C72.335 16.49 76.477 11.975 86.023 11.975L131.117 11.975C140.675 11.975 144.764 16.49 144.764 25.622L144.764 51.79C144.764 60.934 140.664 65.489 131.117 65.489L126.671 65.489C124.548 65.489 122.859 66.743 122.859 69.509L122.859 82.278L106.39 67.532C104.72 65.987 103.373 65.489 101.392 65.489Z"/>
+        </svg>
+      </span>
+      <span data-slot="forums"><!-- Forums --></span>
+    </a>
+  </nav>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Sign out" data-aria-label="signOut">
+    <a href="/logout/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.38282em; overflow: visible;">
+        <defs>
+          <mask id="sf-rectangle-portrait-and-arrow-right-mask-0">
+            <rect x="-25" y="-25" width="188.282" height="120.459" fill="white"/>
+            <path d="M58.186 48.243L120.556 48.243C127.658 48.243 133.497 42.353 133.497 35.198C133.497 28.043 127.658 22.154 120.556 22.154L58.186 22.154C51.083 22.154 45.193 28.043 45.193 35.198C45.193 42.353 51.083 48.243 58.186 48.243Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-rectangle-portrait-and-arrow-right-mask-0)" d="M32.893 87.552L74.164 87.552C87.266 87.552 94.586 80.285 94.586 67.12L94.586 3.318C94.586-9.794 87.266-17.113 74.164-17.113L32.893-17.113C19.791-17.113 12.461-9.794 12.461 3.318L12.461 67.12C12.461 80.285 19.791 87.552 32.893 87.552ZM32.882 79.699C24.847 79.699 20.314 75.156 20.314 67.12L20.314 3.308C20.314-4.717 24.847-9.26 32.882-9.26L74.175-9.26C82.2-9.26 86.691-4.717 86.691 3.308L86.691 67.12C86.691 75.156 82.2 79.699 74.175 79.699Z"/>
+        <path fill="currentColor" d="M54.363 35.198C54.363 37.271 56.103 39.073 58.186 39.073L107.808 39.073L120.98 38.494C122.783 38.39 124.275 37.001 124.275 35.198C124.275 33.396 122.783 32.007 120.98 31.903L107.808 31.323L58.186 31.323C56.103 31.323 54.363 33.126 54.363 35.198ZM102.999 18.645C102.999 19.578 103.393 20.614 104.159 21.329L112.206 28.858L118.971 35.198L112.206 41.528L104.159 49.057C103.393 49.772 102.999 50.756 102.999 51.689C102.999 53.74 104.439 55.284 106.46 55.284C107.485 55.284 108.252 54.849 109.019 54.082L124.515 38.027C125.489 37.053 125.821 36.183 125.821 35.198C125.821 34.214 125.489 33.344 124.515 32.37L109.019 16.304C108.252 15.537 107.485 15.102 106.46 15.102C104.439 15.102 102.999 16.584 102.999 18.645Z"/>
+        </svg>
+      </span>
+      <span data-slot="signOut"><!-- Sign out --></span>
+    </a>
+  </nav>
+</template>
+
+<link rel="stylesheet" href="/assets/includes/global-session-nav/session.css" type="text/css" />
+
+<script>
+  // Synchronously disables the account link before first paint so the user
+  // cannot navigate away before session.js registers its click listener.
+  (function () {
+    var accountLink = document.querySelector(".globalnav-link-account");
+
+    if (accountLink) {
+      var href = accountLink.getAttribute("href");
+
+      if (href) {
+        accountLink.dataset.pendingHref = href;
+        accountLink.removeAttribute("href");
+        accountLink.style.cursor = "default";
+      }
+    }
+  })();
+</script>
+
+<script type="module" src="/assets/includes/global-session-nav/session.js"></script>
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Explore advanced App Intents features for Siri and Apple Intelligence - WWDC26 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Explore advanced App Intents features for Siri and Apple Intelligence - WWDC26 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Polish how your app works with Siri using advanced App Intents APIs. Learn techniques that let people accomplish more with just their...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2026/343/" />
+	<meta property="og:title" content="Explore advanced App Intents features for Siri and Apple Intelligence - WWDC26 - Videos - Apple Developer" />
+	<meta property="og:description" content="Polish how your app works with Siri using advanced App Intents APIs. Learn techniques that let people accomplish more with just their..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2026/343/4/00190d1d-55b6-4eb2-9ee3-e09f3d8d1c7d/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2026/343/4/00190d1d-55b6-4eb2-9ee3-e09f3d8d1c7d/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10891/10891_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2026-06-08">
+	<meta itemprop="uploadDate" content="2026-06-08">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2026/343/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2026/343/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2026/343/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2026/343/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2026/343/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2026/343/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2026/343/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2026/343/" />
+
+</head>
+<body class="view-play"
+	>
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?34212621148" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?35212621148"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?34212621148" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;" data-aa-content-module="global-header">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?35212621148"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10891/10891_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2026/343/4/00190d1d-55b6-4eb2-9ee3-e09f3d8d1c7d/cmaf.m3u8" data-id="wwdc2026-343" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10891/10891_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10891/10891_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+															<ul class="tabs">
+						
+						<li class="tab"
+							data-supplement-id="details"
+							data-language-code="en"
+							data-video-id="wwdc2026-343"
+													>
+							<a href="#">
+								<span class="smaller">
+									About
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="summary"
+							data-language-code="en"
+							data-video-id="wwdc2026-343"
+						>
+							<a href="#">
+								<span class="smaller">
+									Summary
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="transcript"
+							data-language-code="en"
+							data-video-id="wwdc2026-343"
+						>
+							<a href="#">
+								<span class="smaller">
+									Transcript
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="sample-code"
+							data-language-code="en"
+							data-video-id="wwdc2026-343"
+						>
+							<a href="#">
+								<span class="smaller">
+									Code
+								</span>
+							</a>
+						</li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+																<h1>Explore advanced App Intents features for Siri and Apple Intelligence</h1>
+							</div>
+
+							<p>Polish how your app works with Siri using advanced App Intents APIs. Learn techniques that let people accomplish more with just their voice, help Apple Intelligence find your content, and provide context for on-screen awareness so Siri understands what's happening in your app. </p>
+
+															
+								<h2>Chapters</h2>
+								<ul class="no-bullet chapter-list">
+																	<li class="chapter-item" data-start-time="0">0:00 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=0" data-start-time="0" data-chapter-end-time="119" data-chapter-lenght="119" data-chapter-index="1">Introduction</a></li>
+																	<li class="chapter-item" data-start-time="119">1:59 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=119" data-start-time="119" data-chapter-end-time="260" data-chapter-lenght="141" data-chapter-index="2">Customize how Siri responds</a></li>
+																	<li class="chapter-item" data-start-time="260">4:20 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=260" data-start-time="260" data-chapter-end-time="382" data-chapter-lenght="122" data-chapter-index="3">Visual responses</a></li>
+																	<li class="chapter-item" data-start-time="382">6:22 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=382" data-start-time="382" data-chapter-end-time="586" data-chapter-lenght="204" data-chapter-index="4">Interaction donations</a></li>
+																	<li class="chapter-item" data-start-time="586">9:46 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=586" data-start-time="586" data-chapter-end-time="719" data-chapter-lenght="133" data-chapter-index="5">Confirmations and entity ownership</a></li>
+																	<li class="chapter-item" data-start-time="719">11:59 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=719" data-start-time="719" data-chapter-end-time="812" data-chapter-lenght="93" data-chapter-index="6">Semantic index with IndexedEntity</a></li>
+																	<li class="chapter-item" data-start-time="812">13:32 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=812" data-start-time="812" data-chapter-end-time="927" data-chapter-lenght="115" data-chapter-index="7">Structured search with IntentValueQuery</a></li>
+																	<li class="chapter-item" data-start-time="927">15:27 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=927" data-start-time="927" data-chapter-end-time="982" data-chapter-lenght="55" data-chapter-index="8">In-app search</a></li>
+																	<li class="chapter-item" data-start-time="982">16:22 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=982" data-start-time="982" data-chapter-end-time="1251" data-chapter-lenght="269" data-chapter-index="9">Onscreen awareness</a></li>
+																	<li class="chapter-item" data-start-time="1251">20:51 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=1251" data-start-time="1251" data-chapter-end-time="1410" data-chapter-lenght="159" data-chapter-index="10">Leverage existing integrations</a></li>
+																	<li class="chapter-item" data-start-time="1410">23:30 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=1410" data-start-time="1410" data-chapter-end-time="1448" data-chapter-lenght="38" data-chapter-index="11">Next steps</a></li>
+																</ul>
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="document"><a href="https://developer.apple.com/documentation/AppIntentsTesting" target="_blank">App Intents Testing</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/AppIntents/donating-your-apps-data-and-actions-to-the-system" target="_blank">Donating your app’s data and actions to the system</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/AppIntents/donations-and-discovery" target="_blank">Donations and discovery</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/AppIntents/making-app-entities-available-in-spotlight" target="_blank">Making app entities available in Spotlight</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/AppIntents/making-actions-and-content-discoverable-by-apple-intelligence" target="_blank">Making actions and content discoverable by Apple Intelligence</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/AppIntents/providing-contextual-cues-to-apple-intelligence-and-siri" target="_blank">Providing contextual cues to Apple Intelligence and Siri</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/AppIntents/apple-intelligence-and-siri-ai" target="_blank">Apple Intelligence and Siri AI</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2026/343/4/00190d1d-55b6-4eb2-9ee3-e09f3d8d1c7d/downloads/wwdc2026-343_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2026/343/4/00190d1d-55b6-4eb2-9ee3-e09f3d8d1c7d/downloads/wwdc2026-343_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>WWDC26</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2026/240">Build intelligent Siri experiences with App Schemas</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2026/344">Code-along: Make your app available to Siri</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2026/343/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="7.0">Hi, I'm Antonio Cancio, </span></span><span class="sentence"><span data-start="9.0">a software engineer on the App Intents team. </span></span><span class="sentence"><span data-start="12.0">Let's "Explore advanced App Intents features for Siri and Apple Intelligence." </span></span><span class="sentence"><span data-start="18.0">Today, you'll learn techniques </span></span><span class="sentence"><span data-start="19.0">to take the experience of your app in Siri and Apple Intelligence </span></span><span class="sentence"><span data-start="22.0">beyond the basics, so it feels polished, personal, and unmistakably yours. </span></span><span class="sentence"><span data-start="28.0">This talk assumes a basic understanding of App Intents and App Schemas. </span></span><span class="sentence"><span data-start="32.0">If they're new to you, I recommend starting with these sessions </span></span><span class="sentence"><span data-start="36.0">which cover the fundamentals.</p><p></span></span><span class="sentence"><span data-start="38.0">Let's go through today's plan. </span></span><span class="sentence"><span data-start="40.0">First, we'll explore how you can make people's conversations </span></span><span class="sentence"><span data-start="44.0">with your app through Siri more intuitive and familiar. </span></span><span class="sentence"><span data-start="47.0">You'll learn how to build custom responses that match your app's look and feel, </span></span><span class="sentence"><span data-start="51.0">and how to set up interaction donations </span></span><span class="sentence"><span data-start="53.0">that help Apple Intelligence feel more personal.</p><p></span></span><span class="sentence"><span data-start="57.0">Then, we'll discuss how you can make your content more widely available. </span></span><span class="sentence"><span data-start="61.0">From semantic index integration to structured search, in-app search, </span></span><span class="sentence"><span data-start="66.0">and onscreen awareness, you'll come away knowing how to help Siri find your content </span></span><span class="sentence"><span data-start="70.0">and connect what's visible on screen to actions it can understand.</p><p></span></span><span class="sentence"><span data-start="75.0">Finally, people can use Siri from anywhere in the system.</p><p></span></span><span class="sentence"><span data-start="80.0">We'll cover how to add entity annotations </span></span><span class="sentence"><span data-start="82.0">to existing integrations with notifications, </span></span><span class="sentence"><span data-start="84.0">Now Playing, and alarms, </span></span><span class="sentence"><span data-start="87.0">so people can act on your content wherever they encounter it. </span></span><span class="sentence"><span data-start="91.0">To show this in practice, </span></span><span class="sentence"><span data-start="92.0">I wanna share a few apps that my colleagues and I have been building: </span></span><span class="sentence"><span data-start="96.0">CosmoTunes, which lets me play music, </span></span><span class="sentence"><span data-start="98.0">and create alarms and timers with my favorite songs; </span></span><span class="sentence"><span data-start="102.0">UnicornChat, a messaging app to stay in touch with friends; </span></span><span class="sentence"><span data-start="106.0">and CometCal to manage my calendar. </span></span><span class="sentence"><span data-start="109.0">Hm. </span></span><span class="sentence"><span data-start="110.0">Hey, there's something about App Intents that encourages celestial symbolism. </span></span><span class="sentence"><span data-start="115.0">You can download these samples from the links below and follow along.</p><p></span></span><span class="sentence"><span data-start="120.0">Let's start with shaping the Siri conversation using custom responses.</p><p></span></span><span class="sentence"><span data-start="125.0">Siri does the heavy lifting. </span></span><span class="sentence"><span data-start="127.0">It understands natural language, picks the right action, </span></span><span class="sentence"><span data-start="130.0">and crafts a helpful response. </span></span><span class="sentence"><span data-start="133.0">The App Intents framework gives you the tools to shape what Siri does, </span></span><span class="sentence"><span data-start="137.0">and refine how it responds. </span></span><span class="sentence"><span data-start="139.0">By tailoring how it responds, </span></span><span class="sentence"><span data-start="141.0">you can let your app's unique personality shine through. </span></span><span class="sentence"><span data-start="144.0">Let me illustrate this with some code. </span></span><span class="sentence"><span data-start="147.0">In CosmoTunes, .addToPlaylistIntent lets people add songs to a playlist. </span></span><span class="sentence"><span data-start="152.0">To start, I want Siri to handle the response. </span></span><span class="sentence"><span data-start="155.0">In the perform method of the intent, I'll add the song to the playlist, </span></span><span class="sentence"><span data-start="158.0">and return an empty IntentResult.</p><p></span></span><span class="sentence"><span data-start="161.0">This tells Siri to take care of the response when the intent runs.</p><p></span></span><span class="sentence"><span data-start="165.0">After trying that out, I want the response to better match the app's personality. </span></span><span class="sentence"><span data-start="170.0">I call songs tracks and playlists mix tapes. </span></span><span class="sentence"><span data-start="174.0">To customize this, I mark the perform method as providing a dialog response </span></span><span class="sentence"><span data-start="178.0">by adding the ProvidesDialog protocol. </span></span><span class="sentence"><span data-start="181.0">I'll also change the IntentResult by passing an IntentDialog </span></span><span class="sentence"><span data-start="185.0">containing both full and supporting strings. </span></span><span class="sentence"><span data-start="188.0">Siri can show the supporting string with UI, </span></span><span class="sentence"><span data-start="190.0">and read the full dialog on voice-only devices like AirPods. </span></span><span class="sentence"><span data-start="194.0">Because of this, the full string should describe what happened on its own.</p><p></span></span><span class="sentence"><span data-start="198.0">That covers responses when your intent has finished. </span></span><span class="sentence"><span data-start="202.0">But what if you want to ask people a question while your intent is running? </span></span><span class="sentence"><span data-start="206.0">A well-placed clarifying question lets people finish the action </span></span><span class="sentence"><span data-start="209.0">they meant to take.</p><p></span></span><span class="sentence"><span data-start="211.0">To ask a question before your intent result, </span></span><span class="sentence"><span data-start="213.0">use a dialog request within your perform method.</p><p></span></span><span class="sentence"><span data-start="217.0">People can create timers in CosmoTunes that start or stop audio playback </span></span><span class="sentence"><span data-start="221.0">after a set amount of time. </span></span><span class="sentence"><span data-start="223.0">This intent adopts a schema with required and optional parameters. </span></span><span class="sentence"><span data-start="227.0">If there's a timer already running, </span></span><span class="sentence"><span data-start="229.0">I want to ask the person to name this new timer to avoid confusion.</p><p></span></span><span class="sentence"><span data-start="234.0">I'll request a value for the optional label parameter </span></span><span class="sentence"><span data-start="236.0">when one hasn't been provided. </span></span><span class="sentence"><span data-start="239.0">If you want to ask people to choose from a list of items, </span></span><span class="sentence"><span data-start="241.0">or ask for a confirmation, </span></span><span class="sentence"><span data-start="243.0">check out the sample app and documentation </span></span><span class="sentence"><span data-start="245.0">to learn about other kinds of dialog requests. </span></span><span class="sentence"><span data-start="248.0">Next, I want Siri's visuals to match the app's look and feel. </span></span><span class="sentence"><span data-start="252.0">Entity display representation and custom views in intent responses </span></span><span class="sentence"><span data-start="256.0">are a great opportunity to visually present information </span></span><span class="sentence"><span data-start="259.0">and surface your app's identity alongside the dialog.</p><p></span></span><span class="sentence"><span data-start="264.0">Defining an entity's DisplayRepresentation can tell Siri </span></span><span class="sentence"><span data-start="266.0">how your entity should look and read when showing your content. </span></span><span class="sentence"><span data-start="270.0">Entity display representation can be used in responses, </span></span><span class="sentence"><span data-start="273.0">like when an entity has been created or updated. </span></span><span class="sentence"><span data-start="276.0">They are also used when asking someone to choose between similar entities, </span></span><span class="sentence"><span data-start="280.0">or when answering questions about content in your app. </span></span><span class="sentence"><span data-start="283.0">Spotlight and Shortcuts can use them, too.</p><p></span></span><span class="sentence"><span data-start="287.0">To define a basic DisplayRepresentation, provide a title.</p><p></span></span><span class="sentence"><span data-start="291.0">You can make these even richer by providing a subtitle and an image.</p><p></span></span><span class="sentence"><span data-start="297.0">I'll provide an image associated with my songs that Siri can show </span></span><span class="sentence"><span data-start="300.0">when people ask about their songs in the app.</p><p></span></span><span class="sentence"><span data-start="303.0">Entity DisplayRepresentation lets you refine the visual identity </span></span><span class="sentence"><span data-start="307.0">of your entities across the system. </span></span><span class="sentence"><span data-start="310.0">To define the visual responses of some specific actions, </span></span><span class="sentence"><span data-start="314.0">you can use custom view snippets.</p><p></span></span><span class="sentence"><span data-start="316.0">Back in AddToPlaylistIntent, </span></span><span class="sentence"><span data-start="318.0">Siri already responds automatically using the entity display representation.</p><p></span></span><span class="sentence"><span data-start="323.0">To use a custom view, </span></span><span class="sentence"><span data-start="325.0">I add the ShowsSnippetView return type to my perform method.</p><p></span></span><span class="sentence"><span data-start="329.0">This lets me return an IntentResult with a SwiftUI view, </span></span><span class="sentence"><span data-start="332.0">like my PlaylistSnippetView which displays the playlist details in familiar colors. </span></span><span class="sentence"><span data-start="338.0">When approaching customization, test your intents and decide </span></span><span class="sentence"><span data-start="341.0">where customization actually makes sense for your app. </span></span><span class="sentence"><span data-start="345.0">Make sure your responses are accurate and sound natural across all platforms, </span></span><span class="sentence"><span data-start="349.0">including voice-only devices like AirPods. </span></span><span class="sentence"><span data-start="352.0">Remember to ask clarifying questions sparingly to avoid friction.</p><p></span></span><span class="sentence"><span data-start="356.0">Finally, use custom visuals to bring your app's identity to Siri, </span></span><span class="sentence"><span data-start="361.0">keeping in mind how they'll scale across the ecosystem.</p><p></span></span><span class="sentence"><span data-start="365.0">Your intent responses typically come at the end of a Siri interaction. </span></span><span class="sentence"><span data-start="369.0">But, Siri can ask additional questions before even calling your intent. </span></span><span class="sentence"><span data-start="374.0">For example, if I ask to message someone, </span></span><span class="sentence"><span data-start="377.0">Siri may ask me to choose from a list of similarly named contacts, </span></span><span class="sentence"><span data-start="380.0">because the system isn't sure which one I mean.</p><p></span></span><span class="sentence"><span data-start="384.0">That brings us to Interaction Donations, </span></span><span class="sentence"><span data-start="386.0">an API you can adopt to help Apple Intelligence be even smarter </span></span><span class="sentence"><span data-start="390.0">in handling those kinds of requests.</p><p></span></span><span class="sentence"><span data-start="393.0">Here's the good news. </span></span><span class="sentence"><span data-start="395.0">When people interact with your app through Siri or Shortcuts, </span></span><span class="sentence"><span data-start="397.0">the system already knows about it. </span></span><span class="sentence"><span data-start="400.0">But, Apple Intelligence can't learn from actions </span></span><span class="sentence"><span data-start="402.0">people take through your app's UI without your help. </span></span><span class="sentence"><span data-start="405.0">That's where donations come in.</p><p></span></span><span class="sentence"><span data-start="407.0">Each donation is a hint that a person took a specific action in your app's UI. </span></span><span class="sentence"><span data-start="413.0">The system stores these as schema-conforming App Intents </span></span><span class="sentence"><span data-start="415.0">in a temporary transcript, </span></span><span class="sentence"><span data-start="417.0">giving Siri the context it needs to make smarter decisions. </span></span><span class="sentence"><span data-start="421.0">The transcript contains UI interaction donations over time. </span></span><span class="sentence"><span data-start="425.0">Say someone opens UnicornChat and sends a message from the compose view. </span></span><span class="sentence"><span data-start="430.0">Right then, the app donates the send message action to the system, </span></span><span class="sentence"><span data-start="433.0">using the SendMessageIntent schema.</p><p></span></span><span class="sentence"><span data-start="436.0">After messaging them frequently in the app, </span></span><span class="sentence"><span data-start="439.0">eventually, when someone says: </span></span><span class="sentence"><span data-start="441.0">"Send a message to a contact from the Home Screen," </span></span><span class="sentence"><span data-start="444.0">Siri might infer the right app to use for that contact.</p><p></span></span><span class="sentence"><span data-start="447.0">To adopt interaction donations for message sending, </span></span><span class="sentence"><span data-start="450.0">I started by looking at the ConversationView in UnicornChat.</p><p></span></span><span class="sentence"><span data-start="454.0">The ConversationView and the sendMessage intent </span></span><span class="sentence"><span data-start="457.0">both call the same helper to send the message.</p><p></span></span><span class="sentence"><span data-start="460.0">That looks like a good place to start donating the sendMessage intent.</p><p></span></span><span class="sentence"><span data-start="464.0">I'll add a donateIntent parameter </span></span><span class="sentence"><span data-start="465.0">so I know whether the helper was called from the intent or from the UI. </span></span><span class="sentence"><span data-start="470.0">Apple Intelligence already learns from Siri interactions, </span></span><span class="sentence"><span data-start="473.0">so I only need to donate UI interactions.</p><p></span></span><span class="sentence"><span data-start="477.0">Then, I'll create the intent, populate its parameters and the intent result, </span></span><span class="sentence"><span data-start="482.0">and donate it via the IntentDonationManager API. </span></span><span class="sentence"><span data-start="486.0">Now when a person opens the app and sends a message, </span></span><span class="sentence"><span data-start="489.0">the system can learn when they prefer to use UnicornChat.</p><p></span></span><span class="sentence"><span data-start="493.0">Beyond learning preferences, </span></span><span class="sentence"><span data-start="494.0">Interaction Donations also keep Siri aware of ongoing activities in your app. </span></span><span class="sentence"><span data-start="499.0">This is especially useful for activities people might start or stop with Siri.</p><p></span></span><span class="sentence"><span data-start="504.0">In an app in the Maps domain, </span></span><span class="sentence"><span data-start="506.0">a person could start a NavigationSession with the app's UI </span></span><span class="sentence"><span data-start="509.0">which donates that interaction. </span></span><span class="sentence"><span data-start="511.0">Then, the person gets in the car, and asks Siri to add a stop on their way. </span></span><span class="sentence"><span data-start="516.0">Thanks to the Interaction Donation, </span></span><span class="sentence"><span data-start="519.0">Siri can know what NavigationSession is active in the app, </span></span><span class="sentence"><span data-start="522.0">and help the person with their request.</p><p></span></span><span class="sentence"><span data-start="525.0">This pattern applies to intents that start </span></span><span class="sentence"><span data-start="527.0">or stop NavigationSessions in the Maps domain, </span></span><span class="sentence"><span data-start="529.0">and stop, start, pause, or lap stopwatches in the Clock domain.</p><p></span></span><span class="sentence"><span data-start="535.0">Your interaction donations should accurately represent </span></span><span class="sentence"><span data-start="538.0">real user behavior in your app. </span></span><span class="sentence"><span data-start="540.0">If your app donates excessively, the system may ignore those donations. </span></span><span class="sentence"><span data-start="545.0">Once Siri has gathered all the parameter values </span></span><span class="sentence"><span data-start="547.0">and is ready to call your App Intent, there is one final step: confirmation.</p><p></span></span><span class="sentence"><span data-start="554.0">Asking people to confirm that the action looks right </span></span><span class="sentence"><span data-start="556.0">keeps them informed and protects them from unintended side effects, </span></span><span class="sentence"><span data-start="560.0">which are a known risk with Large Language Models.</p><p></span></span><span class="sentence"><span data-start="563.0">This matters most for intents that could have meaningful side effects on your data, </span></span><span class="sentence"><span data-start="566.0">or the outside world.</p><p></span></span><span class="sentence"><span data-start="569.0">That's why Siri can automatically confirm these kinds of intents. </span></span><span class="sentence"><span data-start="572.0">For example, it can confirm when I say: </span></span><span class="sentence"><span data-start="575.0">"Cancel my expedition next week in CometCal." </span></span><span class="sentence"><span data-start="579.0">This matters even more for intents that update app content </span></span><span class="sentence"><span data-start="583.0">which a person has made public or shared with others.</p><p></span></span><span class="sentence"><span data-start="586.0">For example, Siri may not confirm when I update a personal event, </span></span><span class="sentence"><span data-start="591.0">but it may confirm when I ask it to update Crew Lunch </span></span><span class="sentence"><span data-start="593.0">since I'm updating an event with attendees. </span></span><span class="sentence"><span data-start="596.0">By default, Siri assumes your entities are private to the person, </span></span><span class="sentence"><span data-start="600.0">and may skip confirmations for them.</p><p></span></span><span class="sentence"><span data-start="603.0">To tell Siri the owner has made an entity public or shared it with others, </span></span><span class="sentence"><span data-start="607.0">conform the relevant entities to the new OwnershipProvidingEntity protocol.</p><p></span></span><span class="sentence"><span data-start="612.0">Only add the protocol to entities </span></span><span class="sentence"><span data-start="614.0">that people can share or make public in your app. </span></span><span class="sentence"><span data-start="617.0">Then, provide the ownership state.</p><p></span></span><span class="sentence"><span data-start="620.0">Keep the ownership state up to date </span></span><span class="sentence"><span data-start="622.0">whenever the system requests an entity from your app.</p><p></span></span><span class="sentence"><span data-start="625.0">This ensures Siri has the necessary information when deciding to confirm.</p><p></span></span><span class="sentence"><span data-start="631.0">Remember those entity display representations </span></span><span class="sentence"><span data-start="633.0">we customized earlier? </span></span><span class="sentence"><span data-start="635.0">Siri can use them as visuals in these intent confirmations, too.</p><p></span></span><span class="sentence"><span data-start="639.0">Giving people a chance to confirm actions when appropriate </span></span><span class="sentence"><span data-start="642.0">builds trust in your app's experience with Siri.</p><p></span></span><span class="sentence"><span data-start="646.0">To learn more about other ways to establish trust and mitigate risks, </span></span><span class="sentence"><span data-start="650.0">check out "Secure your app: Mitigate risks to agentic features." </span></span><span class="sentence"><span data-start="656.0">So far, I've defined how the actions in these apps work with Siri, </span></span><span class="sentence"><span data-start="660.0">given Apple Intelligence context about how people use my apps, </span></span><span class="sentence"><span data-start="663.0">and helped Siri protect people from unintended side effects. </span></span><span class="sentence"><span data-start="667.0">Next, let's talk about how Siri finds content in the first place. </span></span><span class="sentence"><span data-start="672.0">There are three paths I want to cover: </span></span><span class="sentence"><span data-start="674.0">the semantic index, structured search, and in-app search.</p><p></span></span><span class="sentence"><span data-start="679.0">Playlists in CosmoTunes are all available locally on device. </span></span><span class="sentence"><span data-start="683.0">To help Apple Intelligence find them, </span></span><span class="sentence"><span data-start="685.0">I'll adopt IndexedEntity and index those entities in Spotlight.</p><p></span></span><span class="sentence"><span data-start="690.0">I'll use the .indexAppEntities method on CSSearchableIndex, </span></span><span class="sentence"><span data-start="694.0">which populates the Spotlight semantic index.</p><p></span></span><span class="sentence"><span data-start="698.0">Now I can ask Siri: "Play my WWDC playlist in CosmoTunes." </span></span><span class="sentence"><span data-start="705.0">I can also search for my playlists in the Spotlight search UI. </span></span><span class="sentence"><span data-start="709.0">And depending on the App Intents domain, </span></span><span class="sentence"><span data-start="711.0">indexing entities in Spotlight provides semantic search capabilities. </span></span><span class="sentence"><span data-start="715.0">This means Apple Intelligence and Siri can understand your entities based on meaning, </span></span><span class="sentence"><span data-start="720.0">not just exact keywords.</p><p></span></span><span class="sentence"><span data-start="723.0">Adding to the index is the first step. </span></span><span class="sentence"><span data-start="725.0">Keeping it up to date is key to helping Siri find your content.</p><p></span></span><span class="sentence"><span data-start="730.0">Index new entities as people add content to your app. </span></span><span class="sentence"><span data-start="733.0">Update existing entries when key properties change, </span></span><span class="sentence"><span data-start="736.0">especially those used in your display representation.</p><p></span></span><span class="sentence"><span data-start="739.0">When people remove content, delete those index entries too. </span></span><span class="sentence"><span data-start="744.0">Spotlight may need your app to reindex its entities. </span></span><span class="sentence"><span data-start="747.0">Your app can support reindexing by adopting the new IndexedEntityQuery.</p><p></span></span><span class="sentence"><span data-start="752.0">Check out IndexedEntityQuery in the sample project.</p><p></span></span><span class="sentence"><span data-start="755.0">If your project already supports reindexing with Core Spotlight-level APIs, </span></span><span class="sentence"><span data-start="759.0">you do not need to define an IndexedEntityQuery.</p><p></span></span><span class="sentence"><span data-start="763.0">However, you might not index your entities if your content dataset is large, </span></span><span class="sentence"><span data-start="767.0">lives on a server, or changes too frequently to index ahead of time. </span></span><span class="sentence"><span data-start="771.0">For example, I decided to index all the app's playlists, but not songs. </span></span><span class="sentence"><span data-start="776.0">To still give people the flexibility in playing songs with Siri, </span></span><span class="sentence"><span data-start="779.0">I reached for an IntentValueQuery.</p><p></span></span><span class="sentence"><span data-start="783.0">IntentValueQuery is suitable if you don't index all your entities ahead of time. </span></span><span class="sentence"><span data-start="788.0">This is very similar to EntityQuery. </span></span><span class="sentence"><span data-start="790.0">The key differences are that </span></span><span class="sentence"><span data-start="792.0">your app receives a structured search input from the system, </span></span><span class="sentence"><span data-start="795.0">and you can return more than one entity type. </span></span><span class="sentence"><span data-start="798.0">Siri needs an entity for the audioEntity parameter </span></span><span class="sentence"><span data-start="801.0">on the PlayAudioIntent in CosmoTunes.</p><p></span></span><span class="sentence"><span data-start="804.0">To find the entity, Siri calls the IntentValueQuery with an AudioSearch. </span></span><span class="sentence"><span data-start="809.0">The query maps the structured properties of that search input </span></span><span class="sentence"><span data-start="812.0">to audio entities in the app.</p><p></span></span><span class="sentence"><span data-start="815.0">In the IntentValueQuery, I implemented the values for method </span></span><span class="sentence"><span data-start="818.0">to handle the AudioSearch input, and return an AudioEntity.</p><p></span></span><span class="sentence"><span data-start="823.0">AudioEntity is a UnionValue type that includes both songs and playlists. </span></span><span class="sentence"><span data-start="828.0">The AudioSearch value has a .criteria property </span></span><span class="sentence"><span data-start="830.0">that describes the person's query. </span></span><span class="sentence"><span data-start="833.0">The .searchQuery case contains the relevant part of what the person said, </span></span><span class="sentence"><span data-start="836.0">and I use that to find matching entities. </span></span><span class="sentence"><span data-start="839.0">The app also supports an unspecified search. </span></span><span class="sentence"><span data-start="842.0">For example: "Play CosmoTunes" </span></span><span class="sentence"><span data-start="845.0">which isn't specific about what I want to play. </span></span><span class="sentence"><span data-start="848.0">In that case, the app jumps straight into playing songs I've previously liked.</p><p></span></span><span class="sentence"><span data-start="853.0">There's also a URL case for when someone references a link from your app. </span></span><span class="sentence"><span data-start="857.0">Like: "Play that playlist Glow sent me." </span></span><span class="sentence"><span data-start="861.0">Check out the documentation for the full set of AudioSearch criteria.</p><p></span></span><span class="sentence"><span data-start="867.0">Sometimes people aren't asking Siri to take action, </span></span><span class="sentence"><span data-start="870.0">they just want to find something. </span></span><span class="sentence"><span data-start="872.0">When I ask: "Show me running playlists in CosmoTunes." </span></span><span class="sentence"><span data-start="875.0">Siri can display a list of entity search results. </span></span><span class="sentence"><span data-start="878.0">That's a nice default. </span></span><span class="sentence"><span data-start="880.0">But I spent a lot of time crafting the app's own search experience, </span></span><span class="sentence"><span data-start="883.0">and I'd love to show these results there.</p><p></span></span><span class="sentence"><span data-start="886.0">To do this, I'll adopt the system .searchInApp schema.</p><p></span></span><span class="sentence"><span data-start="890.0">The .system search schema introduced in iOS 17 is now named .system.searchInApp. </span></span><span class="sentence"><span data-start="896.0">It is part of the System App Schema domain, </span></span><span class="sentence"><span data-start="899.0">and it lets people search in your app with Siri, </span></span><span class="sentence"><span data-start="901.0">no matter which other domains you adopt, and even if you don't index your entities.</p><p></span></span><span class="sentence"><span data-start="908.0">Siri calls this intent with the same string it searched for, </span></span><span class="sentence"><span data-start="911.0">and the intent's perform method finds and shows those results in the app.</p><p></span></span><span class="sentence"><span data-start="915.0">Spotlight and structured search let Siri reason about your content. </span></span><span class="sentence"><span data-start="919.0">That's great if people ask Siri to play content in the app by name </span></span><span class="sentence"><span data-start="923.0">but just like in everyday conversations, people often refer to what they see.</p><p></span></span><span class="sentence"><span data-start="928.0">That's why I want to allow people to interact with the audio content </span></span><span class="sentence"><span data-start="931.0">they're looking at on their screen.</p><p></span></span><span class="sentence"><span data-start="934.0">Onscreen awareness is how your app connects what's visible on screen </span></span><span class="sentence"><span data-start="937.0">to structured information and actions the system understands.</p><p></span></span><span class="sentence"><span data-start="942.0">Siri can then resolve references like: "Play the third one" or "that conversation" </span></span><span class="sentence"><span data-start="949.0">without the person naming them explicitly. </span></span><span class="sentence"><span data-start="952.0">When people start a Siri request, Siri has an understanding of text on screen, </span></span><span class="sentence"><span data-start="957.0">but it's limited to exactly what's in the pixels. </span></span><span class="sentence"><span data-start="961.0">For example, Siri can't act on the tracks shown, </span></span><span class="sentence"><span data-start="964.0">and it may not be able to tell you about the artist </span></span><span class="sentence"><span data-start="967.0">because the artist isn't currently shown on screen.</p><p></span></span><span class="sentence"><span data-start="970.0">Adopting onscreen awareness APIs </span></span><span class="sentence"><span data-start="973.0">provides Siri with additional context of what entities are on screen, </span></span><span class="sentence"><span data-start="976.0">and where they are on screen. </span></span><span class="sentence"><span data-start="978.0">This onscreen context means Siri can answer detailed questions </span></span><span class="sentence"><span data-start="982.0">about those entities, and take action on them.</p><p></span></span><span class="sentence"><span data-start="985.0">When adopting onscreen awareness, the NSUserActivity and View Annotation APIs </span></span><span class="sentence"><span data-start="990.0">are where you should start.</p><p></span></span><span class="sentence"><span data-start="992.0">With NSUserActivity, attach .userActivity to the view </span></span><span class="sentence"><span data-start="996.0">representing your primary onscreen content. </span></span><span class="sentence"><span data-start="999.0">Use the View Entity annotation </span></span><span class="sentence"><span data-start="1001.0">when the entity is one item among many on screen.</p><p></span></span><span class="sentence"><span data-start="1005.0">Attach .appEntityIdentifier to each view that represents an entity. </span></span><span class="sentence"><span data-start="1009.0">In CosmoTunes, AlbumView uses a View Entity annotation </span></span><span class="sentence"><span data-start="1013.0">because both the album and the containing tracks are visible. </span></span><span class="sentence"><span data-start="1016.0">NowPlayingView uses NSUserActivity </span></span><span class="sentence"><span data-start="1019.0">because the screen is dedicated to the currently playing item.</p><p></span></span><span class="sentence"><span data-start="1023.0">NSUserActivity and View Entity annotations </span></span><span class="sentence"><span data-start="1026.0">are enough when a screen has a handful of entities. </span></span><span class="sentence"><span data-start="1029.0">But there are two more onscreen awareness APIs. </span></span><span class="sentence"><span data-start="1032.0">The first is for lists and collections, where you display many entities at once.</p><p></span></span><span class="sentence"><span data-start="1038.0">Tracks in CosmoTunes are displayed in lists in a few views of the app.</p><p></span></span><span class="sentence"><span data-start="1042.0">Collection annotations help me avoid the overhead </span></span><span class="sentence"><span data-start="1045.0">of attaching an annotation to every single row. </span></span><span class="sentence"><span data-start="1049.0">Instead, the system fetches identifiers lazily, as it needs them.</p><p></span></span><span class="sentence"><span data-start="1054.0">Collection annotations also let Siri discover entities that have been selected </span></span><span class="sentence"><span data-start="1058.0">and scrolled off screen. </span></span><span class="sentence"><span data-start="1060.0">Per row annotations disappear as soon as the view leaves the view hierarchy.</p><p></span></span><span class="sentence"><span data-start="1064.0">In SwiftUI, use the .appEntityIdentifier (forSelectionType:) modifier on a List, </span></span><span class="sentence"><span data-start="1071.0">returning the EntityIdentifier for each item's selection ID.</p><p></span></span><span class="sentence"><span data-start="1076.0">The second API is the custom canvas view annotation. </span></span><span class="sentence"><span data-start="1079.0">I built this custom canvas view that looks like a piano roll. </span></span><span class="sentence"><span data-start="1083.0">It illustrates the notes in the current track </span></span><span class="sentence"><span data-start="1085.0">and brings the unique retro look CosmoTunes is known for.</p><p></span></span><span class="sentence"><span data-start="1089.0">I want people to be able to act on the associated song </span></span><span class="sentence"><span data-start="1092.0">using Siri whenever this canvas is visible.</p><p></span></span><span class="sentence"><span data-start="1095.0">To help the system understand this non-standard subview, </span></span><span class="sentence"><span data-start="1098.0">I used the custom canvas view annotation. </span></span><span class="sentence"><span data-start="1101.0">If you're using SwiftUI, check out how I adopted this in the PianoRollView </span></span><span class="sentence"><span data-start="1105.0">in the CosmoTunes sample code.</p><p></span></span><span class="sentence"><span data-start="1108.0">UIKit and AppKit also support all of the onscreen awareness APIs.</p><p></span></span><span class="sentence"><span data-start="1113.0">Check out the documentation for: AppEntityAnnotatable, </span></span><span class="sentence"><span data-start="1117.0">UICollectionViewAppIntentsDataSource, and appEntityUIElementProvider. </span></span><span class="sentence"><span data-start="1122.0">And to learn more </span></span><span class="sentence"><span data-start="1123.0">about how these entity annotations help power contextual menu items in UIKit apps, </span></span><span class="sentence"><span data-start="1129.0">check out, "Modernize your UIKit app." </span></span><span class="sentence"><span data-start="1133.0">After adopting onscreen awareness, </span></span><span class="sentence"><span data-start="1134.0">some of the app's views show many entities at once.</p><p></span></span><span class="sentence"><span data-start="1139.0">Siri needs to quickly understand </span></span><span class="sentence"><span data-start="1141.0">if the on-screen entities relate to a request. </span></span><span class="sentence"><span data-start="1144.0">For example, someone asks Siri to play the third one. </span></span><span class="sentence"><span data-start="1148.0">If Siri can't understand my on-screen entities quickly enough, </span></span><span class="sentence"><span data-start="1152.0">it may ask to clarify or play something else entirely.</p><p></span></span><span class="sentence"><span data-start="1156.0">People can abandon the request when that happens. </span></span><span class="sentence"><span data-start="1159.0">The entity display representations you customized earlier can help.</p><p></span></span><span class="sentence"><span data-start="1163.0">In CosmoTunes, I enabled display representation querying </span></span><span class="sentence"><span data-start="1166.0">on the playlist entity query </span></span><span class="sentence"><span data-start="1169.0">by implementing the displayRepresentations method.</p><p></span></span><span class="sentence"><span data-start="1173.0">Now, when Siri is trying to understand the content on screen, </span></span><span class="sentence"><span data-start="1176.0">it can query just the text representation of the entity </span></span><span class="sentence"><span data-start="1180.0">and skip the overhead of fetching the full content from the database.</p><p></span></span><span class="sentence"><span data-start="1184.0">Onscreen awareness provides Siri with additional context </span></span><span class="sentence"><span data-start="1187.0">when people are looking at your app. </span></span><span class="sentence"><span data-start="1189.0">Beyond the UI, your app already integrates closely with other parts of the system. </span></span><span class="sentence"><span data-start="1195.0">To give Siri even more context, </span></span><span class="sentence"><span data-start="1197.0">you can connect entities to integrations that you already adopt, </span></span><span class="sentence"><span data-start="1200.0">like user notifications.</p><p></span></span><span class="sentence"><span data-start="1202.0">With this added context, your app entities act as a universal language. </span></span><span class="sentence"><span data-start="1208.0">They let Siri understand not just what's on screen, </span></span><span class="sentence"><span data-start="1211.0">but how other system integrations </span></span><span class="sentence"><span data-start="1213.0">and time-sensitive events relate to your content.</p><p></span></span><span class="sentence"><span data-start="1217.0">I'll add entities to three integrations the apps already use: </span></span><span class="sentence"><span data-start="1221.0">UserNotifications, NowPlaying, and AlarmKit.</p><p></span></span><span class="sentence"><span data-start="1225.0">When I'm done, I'll be able to say: "Play the live version" </span></span><span class="sentence"><span data-start="1229.0">letting me easily switch to a different version of the currently playing song.</p><p></span></span><span class="sentence"><span data-start="1234.0">When a UnicornChat notification is announced on AirPods </span></span><span class="sentence"><span data-start="1244.0">I can say: "Reply, 'ok, </span></span><span class="sentence"><span data-start="1247.0">I'll swing by the unicorn supply store and pick those up.'" </span></span><span class="sentence"><span data-start="1252.0">And Snooze it to snooze an alarm from CosmoTunes.</p><p></span></span><span class="sentence"><span data-start="1256.0">All three use the same pattern, and we call these entity annotations.</p><p></span></span><span class="sentence"><span data-start="1263.0">Annotating notifications with entities gives Siri concrete entity context </span></span><span class="sentence"><span data-start="1267.0">when announcing a notification on AirPods. </span></span><span class="sentence"><span data-start="1270.0">When listening to the announced notification, </span></span><span class="sentence"><span data-start="1273.0">the person might want to act on the entity behind it, </span></span><span class="sentence"><span data-start="1276.0">like replying to a message or checking off a reminder.</p><p></span></span><span class="sentence"><span data-start="1280.0">To give the additional context to Siri </span></span><span class="sentence"><span data-start="1282.0">about what entity is associated with the UnicornChat notification, </span></span><span class="sentence"><span data-start="1286.0">I'll update the posting flow. </span></span><span class="sentence"><span data-start="1288.0">After importing AppIntents I assign the persistent message EntityIdentifier </span></span><span class="sentence"><span data-start="1293.0">to the .appEntityIdentifiers property on UNMutableNotificationContent.</p><p></span></span><span class="sentence"><span data-start="1298.0">Note, that with the three entity annotation APIs I'm describing, </span></span><span class="sentence"><span data-start="1302.0">you can't use TransientAppEntity. </span></span><span class="sentence"><span data-start="1305.0">Transient entities are temporary model objects, </span></span><span class="sentence"><span data-start="1307.0">so they don't have persistent identifiers. </span></span><span class="sentence"><span data-start="1310.0">To add entity annotations to NowPlaying in CosmoTunes, </span></span><span class="sentence"><span data-start="1313.0">I followed the same pattern. </span></span><span class="sentence"><span data-start="1315.0">I'm already providing song attributes using MusicContent </span></span><span class="sentence"><span data-start="1317.0">in the app's MediaSessionRepresentable conformance.</p><p></span></span><span class="sentence"><span data-start="1321.0">To enhance this state, I'll take the existing song, </span></span><span class="sentence"><span data-start="1324.0">artist, and playlist entities, and add them to the appEntityIdentifiers property </span></span><span class="sentence"><span data-start="1330.0">in order of most specific to least specific.</p><p></span></span><span class="sentence"><span data-start="1334.0">This enables contextual requests like: "Play the live version." </span></span><span class="sentence"><span data-start="1339.0">With AlarmKit, I add a single EntityIdentifier </span></span><span class="sentence"><span data-start="1341.0">to the appEntityIdentifier parameter on AlarmConfiguration </span></span><span class="sentence"><span data-start="1345.0">when creating an alarm or a timer. </span></span><span class="sentence"><span data-start="1348.0">With this, people can act on firing alarms and timers.</p><p></span></span><span class="sentence"><span data-start="1352.0">That's all it takes </span></span><span class="sentence"><span data-start="1353.0">to connect your entities to notifications, Now Playing, and alarms.</p><p></span></span><span class="sentence"><span data-start="1359.0">We've covered several advanced ways to make your app work even better with Siri. </span></span><span class="sentence"><span data-start="1363.0">As you think about next steps, </span></span><span class="sentence"><span data-start="1365.0">a great place to start is by customizing your entity display representations. </span></span><span class="sentence"><span data-start="1370.0">They are used to display your entities across the system.</p><p></span></span><span class="sentence"><span data-start="1373.0">From there, add your entities to the semantic index, </span></span><span class="sentence"><span data-start="1376.0">and keep the index up to date, so Siri can always find your freshest content.</p><p></span></span><span class="sentence"><span data-start="1382.0">You might also consider making your entities accessible through Siri </span></span><span class="sentence"><span data-start="1384.0">with an IntentValueQuery and in-app search. </span></span><span class="sentence"><span data-start="1388.0">And annotating your views, activities, </span></span><span class="sentence"><span data-start="1390.0">and your existing system integrations with entities </span></span><span class="sentence"><span data-start="1393.0">can give Apple Intelligence even more context to work with.</p><p></span></span><span class="sentence"><span data-start="1397.0">When you're ready, look into donating UI interactions to help Apple Intelligence </span></span><span class="sentence"><span data-start="1401.0">understand how people use your app, making for a more personalized experience.</p><p></span></span><span class="sentence"><span data-start="1407.0">To see any of these concepts applied, take a look at the sample projects.</p><p></span></span><span class="sentence"><span data-start="1412.0">For a hands-on look at adopting App Schemas, </span></span><span class="sentence"><span data-start="1415.0">check out the "Code-Along: Make your app available to Siri." </span></span><span class="sentence"><span data-start="1419.0">With the 27 releases, Apple Intelligence is transforming what Siri can do, </span></span><span class="sentence"><span data-start="1424.0">and App Intents puts that transformative power directly in your hands. </span></span><span class="sentence"><span data-start="1429.0">You now have everything you need to build delightful, elevated experiences </span></span><span class="sentence"><span data-start="1434.0">that feel like a natural extension of the system. </span></span><span class="sentence"><span data-start="1436.0">I can't wait to see what you create. </span></span><span class="sentence"><span data-start="1439.0">Until next time.</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>2:42 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=162" data-start-time="162">Custom dialog response</a></p>
+											<pre class="code-source"><code><span class="syntax-meta">@AppIntent</span>(schema: .audio.addToPlaylist)
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">AddToPlaylistIntent</span> {
+
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">perform</span>() <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; <span class="syntax-keyword">some</span> <span class="syntax-type">IntentResult</span> &amp; <span class="syntax-type">ProvidesDialog</span> {
+          <span class="syntax-comment">// Adds song to playlist and responds</span>
+          <span class="syntax-keyword">return</span> .result(
+              dialog: <span class="syntax-type">IntentDialog</span>(
+                  full: <span class="syntax-string">&quot;&quot;&quot;
+                        Added <span class="syntax-subst">\(song.title)</span> to the <span class="syntax-subst">\
+</span>                        <span class="syntax-subst">\(playlist.title)</span> mix tape.
+                        &quot;&quot;&quot;</span>,
+                  supporting: <span class="syntax-string">&quot;Added&quot;</span>
+              )
+          )
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>3:42 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=222" data-start-time="222">Ask a clarifying question within an inten</a></p>
+											<pre class="code-source"><code><span class="syntax-meta">@AppIntent</span>(schema: .clock.createTimer)
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">CreateTimerIntent</span> {
+      <span class="syntax-comment">// MARK: Schema Parameters</span>
+      <span class="syntax-keyword">var</span> duration: <span class="syntax-type">Duration</span>
+      <span class="syntax-keyword">var</span> label: <span class="syntax-type">String</span>?
+      <span class="syntax-keyword">var</span> isSleepTimer: <span class="syntax-type">Bool</span>
+
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">perform</span>() <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; <span class="syntax-keyword">some</span> <span class="syntax-type">ReturnsValue</span>&lt;<span class="syntax-type">TimerEntity</span>&gt; {
+          <span class="syntax-comment">// Checks active timers and requests label parameter</span>
+          label <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> <span class="syntax-variable">$label</span>.requestValue(
+              <span class="syntax-string">&quot;&quot;&quot;
+              You already have a timer running. <span class="syntax-subst">\
+</span>              What should we call this one?
+              &quot;&quot;&quot;</span>
+          )
+          <span class="syntax-keyword">return</span> .result(value: timerEntity)
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>4:26 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=266" data-start-time="266">Enhanced DisplayRepresentation</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Enhanced DisplayRepresentation</span>
+  <span class="syntax-meta">@AppEntity</span>(schema: .audio.song)
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">SongEntity</span> {
+
+      <span class="syntax-keyword">var</span> displayRepresentation: <span class="syntax-type">DisplayRepresentation</span> {
+          <span class="syntax-type">DisplayRepresentation</span>(
+              title: <span class="syntax-string">&quot;<span class="syntax-subst">\(title)</span>&quot;</span>,
+              subtitle: <span class="syntax-string">&quot;<span class="syntax-subst">\(artistName)</span>&quot;</span>,
+              image: artworkImage
+          )
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>5:05 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=305" data-start-time="305">Return a custom snippet view</a></p>
+											<pre class="code-source"><code><span class="syntax-meta">@AppIntent</span>(schema: .audio.addToPlaylist)
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">AddToPlaylistIntent</span> {
+
+      <span class="syntax-keyword">var</span> audioEntity: <span class="syntax-type">AudioEntity</span>
+      <span class="syntax-keyword">var</span> playlist: <span class="syntax-type">PlaylistEntity</span>
+
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">perform</span>() <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; <span class="syntax-keyword">some</span> <span class="syntax-type">IntentResult</span> &amp; <span class="syntax-type">ProvidesDialog</span> &amp; <span class="syntax-type">ShowsSnippetView</span> {
+          <span class="syntax-comment">// Adds to playlist and shows dialog and snippet</span>
+          <span class="syntax-keyword">let</span> view <span class="syntax-operator">=</span> <span class="syntax-type">PlaylistSnippetView</span>(
+              playlist: updatedEntity,
+              tracks: updated.tracks
+          )
+          <span class="syntax-keyword">return</span> .result(dialog: dialog, view: view)
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>7:44 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=464" data-start-time="464">Donate a UI interaction</a></p>
+											<pre class="code-source"><code><span class="syntax-meta">@ModelActor</span>
+  <span class="syntax-keyword">actor</span> <span class="syntax-title class_">ModelManager</span> {
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">sendMessage</span>(<span class="syntax-keyword">_</span> <span class="syntax-comment">/* ... */</span>, <span class="syntax-params">donateIntent</span>: <span class="syntax-type">Bool</span> <span class="syntax-operator">=</span> <span class="syntax-literal">false</span>) <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; [<span class="syntax-type">Message</span>.<span class="syntax-type">ID</span>] {
+
+          <span class="syntax-comment">// Donate intent with parameters and result so Siri can learn user preferences</span>
+          <span class="syntax-keyword">if</span> donateIntent {
+              <span class="syntax-keyword">let</span> intent <span class="syntax-operator">=</span> <span class="syntax-type">SendMessageIntent</span>()
+              intent.destination <span class="syntax-operator">=</span> .recipients(conversation.recipients.map(\.entity))
+
+              <span class="syntax-keyword">let</span> result <span class="syntax-operator">=</span> messages.map(\.entity)
+              <span class="syntax-type">Task</span> {
+                  <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> <span class="syntax-type">IntentDonationManager</span>.shared.donate(
+                      intent: intent,
+                      result: .result(value: result)
+                  )
+              }
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>10:03 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=603" data-start-time="603">Declare entity ownership for confirmations</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Informs system if entity is public or shared with others</span>
+  <span class="syntax-meta">@AppEntity</span>(schema: .calendar.event)
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">EventEntity</span>: <span class="syntax-title class_">OwnershipProvidingEntity</span> {
+
+      <span class="syntax-keyword">var</span> ownership: <span class="syntax-type">EntityOwnership</span> {
+          <span class="syntax-comment">// isShared used to compute ownership state: .shared, .public, or .unknown</span>
+          attendees.isEmpty <span class="syntax-operator">?</span> .unknown : .shared
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>11:30 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=690" data-start-time="690">Index entities with IndexedEntity</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Indexing IndexedEntity with CSSearchableIndex</span>
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">EntityIndexingHelper</span> {
+      <span class="syntax-comment">// Indexes playlist entities</span>
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">indexPlaylist</span>(<span class="syntax-keyword">_</span> <span class="syntax-params">playlist</span>: <span class="syntax-type">Playlist</span>) <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> {
+          <span class="syntax-keyword">let</span> entity <span class="syntax-operator">=</span> <span class="syntax-type">PlaylistEntity</span>(playlist: playlist)
+          <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> <span class="syntax-type">CSSearchableIndex</span>(name: indexName)
+              .indexAppEntities([entity])
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>13:38 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=818" data-start-time="818">Structured search with IntentValueQuer</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Structured search of songs and playlists</span>
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">AudioIntentValueQuery</span>: <span class="syntax-title class_">IntentValueQuery</span> {
+
+      <span class="syntax-comment">// AudioSearch, IntentPerson, and other system types may be supported as input</span>
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">values</span>(<span class="syntax-params">for</span> <span class="syntax-params">input</span>: <span class="syntax-type">AudioSearch</span>) <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; [<span class="syntax-type">AudioEntity</span>] {
+          <span class="syntax-keyword">switch</span> input.criteria {
+          <span class="syntax-keyword">case</span> .searchQuery(<span class="syntax-keyword">let</span> query):
+              <span class="syntax-keyword">return</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> searchResults(for: query)
+          <span class="syntax-keyword">case</span> .unspecified:
+              <span class="syntax-keyword">return</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> likedSongResults()
+          <span class="syntax-comment">// ... also a .url case</span>
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>14:49 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=889" data-start-time="889">Re-run Siri search in your app</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Intent that re-runs the Siri search in app</span>
+  <span class="syntax-meta">@AppIntent</span>(schema: .system.searchInApp)
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">SearchAudioLibraryIntent</span> {
+
+      <span class="syntax-keyword">var</span> criteria: <span class="syntax-type">StringSearchCriteria</span>
+
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">perform</span>() <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; <span class="syntax-keyword">some</span> <span class="syntax-type">IntentResult</span> {
+          <span class="syntax-comment">// Perform in-app search with Siri search string</span>
+          navigation.searchText <span class="syntax-operator">=</span> criteria.term
+          navigation.selectedTab <span class="syntax-operator">=</span> .library
+          <span class="syntax-keyword">return</span> .result()
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>16:27 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=987" data-start-time="987">Onscreen awareness annotations</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// (a) Single primary entity on screen — NSUserActivity</span>
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">NowPlayingView</span>: <span class="syntax-title class_">View</span> {
+      <span class="syntax-meta">@Environment</span>(<span class="syntax-type">PlaybackController</span>.<span class="syntax-keyword">self</span>) <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> playback
+
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+          <span class="syntax-type">VStack</span> {
+              <span class="syntax-comment">// Player UI</span>
+          }
+          .userActivity(<span class="syntax-string">&quot;cosmotunes.nowPlaying&quot;</span>, isActive: playback.currentTrack) { activity <span class="syntax-keyword">in</span>
+              activity.title <span class="syntax-operator">=</span> playback.currentTrack<span class="syntax-operator">?</span>.title
+              activity.appEntityIdentifier <span class="syntax-operator">=</span> <span class="syntax-type">EntityIdentifier</span>(
+                  for: <span class="syntax-type">SongEntity</span>.<span class="syntax-keyword">self</span>,
+                  identifier: playback.currentTrack.id
+              )
+          }
+      }
+  }
+
+  <span class="syntax-comment">// (b) One entity among many — View Entity annotation</span>
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">AlbumView</span>: <span class="syntax-title class_">View</span> {
+      <span class="syntax-keyword">private</span> <span class="syntax-keyword">var</span> header: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+          <span class="syntax-type">VStack</span>(alignment: .leading, spacing: <span class="syntax-number">6</span>) {
+              <span class="syntax-comment">// ...</span>
+          }
+          .appEntityIdentifier(
+              <span class="syntax-type">EntityIdentifier</span>(for: <span class="syntax-type">AlbumEntity</span>.<span class="syntax-keyword">self</span>, identifier: session.id.uuidString)
+          )
+      }
+  }
+  
+  <span class="syntax-comment">// (c) Lists and collections — Collection annotation</span>
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">PlaylistDetailView</span>: <span class="syntax-title class_">View</span> {
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+          <span class="syntax-type">List</span> {
+              <span class="syntax-type">ForEach</span>(playlist.tracks) { track <span class="syntax-keyword">in</span>
+                  <span class="syntax-type">PlaylistTrackRow</span>(track: track)
+              }
+          }
+          .appEntityIdentifier(forSelectionType: <span class="syntax-type">GeneratedTrack</span>.<span class="syntax-type">ID</span>.<span class="syntax-keyword">self</span>) { trackID <span class="syntax-keyword">in</span>
+              <span class="syntax-type">EntityIdentifier</span>(for: <span class="syntax-type">SongEntity</span>.<span class="syntax-keyword">self</span>, identifier: trackID)
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:23 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=1043" data-start-time="1043">Component-based display representation query</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Component-based display representation queries</span>
+  <span class="syntax-keyword">extension</span> <span class="syntax-title class_">PlaylistQuery</span> {
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">displayRepresentations</span>(
+          <span class="syntax-params">for</span> <span class="syntax-params">identifiers</span>: [<span class="syntax-type">PlaylistEntity</span>.<span class="syntax-type">ID</span>],
+          <span class="syntax-params">requestedComponents</span>: <span class="syntax-type">DisplayRepresentation</span>.<span class="syntax-type">Components</span> <span class="syntax-operator">=</span> .text
+      ) <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; [<span class="syntax-type">PlaylistEntity</span>.<span class="syntax-type">ID</span>: <span class="syntax-type">DisplayRepresentation</span>] {
+          <span class="syntax-keyword">let</span> entities <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> model.playlistEntities(for: identifiers)
+
+          <span class="syntax-comment">// Fetch display representations for fetched entities</span>
+          <span class="syntax-keyword">var</span> result: [<span class="syntax-type">PlaylistEntity</span>.<span class="syntax-type">ID</span>: <span class="syntax-type">DisplayRepresentation</span>] <span class="syntax-operator">=</span> [:]
+          <span class="syntax-keyword">for</span> entity <span class="syntax-keyword">in</span> entities {
+              result[entity.id] <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> entity.displayRepresentation(with: requestedComponents)
+          }
+          <span class="syntax-keyword">return</span> result
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>21:07 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/343/?time=1267" data-start-time="1267">Entity annotations on system integrations</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// (a) User notifications</span>
+  <span class="syntax-keyword">import</span> AppIntents
+  <span class="syntax-keyword">import</span> UserNotifications
+
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">scheduleNotification</span>(<span class="syntax-params">message</span>: <span class="syntax-type">Message</span>, <span class="syntax-params">author</span>: <span class="syntax-type">Contact</span>, <span class="syntax-params">conversation</span>: <span class="syntax-type">Conversation</span>) {
+      <span class="syntax-keyword">let</span> content <span class="syntax-operator">=</span> <span class="syntax-type">UNMutableNotificationContent</span>()
+      content.title <span class="syntax-operator">=</span> author.name
+      content.body <span class="syntax-operator">=</span> message.body
+
+      <span class="syntax-comment">// Annotate with entity identifier</span>
+      content.appEntityIdentifiers <span class="syntax-operator">=</span> [
+          <span class="syntax-type">EntityIdentifier</span>(for: <span class="syntax-type">MessageEntity</span>.<span class="syntax-keyword">self</span>, identifier: message.id)
+      ]
+      <span class="syntax-comment">// Schedule the notification</span>
+  }
+
+  <span class="syntax-comment">// (b) Now Playing — most specific to least specific</span>
+  <span class="syntax-keyword">import</span> NowPlaying
+
+  <span class="syntax-keyword">final</span> <span class="syntax-keyword">class</span> <span class="syntax-title class_">CosmoTunesMediaSession</span>: <span class="syntax-title class_">MediaSessionRepresentable</span> {
+      <span class="syntax-keyword">var</span> content: (any <span class="syntax-type">MediaContentRepresentable</span>)<span class="syntax-operator">?</span> {
+          <span class="syntax-keyword">var</span> content <span class="syntax-operator">=</span> <span class="syntax-type">MusicContent</span>(id: track.id.uuidString, songTitle: track.title <span class="syntax-comment">/* ... */</span>)
+          content.appEntityIdentifiers <span class="syntax-operator">=</span> [
+              <span class="syntax-type">EntityIdentifier</span>(for: <span class="syntax-type">SongEntity</span>.<span class="syntax-keyword">self</span>, identifier: track.id),
+              <span class="syntax-type">EntityIdentifier</span>(for: <span class="syntax-type">ArtistEntity</span>.<span class="syntax-keyword">self</span>, identifier: track.session.artistName),
+              <span class="syntax-type">EntityIdentifier</span>(for: <span class="syntax-type">PlaylistEntity</span>.<span class="syntax-keyword">self</span>, identifier: currentPlaylist.id),
+          ]
+          <span class="syntax-keyword">return</span> content
+      }
+  }
+
+  <span class="syntax-comment">// (c) AlarmKit</span>
+  <span class="syntax-keyword">import</span> AlarmKit
+
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">scheduleAlarm</span>(<span class="syntax-keyword">_</span> <span class="syntax-params">alarm</span>: <span class="syntax-type">Alarm</span>) <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> {
+      <span class="syntax-keyword">let</span> configuration <span class="syntax-operator">=</span> <span class="syntax-type">AlarmManager</span>.<span class="syntax-type">AlarmConfiguration</span>&lt;<span class="syntax-type">CosmoTunesAlarmMetadata</span>&gt;.alarm(
+          schedule: schedule,
+          attributes: attributes,
+          appEntityIdentifier: <span class="syntax-type">EntityIdentifier</span>(for: <span class="syntax-type">AlarmEntity</span>.<span class="syntax-keyword">self</span>, identifier: alarm.id),
+          stopIntent: <span class="syntax-type">DismissAlarmIntent</span>(),
+          secondaryIntent: <span class="syntax-type">SnoozeAlarmIntent</span>(),
+          sound: sound
+      )
+      <span class="syntax-comment">// Schedule alarm</span>
+  }</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+												<!-- summary -->
+						<li class="supplement summary margin-top-small" data-supplement-id="summary">
+							<section>
+								<ul class="no-bullet">
+																		<li>0:00 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=0" data-start-time="0" data-chapter-end-time="119" data-chapter-lenght="119" data-chapter-index="1">Introduction</a></li>
+										<li class="chapter-summary"><p>Advanced App Intents techniques to make your app's Siri and Apple Intelligence experience feel polished and personal. Agenda: shape the Siri conversation, improve content discovery, and leverage existing integrations, demoed with the CosmoTunes, UnicornChat, and CometCal sample apps.</p></li>																		<li>1:59 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=119" data-start-time="119" data-chapter-end-time="260" data-chapter-lenght="141" data-chapter-index="2">Customize how Siri responds</a></li>
+										<li class="chapter-summary"><p>Shape Siri's responses to match your app's voice: return an empty result to let Siri respond, or adopt ProvidesDialog and return an IntentDialog with full and supporting strings. Ask clarifying questions mid-intent with a dialog request (such as requesting an optional timer label).</p></li>																		<li>4:20 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=260" data-start-time="260" data-chapter-end-time="382" data-chapter-lenght="122" data-chapter-index="3">Visual responses</a></li>
+										<li class="chapter-summary"><p>Give Siri your app's look: an entity's DisplayRepresentation (title, subtitle, image) is used across responses, disambiguation, Spotlight, and Shortcuts, while a custom SwiftUI snippet view (ShowsSnippetView) styles specific actions. Customize only where it helps, and account for voice-only devices.</p></li>																		<li>6:22 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=382" data-start-time="382" data-chapter-end-time="586" data-chapter-lenght="204" data-chapter-index="4">Interaction donations</a></li>
+										<li class="chapter-summary"><p>System interactions are known automatically, but UI interactions aren't, so donate them via IntentDonationManager (using schema-conforming intents) so Apple Intelligence learns app preferences and stays aware of ongoing activities (such as Maps navigation or Clock stopwatches). Donate accurately; excessive donations are ignored.</p></li>																		<li>9:46 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=586" data-start-time="586" data-chapter-end-time="719" data-chapter-lenght="133" data-chapter-index="5">Confirmations and entity ownership</a></li>
+										<li class="chapter-summary"><p>Siri auto-confirms intents with meaningful side effects, especially on shared or public content. Conform shareable entities to the new OwnershipProvidingEntity protocol and keep the ownership state current so Siri confirms appropriately, using your display representations as the confirmation visuals.</p></li>																		<li>11:59 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=719" data-start-time="719" data-chapter-end-time="812" data-chapter-lenght="93" data-chapter-index="6">Semantic index with IndexedEntity</a></li>
+										<li class="chapter-summary"><p>Make local content discoverable: adopt IndexedEntity and index entities in Spotlight via indexAppEntities for meaning-based search. Keep the index fresh (add, update, delete), and support re-indexing with the new IndexedEntityQuery.</p></li>																		<li>13:32 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=812" data-start-time="812" data-chapter-end-time="927" data-chapter-lenght="115" data-chapter-index="7">Structured search with IntentValueQuery</a></li>
+										<li class="chapter-summary"><p>For content too large, server-side, or fast-changing to index, use IntentValueQuery: the system passes a structured search input and you can return multiple entity types. CosmoTunes maps an AudioSearch (query, unspecified, or URL criteria) to a UnionValue of songs and playlists.</p></li>																		<li>15:27 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=927" data-start-time="927" data-chapter-end-time="982" data-chapter-lenght="55" data-chapter-index="8">In-app search</a></li>
+										<li class="chapter-summary"><p>Adopt the system searchInApp schema (formerly system.search) so "Show me running playlists in CosmoTunes" re-runs Siri's search inside your own crafted search UI, regardless of which domains you adopt or whether you index entities.</p></li>																		<li>16:22 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=982" data-start-time="982" data-chapter-end-time="1251" data-chapter-lenght="269" data-chapter-index="9">Onscreen awareness</a></li>
+										<li class="chapter-summary"><p>Connect what's visible to entities so Siri resolves "play the third one." Start with NSUserActivity (single primary item) and View Entity annotations (appEntityIdentifier, one of many); scale up with collection annotations (forSelectionType:) and custom canvas annotations, all supported in UIKit and AppKit. Enable display-representation queries so Siri resolves on-screen entities fast.</p></li>																		<li>20:51 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=1251" data-start-time="1251" data-chapter-end-time="1410" data-chapter-lenght="159" data-chapter-index="10">Leverage existing integrations</a></li>
+										<li class="chapter-summary"><p>Attach entities to system integrations you already use: appEntityIdentifiers on UNMutableNotificationContent (reply to announced notifications), on Now Playing via MediaSessionRepresentable (for example "play the live version"), and appEntityIdentifier on AlarmKit's AlarmConfiguration ("snooze it"). Persistent entities only, no transient entities.</p></li>																		<li>23:30 - <a class="jump-to-time" href="/videos/play/wwdc2026/343/?time=1410" data-start-time="1410" data-chapter-end-time="1448" data-chapter-lenght="38" data-chapter-index="11">Next steps</a></li>
+										<li class="chapter-summary"><p>Start by customizing entity display representations, then index entities and keep the index current, add IntentValueQuery and in-app search, annotate views and existing integrations, and finally donate UI interactions. See the sample projects and "Code-along: Make your app available to Siri."</p></li>																</ul>
+							</section>
+						</li>
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC26" 
+		data-event-id="wwdc2026-343" 
+		data-session-id="343" 
+		data-video-name="Explore advanced App Intents features for Siri and Apple Intelligence" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?34212621148">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+	<developer-breadcrumbs>
+		<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+		<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2026/">WWDC26</a></li>		<li class="footer-breadcrumbs-item">Explore advanced App Intents features for Siri and Apple Intelligence</li>
+	</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?35212621148">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?35212621148"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?03042643159"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?18162640138"></script>
+	<script src="/videos/scripts/hls/hls.min.js?18162640138"></script>
+</body>
+</html>

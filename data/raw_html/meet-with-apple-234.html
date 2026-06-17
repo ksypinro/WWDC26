@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?34212621148" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?34212621148" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?34212621148" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?35212621148"></script>
+<script src="/assets/scripts/settings.js?35212621148"></script>
+<script src="/assets/scripts/language-locales.js?35212621148"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?35212621148"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?35212621148"></script>
+
+<script async src="/assets/scripts/retinate.js?35212621148"></script>
+<script src="/assets/scripts/global-logout.js?35212621148"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?02142641168"></script>
+
+
+
+<template id="account-menu-authenticated-template">
+  <div
+    class="account-menu-user-header"
+    role="banner"
+    aria-label="User information"
+    data-aria-label="userInformation"
+  >
+    <div
+      class="account-menu-avatar"
+      data-slot="initial"
+      aria-hidden="true"
+    ></div>
+    <div class="account-menu-user-info">
+      <div class="account-menu-user-name" data-slot="name"></div>
+      <div class="account-menu-user-email" data-slot="email"></div>
+    </div>
+  </div>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Account actions" data-aria-label="accountActions">
+    <a href="/account" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117.045 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.17045em; overflow: visible;">
+        <path fill="currentColor" d="M58.496 84.972C85.999 84.972 108.321 62.701 108.321 35.198C108.321 7.695 85.999-14.575 58.496-14.575C31.045-14.575 8.723 7.695 8.723 35.198C8.723 62.701 31.045 84.972 58.496 84.972ZM58.496 76.704C35.551 76.704 17.031 58.143 17.031 35.198C17.031 12.254 35.551-6.308 58.496-6.308C81.441-6.308 100.002 12.254 100.002 35.198C100.002 58.143 81.441 76.704 58.496 76.704ZM91.931 67.386L91.775 66.837C89.342 59.663 76.437 51.8 58.496 51.8C40.576 51.8 27.723 59.652 25.269 66.805L25.113 67.386C33.938 76.078 49.004 81.148 58.507 81.148C68.082 81.148 83.032 76.12 91.931 67.386ZM58.496 43.534C67.894 43.637 75.255 35.61 75.255 25.113C75.255 15.238 67.862 7.065 58.496 7.065C49.182 7.065 41.727 15.238 41.789 25.113C41.841 35.61 49.099 43.43 58.496 43.534Z"/>
+        </svg>
+      </span>
+      <span data-slot="accountOverview"><!-- Account --></span>
+    </a>
+    <a href="https://appstoreconnect.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114.927 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.14927em; overflow: visible;">
+        <defs>
+          <mask id="sf-app-badge-mask-0">
+            <rect x="-25" y="-25" width="164.927" height="120.459" fill="white"/>
+            <path d="M94.508 21.908C107.427 21.908 118.135 11.252 118.135-1.719C118.135-14.637 107.427-25.294 94.508-25.294C81.59-25.294 70.933-14.637 70.933-1.719C70.933 11.252 81.59 21.908 94.508 21.908Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-app-badge-mask-0)" d="M39.031 80.204L75.902 80.204C84.459 80.204 91.145 77.713 95.537 73.321C100.084 68.877 102.472 62.18 102.472 53.633L102.472 16.825C102.472 8.279 100.095 1.592 95.537-2.862C91.083-7.316 84.459-9.745 75.902-9.745L39.031-9.745C30.475-9.745 23.736-7.254 19.344-2.862C14.849 1.582 12.461 8.279 12.461 16.825L12.461 53.633C12.461 62.18 14.838 68.867 19.344 73.321C23.757 77.734 30.475 80.204 39.031 80.204ZM39.031 72.35C32.941 72.35 28.223 70.626 25.125 67.591C21.987 64.442 20.314 59.776 20.314 53.633L20.314 16.825C20.314 10.683 21.987 6.017 25.125 2.868C28.171-0.115 32.941-1.891 39.031-1.891L75.902-1.891C81.941-1.891 86.7-0.167 89.797 2.868C92.946 6.017 94.619 10.683 94.619 16.825L94.619 53.633C94.619 59.776 92.946 64.442 89.797 67.591C86.752 70.574 81.941 72.35 75.902 72.35Z"/>
+        <path fill="currentColor" d="M94.508 15.282C103.767 15.282 111.458 7.643 111.458-1.667C111.458-10.936 103.767-18.565 94.508-18.565C85.25-18.565 77.61-10.936 77.61-1.667C77.61 7.643 85.25 15.282 94.508 15.282Z"/>
+        </svg>
+      </span>
+      <span data-slot="appStoreConnect"><!-- App Store Connect --></span>
+    </a>
+    <a href="/account/resources/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.28282em; overflow: visible;">
+        <path fill="currentColor" d="M34.577 77.349L45.175 77.349C46.163 77.349 46.88 77.608 47.607 78.336L55.151 85.817C61.313 92.021 66.975 91.969 73.137 85.817L80.681 78.336C81.409 77.608 82.126 77.349 83.165 77.349L93.712 77.349C102.405 77.349 106.47 73.325 106.47 64.59L106.47 53.991C106.47 53.004 106.792 52.287 107.509 51.549L114.939 44.015C121.142 37.853 121.091 32.192 114.939 25.967L107.509 18.486C106.792 17.758 106.47 16.989 106.47 15.991L106.47 5.455C106.47-3.239 102.457-7.366 93.712-7.366L83.165-7.366C82.126-7.366 81.409-7.626 80.681-8.353L73.137-15.772C66.965-21.997 61.313-22.007 55.141-15.772L47.607-8.353C46.89-7.636 46.163-7.366 45.175-7.366L34.577-7.366C25.831-7.366 21.818-3.342 21.818 5.455L21.818 15.991C21.818 16.989 21.548 17.758 20.831 18.486L13.349 25.967C7.146 32.192 7.198 37.853 13.349 44.015L20.831 51.549C21.548 52.287 21.818 53.004 21.818 53.991L21.818 64.59C21.818 73.284 25.831 77.349 34.577 77.349ZM34.577 69.599C30.256 69.599 29.568 68.911 29.568 64.59L29.568 51.431C29.568 49.926 29.091 48.795 28.063 47.768L18.81 38.555C15.745 35.45 15.745 34.585 18.81 31.427L28.063 22.277C29.091 21.198 29.568 20.056 29.568 18.603L29.568 5.455C29.568 1.009 30.193 0.436 34.577 0.436L47.725 0.436C49.23 0.436 50.371 0.01 51.399-1.121L60.601-10.323C63.707-13.428 64.582-13.428 67.688-10.323L76.889-1.121C77.969 0.01 79.11 0.436 80.564 0.436L93.712 0.436C98.033 0.436 98.731 1.071 98.731 5.455L98.731 18.603C98.731 20.056 99.208 21.198 100.277 22.277L109.489 31.427C112.595 34.585 112.595 35.45 109.489 38.555L100.277 47.768C99.208 48.795 98.731 49.926 98.731 51.431L98.731 64.59C98.731 68.911 98.033 69.599 93.712 69.599L80.564 69.599C79.11 69.599 77.969 70.024 76.889 71.103L67.688 80.357C64.582 83.411 63.707 83.411 60.601 80.357L51.399 71.103C50.371 70.024 49.23 69.599 47.725 69.599Z"/>
+        <path fill="currentColor" d="M58.849 58.158C60.475 58.158 61.832 57.391 62.776 55.89L85.125 20.782C85.653 19.819 86.296 18.721 86.296 17.643C86.296 15.478 84.337 14.079 82.317 14.079C81.063 14.079 79.799 14.805 78.918 16.265L58.631 48.77L49.02 36.306C47.881 34.742 46.793 34.348 45.466 34.348C43.301 34.348 41.695 36.036 41.695 38.223C41.695 39.269 42.089 40.316 42.804 41.259L54.663 55.89C55.917 57.505 57.201 58.158 58.849 58.158Z"/>
+        </svg>
+      </span>
+      <span data-slot="certificatesIDsProfiles"
+        ><!-- Certificates, IDs & Profiles --></span
+      >
+    </a>
+    <a href="/events/view/my-events" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.046 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.07046em; overflow: visible;">
+        <path fill="currentColor" d="M27.572 87.552L79.423 87.552C89.479 87.552 94.586 82.415 94.586 72.234L94.586-1.796C94.586-12.028 89.51-17.113 79.423-17.113L64.916-17.113C63.29-17.113 62.15-15.963 62.15-14.171C62.15-9.111 58.679-5.566 53.523-5.566C48.327-5.566 44.793-9.111 44.793-14.171C44.793-15.963 43.705-17.113 42.027-17.113L27.572-17.113C17.495-17.113 12.461-12.028 12.461-1.796L12.461 72.234C12.461 82.415 17.516 87.552 27.572 87.552ZM28.007 79.699C22.924 79.699 20.314 76.944 20.314 72.11L20.314-1.671C20.314-6.547 22.924-9.26 28.007-9.26L41.902-9.26L37.353-12.068C38.234-3.494 44.566 2.08 53.523 2.08C62.439 2.08 68.813-3.494 69.693-12.068L65.093-9.26L79.04-9.26C84.071-9.26 86.691-6.547 86.691-1.671L86.691 72.11C86.691 76.944 84.071 79.699 79.04 79.699Z"/>
+        <path fill="currentColor" d="M35.043 19.226L72.065 19.226C73.786 19.226 75.061 17.91 75.061 16.179C75.061 14.5 73.786 13.225 72.065 13.225L35.043 13.225C33.271 13.225 31.986 14.5 31.986 16.179C31.986 17.91 33.271 19.226 35.043 19.226Z"/>
+        <path fill="currentColor" d="M35.043 36.582L52.571 36.582C54.302 36.582 55.587 35.245 55.587 33.587C55.587 31.866 54.302 30.54 52.571 30.54L35.043 30.54C33.271 30.54 31.986 31.866 31.986 33.587C31.986 35.245 33.271 36.582 35.043 36.582Z"/>
+        </svg>
+      </span>
+      <span data-slot="viewEvents"><!-- Events --></span>
+    </a>
+    <a href="https://feedbackassistant.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.507 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.32507em; overflow: visible;">
+        <path fill="currentColor" d="M42.493 88.831C44.907 88.831 46.565 87.566 49.465 84.946L66.353 69.961L97.694 69.961C112.219 69.961 120.056 61.896 120.056 47.599L120.056 10.188C120.056-4.109 112.219-12.174 97.694-12.174L34.823-12.174C20.298-12.174 12.461-4.13 12.461 10.188L12.461 47.599C12.461 61.917 20.298 69.961 34.823 69.961L37.126 69.961L37.126 82.645C37.126 86.427 39.064 88.831 42.493 88.831ZM44.492 79.91L44.492 65.776C44.492 63.103 43.497 62.108 40.824 62.108L34.844 62.108C24.95 62.108 20.314 57.099 20.314 47.578L20.314 10.209C20.314 0.729 24.95-4.269 34.844-4.269L97.673-4.269C107.524-4.269 112.202 0.729 112.202 10.209L112.202 47.578C112.202 57.099 107.524 62.108 97.673 62.108L66.034 62.108C63.349 62.108 61.95 62.512 60.104 64.43Z"/>
+        <path fill="currentColor" d="M66.232 37.704C68.595 37.704 69.943 36.398 69.994 33.827L70.709 8.082C70.709 5.615 68.792 3.739 66.181 3.739C63.558 3.739 61.693 5.563 61.745 8.03L62.419 33.827C62.47 36.346 63.808 37.704 66.232 37.704ZM66.232 53.574C69.053 53.574 71.511 51.365 71.511 48.503C71.511 45.641 69.105 43.432 66.232 43.432C63.401 43.432 60.995 45.693 60.995 48.503C60.995 51.313 63.453 53.574 66.232 53.574Z"/>
+        </svg>
+      </span>
+      <span data-slot="feedbackAssistant"><!-- Feedback Assistant --></span>
+    </a>
+    <a href="/forums/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.127 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.65127em; overflow: visible;">
+        <defs>
+          <mask id="sf-bubble-left-and-bubble-right-mask-0">
+            <rect x="-25" y="-25" width="215.127" height="120.459" fill="white"/>
+            <path d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-bubble-left-and-bubble-right-mask-0)" d="M34.823 61.571L37.126 61.571L37.126 74.317C37.126 78.036 39.064 80.451 42.493 80.451C44.907 80.451 46.565 79.176 49.465 76.556L66.353 61.571L97.694 61.571C112.219 61.571 120.056 53.506 120.056 39.209L120.056 1.86C120.056-12.448 112.219-20.502 97.694-20.502L34.823-20.502C20.298-20.502 12.461-12.521 12.461 1.86L12.461 39.209C12.461 53.579 20.298 61.571 34.823 61.571ZM34.844 53.717C24.95 53.717 20.314 48.719 20.314 39.188L20.314 1.881C20.314-7.651 24.95-12.659 34.844-12.659L97.673-12.659C107.524-12.659 112.202-7.651 112.202 1.881L112.202 39.188C112.202 48.719 107.524 53.717 97.673 53.717L66.034 53.717C63.349 53.717 61.95 54.122 60.104 56.05L44.492 71.52L44.492 57.385C44.492 54.712 43.497 53.717 40.824 53.717Z"/>
+        <path fill="currentColor" d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343ZM86.023 65.489C76.477 65.489 72.324 61.006 72.324 51.822L72.335 25.622C72.335 16.49 76.477 11.975 86.023 11.975L131.117 11.975C140.675 11.975 144.764 16.49 144.764 25.622L144.764 51.79C144.764 60.934 140.664 65.489 131.117 65.489L126.671 65.489C124.548 65.489 122.859 66.743 122.859 69.509L122.859 82.278L106.39 67.532C104.72 65.987 103.373 65.489 101.392 65.489Z"/>
+        </svg>
+      </span>
+      <span data-slot="forums"><!-- Forums --></span>
+    </a>
+  </nav>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Sign out" data-aria-label="signOut">
+    <a href="/logout/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.38282em; overflow: visible;">
+        <defs>
+          <mask id="sf-rectangle-portrait-and-arrow-right-mask-0">
+            <rect x="-25" y="-25" width="188.282" height="120.459" fill="white"/>
+            <path d="M58.186 48.243L120.556 48.243C127.658 48.243 133.497 42.353 133.497 35.198C133.497 28.043 127.658 22.154 120.556 22.154L58.186 22.154C51.083 22.154 45.193 28.043 45.193 35.198C45.193 42.353 51.083 48.243 58.186 48.243Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-rectangle-portrait-and-arrow-right-mask-0)" d="M32.893 87.552L74.164 87.552C87.266 87.552 94.586 80.285 94.586 67.12L94.586 3.318C94.586-9.794 87.266-17.113 74.164-17.113L32.893-17.113C19.791-17.113 12.461-9.794 12.461 3.318L12.461 67.12C12.461 80.285 19.791 87.552 32.893 87.552ZM32.882 79.699C24.847 79.699 20.314 75.156 20.314 67.12L20.314 3.308C20.314-4.717 24.847-9.26 32.882-9.26L74.175-9.26C82.2-9.26 86.691-4.717 86.691 3.308L86.691 67.12C86.691 75.156 82.2 79.699 74.175 79.699Z"/>
+        <path fill="currentColor" d="M54.363 35.198C54.363 37.271 56.103 39.073 58.186 39.073L107.808 39.073L120.98 38.494C122.783 38.39 124.275 37.001 124.275 35.198C124.275 33.396 122.783 32.007 120.98 31.903L107.808 31.323L58.186 31.323C56.103 31.323 54.363 33.126 54.363 35.198ZM102.999 18.645C102.999 19.578 103.393 20.614 104.159 21.329L112.206 28.858L118.971 35.198L112.206 41.528L104.159 49.057C103.393 49.772 102.999 50.756 102.999 51.689C102.999 53.74 104.439 55.284 106.46 55.284C107.485 55.284 108.252 54.849 109.019 54.082L124.515 38.027C125.489 37.053 125.821 36.183 125.821 35.198C125.821 34.214 125.489 33.344 124.515 32.37L109.019 16.304C108.252 15.537 107.485 15.102 106.46 15.102C104.439 15.102 102.999 16.584 102.999 18.645Z"/>
+        </svg>
+      </span>
+      <span data-slot="signOut"><!-- Sign out --></span>
+    </a>
+  </nav>
+</template>
+
+<link rel="stylesheet" href="/assets/includes/global-session-nav/session.css" type="text/css" />
+
+<script>
+  // Synchronously disables the account link before first paint so the user
+  // cannot navigate away before session.js registers its click listener.
+  (function () {
+    var accountLink = document.querySelector(".globalnav-link-account");
+
+    if (accountLink) {
+      var href = accountLink.getAttribute("href");
+
+      if (href) {
+        accountLink.dataset.pendingHref = href;
+        accountLink.removeAttribute("href");
+        accountLink.style.cursor = "default";
+      }
+    }
+  })();
+</script>
+
+<script type="module" src="/assets/includes/global-session-nav/session.js"></script>
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Hands-on experience with editing for Apple Immersive Video - Meet with Apple - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Hands-on experience with editing for Apple Immersive Video - Meet with Apple - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Join Clara and Ben from Main Course Films to discover how you can approach your editorial process when working with Apple Immersive...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/meet-with-apple/234/" />
+	<meta property="og:title" content="Hands-on experience with editing for Apple Immersive Video - Meet with Apple - Videos - Apple Developer" />
+	<meta property="og:description" content="Join Clara and Ben from Main Course Films to discover how you can approach your editorial process when working with Apple Immersive..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/234/1/d649f4d2-8f92-4c0f-a7e8-a9a8acb8a522/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/234/1/d649f4d2-8f92-4c0f-a7e8-a9a8acb8a522/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/10649/10649_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2025-12-09">
+	<meta itemprop="uploadDate" content="2025-12-09">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/meet-with-apple/234/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/meet-with-apple/234/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/meet-with-apple/234/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/meet-with-apple/234/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/meet-with-apple/234/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/meet-with-apple/234/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/meet-with-apple/234/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/meet-with-apple/234/" />
+
+</head>
+<body class="view-play"
+	>
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?34212621148" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?35212621148"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?34212621148" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;" data-aa-content-module="global-header">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?35212621148"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section class="padding-top-small">
+
+			<div class="section-content">
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/10649/10649_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/234/1/d649f4d2-8f92-4c0f-a7e8-a9a8acb8a522/cmaf.m3u8" data-id="meet-with-apple-234" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/10649/10649_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/10649/10649_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																				<ul class="tabs">
+						
+						<li class="tab"
+							data-supplement-id="details"
+							data-language-code="en"
+							data-video-id="meet-with-apple-234"
+													>
+							<a href="#">
+								<span class="smaller">
+									About
+								</span>
+							</a>
+						</li>
+						
+						
+												<li class="tab"
+							data-supplement-id="transcript"
+							data-language-code="en"
+							data-video-id="meet-with-apple-234"
+						>
+							<a href="#">
+								<span class="smaller">
+									Transcript
+								</span>
+							</a>
+						</li>
+						
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+																<h1>Hands-on experience with editing for Apple Immersive Video</h1>
+							</div>
+
+							<p>Join Clara and Ben from Main Course Films to discover how you can approach your editorial process when working with Apple Immersive Video. Learn about engaging with proxy workflows for efficient editing, as well as considerations in shot choice, sequencing, and sound design.<br />
+<br />
+This session was originally presented as part of the Meet with Apple activity “Create immersive media experiences for visionOS - Day 2.” Watch the full video for more insights and related sessions.</p>
+
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+								
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/234/1/d649f4d2-8f92-4c0f-a7e8-a9a8acb8a522/downloads/meet-with-apple-234_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/234/1/d649f4d2-8f92-4c0f-a7e8-a9a8acb8a522/downloads/meet-with-apple-234_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>Meet with Apple</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/meet-with-apple/209">Create immersive media experiences for visionOS - Day 1</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/meet-with-apple/210">Create immersive media experiences for visionOS - Day 2</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/meet-with-apple/234/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="6.0">Hello, my name is Justin Beach, and I'm an editor working </span></span><span class="sentence"><span data-start="9.0">here at Apple in the immersive media format.</p><p></span></span><span class="sentence"><span data-start="15.0">Let's see if we get the thing here. There we go. </span></span><span class="sentence"><span data-start="18.0">I started working in this format about three years ago. And in this intro, </span></span><span class="sentence"><span data-start="22.0">I'm going to share a few of the key differences that I've </span></span><span class="sentence"><span data-start="25.0">learned coming from the more traditional post-production. </span></span><span class="sentence"><span data-start="28.0">Now, an experienced editor is going to find that many of their tools </span></span><span class="sentence"><span data-start="32.0">and techniques are still applicable. </span></span><span class="sentence"><span data-start="35.0">However, there are a few key areas that are worth a little extra attention </span></span><span class="sentence"><span data-start="39.0">to make the best possible experience for our audience.</p><p></span></span><span class="sentence"><span data-start="44.0">So the first area, the first pointer that you want to consider is the idea </span></span><span class="sentence"><span data-start="49.0">of audience gaze.</p><p></span></span><span class="sentence"><span data-start="51.0">When we edit immersive video, </span></span><span class="sentence"><span data-start="53.0">we need to be aware of where our audience is most likely going </span></span><span class="sentence"><span data-start="57.0">to be looking within our full 180 degree frame.</p><p></span></span><span class="sentence"><span data-start="61.0">This concept of audience gaze is a </span></span><span class="sentence"><span data-start="64.0">critical part of creating a smooth and invisible cut, </span></span><span class="sentence"><span data-start="68.0">which is something that we all want to do. </span></span><span class="sentence"><span data-start="70.0">In this example, we have two shots that we want to cut between. Shot A, </span></span><span class="sentence"><span data-start="75.0">we've just had a baby elephant cross the foreground from right to left. </span></span><span class="sentence"><span data-start="80.0">Given how cute this little baby elephant is, there's a pretty </span></span><span class="sentence"><span data-start="82.0">safe chance that our audience is going </span></span><span class="sentence"><span data-start="84.0">to be looking in this general corner of the screen. </span></span><span class="sentence"><span data-start="88.0">But when we cut to shot B, we see that we have actually placed </span></span><span class="sentence"><span data-start="91.0">our audience's gaze directly into this empty patch of dirt. </span></span><span class="sentence"><span data-start="96.0">This can disorient the viewer, </span></span><span class="sentence"><span data-start="98.0">making the cut feel abrupt </span></span><span class="sentence"><span data-start="100.0">and may even cause them to miss an important moment that you </span></span><span class="sentence"><span data-start="103.0">wanted them to see.</p><p></span></span><span class="sentence"><span data-start="106.0">Now, if we change shot B to this shot of our main character, Benjamin, </span></span><span class="sentence"><span data-start="110.0">we see that we've actually placed the audience's gaze directly </span></span><span class="sentence"><span data-start="113.0">in the correct position for the incoming shot. </span></span><span class="sentence"><span data-start="117.0">This means that the audience does not need to spend time </span></span><span class="sentence"><span data-start="119.0">searching for the subject of your shot, and this reduces friction </span></span><span class="sentence"><span data-start="123.0">and makes a smoother cut.</p><p></span></span><span class="sentence"><span data-start="127.0">Going along with audience gaze is the concept of audience curiosity. </span></span><span class="sentence"><span data-start="132.0">One of the joys of this format for the viewer is having the ability </span></span><span class="sentence"><span data-start="135.0">to fully explore the 180-degree frame. </span></span><span class="sentence"><span data-start="139.0">But this exploration takes time, and as editors, </span></span><span class="sentence"><span data-start="142.0">we need to account for that in the pacing of our cuts. </span></span><span class="sentence"><span data-start="146.0">This shot of hot air balloons in Turkey is rich </span></span><span class="sentence"><span data-start="149.0">with great visual details worth exploring.</p><p></span></span><span class="sentence"><span data-start="152.0">The viewer will immediately be drawn to the fire of the inflating balloon. </span></span><span class="sentence"><span data-start="157.0">Perhaps spatial audio can be used to pull the viewer's eye to that spot.</p><p></span></span><span class="sentence"><span data-start="162.0">From there, they may notice a man being dragged across the ground </span></span><span class="sentence"><span data-start="165.0">by a rope that's tied to the top of the balloon.</p><p></span></span><span class="sentence"><span data-start="169.0">Moments later, they will look up to the sky and be captivated </span></span><span class="sentence"><span data-start="172.0">by the amount of flights that are happening in one area.</p><p></span></span><span class="sentence"><span data-start="176.0">And finally, as our hero balloon inflates and rises, </span></span><span class="sentence"><span data-start="180.0">the viewer's gaze will be drawn up, </span></span><span class="sentence"><span data-start="182.0">giving them a surprise as another balloon passes within a few feet. </span></span><span class="sentence"><span data-start="187.0">Cutting away before the audience has time to explore all </span></span><span class="sentence"><span data-start="190.0">of these major landmarks will leave them feeling slightly cheated, </span></span><span class="sentence"><span data-start="194.0">and it will create an overall worse experience.</p><p></span></span><span class="sentence"><span data-start="199.0">The third area of consideration is the concept of cutting with depth.</p><p></span></span><span class="sentence"><span data-start="204.0">Because we are working with 3D footage, the audience's eyes </span></span><span class="sentence"><span data-start="207.0">must physically converge on subjects in our shots, </span></span><span class="sentence"><span data-start="210.0">just like they do in real life. </span></span><span class="sentence"><span data-start="213.0">Subjects that are far away, like the one in shot A, will cause </span></span><span class="sentence"><span data-start="216.0">the audience's eyes to spread apart. </span></span><span class="sentence"><span data-start="219.0">Subjects that are close, like the one in shot B, </span></span><span class="sentence"><span data-start="222.0">will cause their eyes to move together. </span></span><span class="sentence"><span data-start="226.0">Cutting between these two shots will require an enormous shift </span></span><span class="sentence"><span data-start="230.0">in the viewer's gaze. </span></span><span class="sentence"><span data-start="232.0">This pulling effect of the eyes can be uncomfortable for the audience, </span></span><span class="sentence"><span data-start="236.0">and it's something that should be given close consideration. </span></span><span class="sentence"><span data-start="240.0">Now, there is a better option.</p><p></span></span><span class="sentence"><span data-start="243.0">Putting an intermediate shot </span></span><span class="sentence"><span data-start="245.0">in between the wide shot </span></span><span class="sentence"><span data-start="247.0">and the close up will slowly move the convergence point closer. </span></span><span class="sentence"><span data-start="252.0">That's just one technique that can be used to get around this point. </span></span><span class="sentence"><span data-start="256.0">And the final area of consideration that I want to share with you is dealing </span></span><span class="sentence"><span data-start="260.0">with </span></span><span class="sentence"><span data-start="261.0">compounding motion. </span></span><span class="sentence"><span data-start="263.0">Now, as you've probably heard many times in this presentation, </span></span><span class="sentence"><span data-start="266.0">moving shots always need special consideration </span></span><span class="sentence"><span data-start="269.0">to ensure that we are not making our audience feel any motion sickness. </span></span><span class="sentence"><span data-start="273.0">But the effect of multiple moving shots within an edit must also be considered.</p><p></span></span><span class="sentence"><span data-start="280.0">In this example, we have placed a static shot. </span></span><span class="sentence"><span data-start="283.0">It's a very simple example, but we've placed a static shot </span></span><span class="sentence"><span data-start="285.0">in between two moving shots. </span></span><span class="sentence"><span data-start="288.0">This allows the audience to ground themselves </span></span><span class="sentence"><span data-start="290.0">and reset the perceived motion that they may be feeling.</p><p></span></span><span class="sentence"><span data-start="295.0">If you are editing a piece that has a lot of moving shots, it is worth </span></span><span class="sentence"><span data-start="298.0">considering the placement of a few static shots </span></span><span class="sentence"><span data-start="301.0">to help reduce this compounding motion comfort.</p><p></span></span><span class="sentence"><span data-start="305.0">So with that in mind, I'm going to hand it over to Ben and Clara </span></span><span class="sentence"><span data-start="308.0">from Main Course Films, who are going to give a more practical demonstration. </span></span><span class="sentence"><span data-start="312.0">Thank you.</p><p></span></span><span class="sentence"><span data-start="320.0">Hi, I'm Clara Chong. I'm a director, </span></span><span class="sentence"><span data-start="323.0">writer and editor at Main Course Films </span></span><span class="sentence"><span data-start="326.0">and I edited both the two real world projects that we'll be showing </span></span><span class="sentence"><span data-start="329.0">you today. I'm Ben Allen, a producer, </span></span><span class="sentence"><span data-start="332.0">cinematographer and colourist at Main Course Films </span></span><span class="sentence"><span data-start="335.0">and I set up the post workflow for both projects </span></span><span class="sentence"><span data-start="337.0">and took them through the Apple Immersive </span></span><span class="sentence"><span data-start="339.0">and Spatial Audio finishing processes. </span></span><span class="sentence"><span data-start="343.0">So, </span></span><span class="sentence"><span data-start="345.0">we're excited to share with you our editorial workflows and techniques </span></span><span class="sentence"><span data-start="348.0">for Apple Immersive Video. </span></span><span class="sentence"><span data-start="351.0">Including the project setup in DaVinci Resolve Studio. </span></span><span class="sentence"><span data-start="354.0">Our edit processes where the technical workflow works together </span></span><span class="sentence"><span data-start="359.0">with a creative approach. </span></span><span class="sentence"><span data-start="362.0">How we conform the edit and get it ready for picture and sound finishing. </span></span><span class="sentence"><span data-start="367.0">How we extend our workflows for original music and foley sound design. </span></span><span class="sentence"><span data-start="372.0">These workflows have provided us with a smooth </span></span><span class="sentence"><span data-start="375.0">and efficient post-production process </span></span><span class="sentence"><span data-start="377.0">and a lot of creative freedom in our Apple immersive projects.</p><p></span></span><span class="sentence"><span data-start="382.0">So our immersive journey began actually almost a decade ago </span></span><span class="sentence"><span data-start="387.0">on a project that was a drama action adventure family film </span></span><span class="sentence"><span data-start="391.0">for Sydney's iconic Taronga Zoo. </span></span><span class="sentence"><span data-start="394.0">The deep dive we did into resolution, motion, </span></span><span class="sentence"><span data-start="397.0">peripheral vision and perceptual scale actually gave us a huge head start </span></span><span class="sentence"><span data-start="401.0">in our journey on Apple Immersive. </span></span><span class="sentence"><span data-start="404.0">So editing in traditional cinema is such a powerful tool </span></span><span class="sentence"><span data-start="408.0">because it allows the viewer to see each moment from the best angle. </span></span><span class="sentence"><span data-start="412.0">But it also allows filmmakers to craft the experience </span></span><span class="sentence"><span data-start="416.0">with the best performances moment by moment and often from different takes. </span></span><span class="sentence"><span data-start="421.0">But it also allows for the expanding </span></span><span class="sentence"><span data-start="423.0">and contracting of time for both dramatic effect and for smooth narrative flow. </span></span><span class="sentence"><span data-start="428.0">Editing in Apple Immersive benefits even more from these techniques and </span></span><span class="sentence"><span data-start="434.0">the techniques of traditional filmmaking along with techniques from VR </span></span><span class="sentence"><span data-start="439.0">and from real life.</p><p></span></span><span class="sentence"><span data-start="441.0">So editing is what the viewer allows </span></span><span class="sentence"><span data-start="443.0">to fully experience what we've dubbed the three P's of immersive inaction. </span></span><span class="sentence"><span data-start="448.0">So proximity, how close things feel, positioning, </span></span><span class="sentence"><span data-start="451.0">where they're placed and perceptual salience, what draws attention.</p><p></span></span><span class="sentence"><span data-start="457.0">So the three P's of Apple Immersive impact on how viewers think </span></span><span class="sentence"><span data-start="460.0">and feel in ways that make the Apple Immersive storytelling </span></span><span class="sentence"><span data-start="463.0">a very different kind of journey.</p><p></span></span><span class="sentence"><span data-start="467.0">One thing that we've found is that planning, </span></span><span class="sentence"><span data-start="469.0">and this has been a recurring theme over these couple of days, planning is key, </span></span><span class="sentence"><span data-start="474.0">even more so than it is in traditional formats. </span></span><span class="sentence"><span data-start="477.0">And what we've learned across each of our Apple Immersive </span></span><span class="sentence"><span data-start="480.0">projects so far is that proper planning </span></span><span class="sentence"><span data-start="482.0">before the shoot is really the first step in maximizing the success </span></span><span class="sentence"><span data-start="487.0">of your immersive edit.</p><p></span></span><span class="sentence"><span data-start="489.0">So Apple Immersive is both a technical </span></span><span class="sentence"><span data-start="491.0">and a perceptual shift where the focus moves from what the camera captures </span></span><span class="sentence"><span data-start="495.0">to what the viewer perceives, both biologically and emotionally. </span></span><span class="sentence"><span data-start="500.0">And this represents a foundational shift in traditional cinematic language. </span></span><span class="sentence"><span data-start="505.0">For the edit, this means that Apple Immersive not only builds </span></span><span class="sentence"><span data-start="508.0">on the foundations of, say, stereoscopic and large format traditions, </span></span><span class="sentence"><span data-start="513.0">with many of the same rules and principles applying, </span></span><span class="sentence"><span data-start="516.0">there's also a point where those similarities end </span></span><span class="sentence"><span data-start="519.0">and a new creative language begins.</p><p></span></span><span class="sentence"><span data-start="522.0">So Apple Immersive calls for heightened awareness </span></span><span class="sentence"><span data-start="525.0">of the audience's physiological limits and needs. And </span></span><span class="sentence"><span data-start="528.0">so the challenge isn't just to adapt old rules, </span></span><span class="sentence"><span data-start="531.0">but to begin the process of a new way of thinking about editing. </span></span><span class="sentence"><span data-start="536.0">Choosing subjects, stories </span></span><span class="sentence"><span data-start="538.0">and locations that are well suited </span></span><span class="sentence"><span data-start="540.0">to immersive storytelling is something that we've found makes </span></span><span class="sentence"><span data-start="543.0">a huge difference to everything that follows. </span></span><span class="sentence"><span data-start="546.0">So the wide range of work that’s been released today in Apple Immersive </span></span><span class="sentence"><span data-start="550.0">has been spectacular and exciting. </span></span><span class="sentence"><span data-start="552.0">But what we've uncovered is also the fact that this format excels </span></span><span class="sentence"><span data-start="556.0">in the simplicity of intimacy and authenticity. </span></span><span class="sentence"><span data-start="560.0">And it's these aspects that we wanted to explore further.</p><p></span></span><span class="sentence"><span data-start="564.0">So through two very different projects, a drama and a documentary, </span></span><span class="sentence"><span data-start="568.0">we'll show you how we set up and maintain a smooth editorial workflow </span></span><span class="sentence"><span data-start="573.0">and process, and we'll show you that live </span></span><span class="sentence"><span data-start="576.0">in the DaVinci Resolve Studio timeline, </span></span><span class="sentence"><span data-start="578.0">and also explore how some of the principles relate </span></span><span class="sentence"><span data-start="581.0">to real-world editing decisions. </span></span><span class="sentence"><span data-start="584.0">So our first project is the documentary, The Fine Dining Bakery, </span></span><span class="sentence"><span data-start="588.0">about the inventor of what's known as the most Instagrammed cake in the world, </span></span><span class="sentence"><span data-start="592.0">master patissier Christopher Tay. </span></span><span class="sentence"><span data-start="595.0">And our focus here was authenticity and real spaces </span></span><span class="sentence"><span data-start="598.0">and using Apple Immersive to amplify truth and engagement.</p><p></span></span><span class="sentence"><span data-start="603.0">Our second project is the drama, The Dobos Connection, </span></span><span class="sentence"><span data-start="606.0">about the quiet moments that change everything, </span></span><span class="sentence"><span data-start="608.0">starring Lauren Clare and Thomas Arcoy, </span></span><span class="sentence"><span data-start="611.0">and produced in collaboration with FX Guide </span></span><span class="sentence"><span data-start="614.0">and the University of Sydney's Motor Slab. Our focus was how </span></span><span class="sentence"><span data-start="618.0">the viewer perceives the sense of presence and emotion, </span></span><span class="sentence"><span data-start="622.0">and we wanted to plan sequences of shots to create cut points </span></span><span class="sentence"><span data-start="626.0">and editorial options so that we could maximise the authenticity of performance </span></span><span class="sentence"><span data-start="630.0">and the emotional intimacy through the power of editing.</p><p></span></span><span class="sentence"><span data-start="635.0">So both projects were shot entirely </span></span><span class="sentence"><span data-start="637.0">on the Blackmagic URSA Cine Immersive Camera and edited </span></span><span class="sentence"><span data-start="640.0">and finished in DaVinci Resolve Studio using the full Apple Immersive </span></span><span class="sentence"><span data-start="644.0">and Spatial Audio workflow.</p><p></span></span><span class="sentence"><span data-start="647.0">We designed these two projects from the ground up to take advantage </span></span><span class="sentence"><span data-start="651.0">of the format, but also equally to push its boundaries. </span></span><span class="sentence"><span data-start="655.0">So we used the learnings from the documentary to then inform the approach </span></span><span class="sentence"><span data-start="658.0">to the more complex drama project. </span></span><span class="sentence"><span data-start="661.0">So let's now switch to the live feed from DaVinci Resolve.</p><p></span></span><span class="sentence"><span data-start="673.0">Okay, so first we'll look at Project Setup. </span></span><span class="sentence"><span data-start="675.0">So you can see that in the Project Master settings, </span></span><span class="sentence"><span data-start="678.0">once Enable Apple Immersive Workflow has been selected, there are two </span></span><span class="sentence"><span data-start="682.0">resolution presets, the full camera resolution and a 50% option.</p><p></span></span><span class="sentence"><span data-start="688.0">So the half res option can be a very effective working resolution. </span></span><span class="sentence"><span data-start="692.0">It dramatically reduces the processing workload for editing </span></span><span class="sentence"><span data-start="696.0">and also the render times for previews. </span></span><span class="sentence"><span data-start="699.0">And of course, Resolve makes it incredibly easy to switch back </span></span><span class="sentence"><span data-start="702.0">to full resolution for the final renders. </span></span><span class="sentence"><span data-start="705.0">It's also worth noting while we're here that the 90 frames </span></span><span class="sentence"><span data-start="708.0">per second requirement is an important part </span></span><span class="sentence"><span data-start="712.0">of creating a comfortable viewing experience in the Vision Pro. </span></span><span class="sentence"><span data-start="716.0">And it's not just a technical or aesthetic choice like it is </span></span><span class="sentence"><span data-start="720.0">in many other formats.</p><p></span></span><span class="sentence"><span data-start="722.0">So the B-Raw immersive footage comes </span></span><span class="sentence"><span data-start="724.0">into DaVinci Resolve Studio pretty much just like any other 2D </span></span><span class="sentence"><span data-start="728.0">standard format footage. </span></span><span class="sentence"><span data-start="730.0">So the stereoscopic synchronization </span></span><span class="sentence"><span data-start="732.0">and alignment all happens with the camera with the factory settings </span></span><span class="sentence"><span data-start="736.0">and is built into each B-Raw file along </span></span><span class="sentence"><span data-start="739.0">with the ILPD projection mapping metadata.</p><p></span></span><span class="sentence"><span data-start="743.0">As you can see here in the Fine Dining Bakery timeline, </span></span><span class="sentence"><span data-start="746.0">we're using the B-Raw immersive files straight from the camera. </span></span><span class="sentence"><span data-start="749.0">And you can see they're playing and skimming smoothly </span></span><span class="sentence"><span data-start="752.0">in the timeline despite the massive resolution, the two 3D streams, </span></span><span class="sentence"><span data-start="757.0">and 90 frames per second.</p><p></span></span><span class="sentence"><span data-start="760.0">So we can switch to the special lat-long and viewport viewing modes. </span></span><span class="sentence"><span data-start="766.0">Let's grab those. So it's a lat-long.</p><p></span></span><span class="sentence"><span data-start="772.0">And these are very helpful in working with and assessing the Apple </span></span><span class="sentence"><span data-start="775.0">immersive footage while working on a traditional 2D monitor.</p><p></span></span><span class="sentence"><span data-start="781.0">Which also begs the question then, why do we even need a proxy workflow if it's </span></span><span class="sentence"><span data-start="785.0">so easy to work with the B-RAW footage? </span></span><span class="sentence"><span data-start="788.0">Well, if you have enough fast storage, very fast storage and lots of it, </span></span><span class="sentence"><span data-start="791.0">you might actually choose to do all of your editing natively </span></span><span class="sentence"><span data-start="794.0">in B-RAW at full quality. </span></span><span class="sentence"><span data-start="796.0">And if you're in a position to do that, absolutely, enjoy.</p><p></span></span><span class="sentence"><span data-start="802.0">But for the way I edit, sort of flexibility and mobility are a priority. </span></span><span class="sentence"><span data-start="807.0">Because I'm juggling directing and writing duties, being able to edit whenever </span></span><span class="sentence"><span data-start="810.0">or wherever I can or choose to is very important to me. </span></span><span class="sentence"><span data-start="814.0">So this of course works better without external hard drives. </span></span><span class="sentence"><span data-start="819.0">So let's talk about proxy workflows. </span></span><span class="sentence"><span data-start="821.0">Our 10-minute drama, for example, </span></span><span class="sentence"><span data-start="824.0">generated well over 11 terabytes of data from a single-camera two-day shoot. </span></span><span class="sentence"><span data-start="829.0">So switching to a proxy workflow made it possible for Clara to edit entirely </span></span><span class="sentence"><span data-start="834.0">on her MacBook Pro with no external storage.</p><p></span></span><span class="sentence"><span data-start="838.0">So with some experimentation, </span></span><span class="sentence"><span data-start="839.0">we settled on proxy settings of half res </span></span><span class="sentence"><span data-start="842.0">and the pro res proxy codec that provide a balance between the quality </span></span><span class="sentence"><span data-start="846.0">and the file size that we're comfortable with. Sort of detailed </span></span><span class="sentence"><span data-start="849.0">enough to judge micro expressions, but also still reducing </span></span><span class="sentence"><span data-start="852.0">the file sizes by around 90%.</p><p></span></span><span class="sentence"><span data-start="856.0">So we've already prepared most of the proxies for this project, but wanted </span></span><span class="sentence"><span data-start="860.0">to show you a clip actually generating the proxy file so you can get a sense </span></span><span class="sentence"><span data-start="864.0">of how easily and quickly that happens.</p><p></span></span><span class="sentence"><span data-start="869.0">So that's a full camera original proxy file generating there </span></span><span class="sentence"><span data-start="873.0">in a matter of seconds. </span></span><span class="sentence"><span data-start="874.0">And that's it.</p><p></span></span><span class="sentence"><span data-start="877.0">So now that we have all of our proxies generated, </span></span><span class="sentence"><span data-start="880.0">we can show you how that's working by switching the proxy </span></span><span class="sentence"><span data-start="882.0">mode to disable all proxies. </span></span><span class="sentence"><span data-start="885.0">So we're only looking at the BRAW files.</p><p></span></span><span class="sentence"><span data-start="890.0">And then Ben will rename that media folder </span></span><span class="sentence"><span data-start="892.0">to disconnect the original source media. </span></span><span class="sentence"><span data-start="895.0">And this will have the same effect </span></span><span class="sentence"><span data-start="898.0">Oh, you will? I will. </span></span><span class="sentence"><span data-start="899.0">I'm almost there.</p><p></span></span><span class="sentence"><span data-start="902.0">So this has the same effect as if we had that media on a shared network storage </span></span><span class="sentence"><span data-start="907.0">or an external drive and then disconnected it from the edit machine. </span></span><span class="sentence"><span data-start="910.0">Every editor's nightmare, everything's offline.</p><p></span></span><span class="sentence"><span data-start="914.0">But if we switch the project back to prefer proxies, </span></span><span class="sentence"><span data-start="918.0">suddenly everything's back in its proxy form and Clara can continue editing.</p><p></span></span><span class="sentence"><span data-start="924.0">The really critical thing about letting Resolve use its automated </span></span><span class="sentence"><span data-start="928.0">proxy generation is that these clips actually still </span></span><span class="sentence"><span data-start="932.0">function as Apple Immersive. </span></span><span class="sentence"><span data-start="933.0">So if we look at the LatLong </span></span><span class="sentence"><span data-start="937.0">and viewport modes, these function exactly the same way that they did </span></span><span class="sentence"><span data-start="941.0">with the B-Raw originals.</p><p></span></span><span class="sentence"><span data-start="944.0">So for my edit process, I find it very effective to edit in these two views, </span></span><span class="sentence"><span data-start="948.0">but also to use the viewer's zoom control to zoom in </span></span><span class="sentence"><span data-start="951.0">and out to see the fine detail of the big picture. </span></span><span class="sentence"><span data-start="955.0">And I actually found the edit process on both the documentary </span></span><span class="sentence"><span data-start="958.0">and the drama to be very different. The documentary was structured </span></span><span class="sentence"><span data-start="962.0">in a way that was more with a geometric focus, while the drama was focused </span></span><span class="sentence"><span data-start="966.0">on narrative with emotion and subtle nuance.</p><p></span></span><span class="sentence"><span data-start="971.0">In Apple Immersive, where the viewer is looking at the end </span></span><span class="sentence"><span data-start="974.0">of one shot is where they will almost certainly be looking at the beginning </span></span><span class="sentence"><span data-start="978.0">of the next shot. So if we take this example, </span></span><span class="sentence"><span data-start="980.0">Chris here is in this position at the end of this shot, </span></span><span class="sentence"><span data-start="984.0">and if we look at the first frame of the next shot, that flows </span></span><span class="sentence"><span data-start="987.0">seamlessly through between those two shots. </span></span><span class="sentence"><span data-start="989.0">Now, that certainly isn't a requirement of the format, </span></span><span class="sentence"><span data-start="993.0">but it's a great way of creating a smooth visual flow, </span></span><span class="sentence"><span data-start="996.0">and it also means that the viewer needs dramatically less time </span></span><span class="sentence"><span data-start="1000.0">to reorient themselves after each cut point.</p><p></span></span><span class="sentence"><span data-start="1004.0">So previewing edits in the Apple Vision Pro as work-in-progress renders, </span></span><span class="sentence"><span data-start="1009.0">as you've heard, is an essential part of the edit process. </span></span><span class="sentence"><span data-start="1013.0">So we do regular work-in-progress renders </span></span><span class="sentence"><span data-start="1015.0">into the .arvu format that plays directly into the Apple Vision Pro, </span></span><span class="sentence"><span data-start="1019.0">and this proxy workflow also maintains the critical Apple immersive metadata, </span></span><span class="sentence"><span data-start="1024.0">including the ILPD for accurate projection mapping. </span></span><span class="sentence"><span data-start="1027.0">So even though you can stream directly from the Resolve </span></span><span class="sentence"><span data-start="1030.0">timeline to the Apple Vision Pro, I've personally found it more effective </span></span><span class="sentence"><span data-start="1033.0">to work primarily on the 2D screen </span></span><span class="sentence"><span data-start="1035.0">and do regular renders to play in the Apple Vision Pro.</p><p></span></span><span class="sentence"><span data-start="1040.0">So this allows me to work very closely to my normal edit process </span></span><span class="sentence"><span data-start="1044.0">and critically to see the timeline and all the controls as I work.</p><p></span></span><span class="sentence"><span data-start="1051.0">So preparing to render the AIVU files for review in the Vision Pro is as easy </span></span><span class="sentence"><span data-start="1056.0">as using any other render preset in the DaVinci Resolve Studio. </span></span><span class="sentence"><span data-start="1060.0">You select the Vision Pro preview preset, </span></span><span class="sentence"><span data-start="1065.0">and this applies all of the special requirements to create an AIVU package </span></span><span class="sentence"><span data-start="1068.0">which will play correctly in the Apple Vision Pro.</p><p></span></span><span class="sentence"><span data-start="1073.0">So throughout the editing process, I found these renders invaluable, </span></span><span class="sentence"><span data-start="1076.0">and as a result, probably did far more of these work in progress </span></span><span class="sentence"><span data-start="1079.0">renders than I would ordinarily do for a similar project </span></span><span class="sentence"><span data-start="1082.0">in a traditional format.</p><p></span></span><span class="sentence"><span data-start="1084.0">For example, because of the complexity and precision of the drama project, </span></span><span class="sentence"><span data-start="1089.0">I ended up rendering over 70 work in progress ARVU files. </span></span><span class="sentence"><span data-start="1094.0">Which I think is a record for you. It is definitely a record for me. </span></span><span class="sentence"><span data-start="1098.0">And so because of this, I think it's really important to keep </span></span><span class="sentence"><span data-start="1101.0">these renders really well organised and named.</p><p></span></span><span class="sentence"><span data-start="1106.0">And we're big fans of incremental version numbers, </span></span><span class="sentence"><span data-start="1109.0">and you can see that Ben's setting up all the file name with the timeline name, </span></span><span class="sentence"><span data-start="1113.0">including the version number, by using the percentage timeline tool, </span></span><span class="sentence"><span data-start="1118.0">and then adding incrementing sub-numbers for each render </span></span><span class="sentence"><span data-start="1121.0">output from that timeline version.</p><p></span></span><span class="sentence"><span data-start="1126.0">I think one thing that really surprised me about editing </span></span><span class="sentence"><span data-start="1129.0">for Apple Immersive is that it's a lot harder to make certain judgement calls </span></span><span class="sentence"><span data-start="1132.0">in the edit because you can become too familiar with the seconds of shots </span></span><span class="sentence"><span data-start="1136.0">and then not get surprised by the changes in perspective. </span></span><span class="sentence"><span data-start="1140.0">I think you can't unknow what you know and you can't undo the effect it has </span></span><span class="sentence"><span data-start="1144.0">on your instinctive autonomous gaze </span></span><span class="sentence"><span data-start="1147.0">and this for me was really different from traditional editing. </span></span><span class="sentence"><span data-start="1151.0">So while you start to gauge what will and won't work in the Apple Vision Pro, </span></span><span class="sentence"><span data-start="1155.0">it's really helpful to get feedback, actually, not just </span></span><span class="sentence"><span data-start="1158.0">helpful, essential for me to get feedback from someone </span></span><span class="sentence"><span data-start="1161.0">who hasn't watched the edit on the 2D screen and therefore </span></span><span class="sentence"><span data-start="1163.0">doesn't know what perspective is coming next. </span></span><span class="sentence"><span data-start="1166.0">So for example, we discovered through one of our regular work </span></span><span class="sentence"><span data-start="1169.0">in progress renders on our documentary, version 3.6 of the Fine Dining Bakery, </span></span><span class="sentence"><span data-start="1175.0">which we have open here in the timeline, that Clara had cut together a sequence </span></span><span class="sentence"><span data-start="1179.0">of shots that </span></span><span class="sentence"><span data-start="1180.0">inadvertently created a strong sense of spatial confusion.</p><p></span></span><span class="sentence"><span data-start="1185.0">The perspective, order </span></span><span class="sentence"><span data-start="1187.0">and duration of shots can dramatically alter their effect on the viewer's </span></span><span class="sentence"><span data-start="1190.0">mental model of the world. So you can see from this example that this sequence </span></span><span class="sentence"><span data-start="1194.0">of shots would ordinarily play perfectly fine in a normal format </span></span><span class="sentence"><span data-start="1199.0">and looks totally normal in this two-dimensional screen.</p><p></span></span><span class="sentence"><span data-start="1204.0">But when Ben checked the ARVU file of this version, </span></span><span class="sentence"><span data-start="1207.0">he was instantly spatially confused by the sequence of shots </span></span><span class="sentence"><span data-start="1210.0">which break down his mental model of the space. </span></span><span class="sentence"><span data-start="1213.0">Now this happened even though I was familiar </span></span><span class="sentence"><span data-start="1216.0">with both the footage and the location. </span></span><span class="sentence"><span data-start="1218.0">And in fact, I was the actual person standing behind the camera for every one </span></span><span class="sentence"><span data-start="1222.0">of these shots. And yet the sense </span></span><span class="sentence"><span data-start="1224.0">of spatial confusion that I felt was profound.</p><p></span></span><span class="sentence"><span data-start="1228.0">So when we analyze this effect, what we discovered is the first </span></span><span class="sentence"><span data-start="1232.0">shot faces one direction, </span></span><span class="sentence"><span data-start="1234.0">and then the second shot faces almost the opposite direction. </span></span><span class="sentence"><span data-start="1237.0">And then before the third shot changes back again, all the way back. </span></span><span class="sentence"><span data-start="1242.0">So this became confusing </span></span><span class="sentence"><span data-start="1243.0">because of the order of shots and the fact that the middle shot, even </span></span><span class="sentence"><span data-start="1247.0">at six seconds long, wasn't on long enough for the viewer </span></span><span class="sentence"><span data-start="1250.0">to spatially reorient themselves before the perspective changed again. </span></span><span class="sentence"><span data-start="1253.0">So this need to spatially reorient with each new perspective in an edit </span></span><span class="sentence"><span data-start="1259.0">before cutting to the next one is what we've discovered is one </span></span><span class="sentence"><span data-start="1262.0">of the central requirements for editing in Apple Immersive. </span></span><span class="sentence"><span data-start="1265.0">The bigger the change in perspective, the longer the viewer </span></span><span class="sentence"><span data-start="1268.0">needs to reorient themselves to the next perspective.</p><p></span></span><span class="sentence"><span data-start="1273.0">And so in this case, I simply swapped the order of shots </span></span><span class="sentence"><span data-start="1276.0">and deleted the third perspective, and this became a much smoother </span></span><span class="sentence"><span data-start="1279.0">and continuous viewing experience.</p><p></span></span><span class="sentence"><span data-start="1283.0">So with this change to the edit, there was suddenly no spatial </span></span><span class="sentence"><span data-start="1286.0">confusion at all, and the sequence became a smooth </span></span><span class="sentence"><span data-start="1288.0">and seamless experience for the viewer.</p><p></span></span><span class="sentence"><span data-start="1294.0">For us, this really highlights how powerful each editing decision can be </span></span><span class="sentence"><span data-start="1298.0">in Apple Immersive, and how big the differences really are </span></span><span class="sentence"><span data-start="1301.0">when you really get it right.</p><p></span></span><span class="sentence"><span data-start="1305.0">So now that we've been happy with the edit, </span></span><span class="sentence"><span data-start="1307.0">Ben can show you how he then conforms his back </span></span><span class="sentence"><span data-start="1309.0">to the camera originals for finishing. </span></span><span class="sentence"><span data-start="1312.0">So we'll disable proxies again. </span></span><span class="sentence"><span data-start="1315.0">Yep. And we get to freak out again.</p><p></span></span><span class="sentence"><span data-start="1318.0">And you can see whether or not the source media is connected </span></span><span class="sentence"><span data-start="1320.0">and then Ben will hopefully relink those files.</p><p></span></span><span class="sentence"><span data-start="1325.0">Nail biting suspense.</p><p></span></span><span class="sentence"><span data-start="1333.0">So I'm just relinking that to the renamed folder.</p><p></span></span><span class="sentence"><span data-start="1345.0">And it's messing with me. Let's try that another way.</p><p></span></span><span class="sentence"><span data-start="1350.0">Relink proxy media.</p><p></span></span><span class="sentence"><span data-start="1353.0">Sorry, relink full quality media. </span></span><span class="sentence"><span data-start="1355.0">That's my fault.</p><p></span></span><span class="sentence"><span data-start="1372.0">There we go.</p><p></span></span><span class="sentence"><span data-start="1374.0">And voila.</p><p></span></span><span class="sentence"><span data-start="1376.0">So this functions in exactly the same way as if you were connecting </span></span><span class="sentence"><span data-start="1380.0">to a backup drive from the shoot, a working RAID array, </span></span><span class="sentence"><span data-start="1384.0">or shared network storage at your post facility.</p><p></span></span><span class="sentence"><span data-start="1388.0">So if these files are also available to the finishing system, </span></span><span class="sentence"><span data-start="1391.0">then they're ready for handover to picture and sound finishing. </span></span><span class="sentence"><span data-start="1394.0">And if they're not, you may want to do a resolve media manage </span></span><span class="sentence"><span data-start="1396.0">to create a more portable version of the full quality files. </span></span><span class="sentence"><span data-start="1401.0">Now, one of the really powerful things about the B-RAW </span></span><span class="sentence"><span data-start="1403.0">codec is that it's designed specifically to be able </span></span><span class="sentence"><span data-start="1407.0">to be trimmed without being converted. </span></span><span class="sentence"><span data-start="1410.0">And so that means that these media managed versions </span></span><span class="sentence"><span data-start="1414.0">of the footage have exactly the same picture quality </span></span><span class="sentence"><span data-start="1417.0">and raw flexibility as the camera originals.</p><p></span></span><span class="sentence"><span data-start="1422.0">So the fact that the footage is also being kept in the original </span></span><span class="sentence"><span data-start="1425.0">B-Raw immersive codec means that all the essential Apple </span></span><span class="sentence"><span data-start="1428.0">immersive metadata is also being kept intact for the finishing </span></span><span class="sentence"><span data-start="1431.0">and mastering process.</p><p></span></span><span class="sentence"><span data-start="1435.0">So these can then be used directly in the color, </span></span><span class="sentence"><span data-start="1439.0">Fairlight audio and Fusion VFX pages. </span></span><span class="sentence"><span data-start="1444.0">And the files can also be opened directly in the standalone Fusion Studio app </span></span><span class="sentence"><span data-start="1449.0">or converted to other formats such as ProRes or EXR for specific purposes.</p><p></span></span><span class="sentence"><span data-start="1457.0">For the last five years, </span></span><span class="sentence"><span data-start="1458.0">we've been using a fully integrated picture </span></span><span class="sentence"><span data-start="1461.0">and sound finishing pipeline in DaVinci Resolve Studio, </span></span><span class="sentence"><span data-start="1464.0">including two completed theatrical feature films. </span></span><span class="sentence"><span data-start="1468.0">And bringing together picture </span></span><span class="sentence"><span data-start="1469.0">and sound into a unified creative process has been just a wonderful way to work </span></span><span class="sentence"><span data-start="1474.0">and a wonderful revelation for us. So this close relationship between picture </span></span><span class="sentence"><span data-start="1479.0">and sound really reaches its peak with narrative drama.</p><p></span></span><span class="sentence"><span data-start="1484.0">So our drama project created significant editing challenges. </span></span><span class="sentence"><span data-start="1488.0">The combination of a small number of characters in a real world location </span></span><span class="sentence"><span data-start="1492.0">with a continuous narrative flow of dialogue and nuanced </span></span><span class="sentence"><span data-start="1495.0">actions. It left hardly anything to cut away to </span></span><span class="sentence"><span data-start="1498.0">and nowhere to hide edit sheets.</p><p></span></span><span class="sentence"><span data-start="1502.0">And this sequence coming up is another specific example </span></span><span class="sentence"><span data-start="1506.0">which highlights the importance of the viewer's gaze </span></span><span class="sentence"><span data-start="1509.0">and how we use choreography blocking to create new camera positions. </span></span><span class="sentence"><span data-start="1514.0">So it's pretty much from this point here where she walks down </span></span><span class="sentence"><span data-start="1517.0">into the two shot where they both look at the whiteboard.</p><p></span></span><span class="sentence"><span data-start="1524.0">Then we cut to a closer proximity over the shoulder of the two characters </span></span><span class="sentence"><span data-start="1533.0">before we find a moment for her character </span></span><span class="sentence"><span data-start="1538.0">in the narrative to walk away </span></span><span class="sentence"><span data-start="1541.0">so we can then create close proximity cutaways of that sequence.</p><p></span></span><span class="sentence"><span data-start="1547.0">So Clara wanted the viewer in this scene to be able to read specific text </span></span><span class="sentence"><span data-start="1552.0">on that whiteboard, which you can in the Vision Pro. </span></span><span class="sentence"><span data-start="1556.0">And in conventional formats, it would have been as simple as a separate </span></span><span class="sentence"><span data-start="1559.0">shot with the relevant text from the whiteboard filling the frame. </span></span><span class="sentence"><span data-start="1565.0">And </span></span><span class="sentence"><span data-start="1567.0">in immersive, because you can clearly see the whole whiteboard, </span></span><span class="sentence"><span data-start="1570.0">even in a close-up shot, </span></span><span class="sentence"><span data-start="1572.0">it was very likely that the viewer would miss the specific </span></span><span class="sentence"><span data-start="1575.0">text that we wanted them to see while they were reorienting themselves </span></span><span class="sentence"><span data-start="1579.0">and looking around in every direction. </span></span><span class="sentence"><span data-start="1581.0">And because of the accurate depth perception and the one-to-one </span></span><span class="sentence"><span data-start="1584.0">world mapping, looking over the shoulder of the two characters </span></span><span class="sentence"><span data-start="1587.0">makes it easy for the viewer to understand what they're looking </span></span><span class="sentence"><span data-start="1589.0">at, but then there's no colorways to move away to and so But </span></span><span class="sentence"><span data-start="1596.0">because of that the viewer can instinctively and effortlessly </span></span><span class="sentence"><span data-start="1599.0">know what they are looking at </span></span><span class="sentence"><span data-start="1601.0">and therefore their eye is drawn to the specific text that has </span></span><span class="sentence"><span data-start="1605.0">significance to the story. </span></span><span class="sentence"><span data-start="1607.0">So we'll show you some behind the scenes iPhone footage of that scene in action </span></span><span class="sentence"><span data-start="1612.0">and how we worked out the blocking to move the characters away from each other </span></span><span class="sentence"><span data-start="1617.0">to create those cutaways. </span></span><span class="sentence"><span data-start="1618.0">So this is behind the scenes iPhone footage taken during our </span></span><span class="sentence"><span data-start="1621.0">on location rehearsals. </span></span><span class="sentence"><span data-start="1624.0">So Clara wrote this script to explore the ideas of a subtle romance filled </span></span><span class="sentence"><span data-start="1628.0">with nuance and emotion. And </span></span><span class="sentence"><span data-start="1629.0">so rehearsing in situ allowed us to work out the movements very carefully </span></span><span class="sentence"><span data-start="1634.0">with the actors to fit with the emotional beats of the script. </span></span><span class="sentence"><span data-start="1639.0">But at the same time, it allowed us to do that in a way that created </span></span><span class="sentence"><span data-start="1642.0">effective camera position opportunities and the potential for cut points.</p><p></span></span><span class="sentence"><span data-start="1649.0">Because the viewer is so tangibly aware of their position within the scene, </span></span><span class="sentence"><span data-start="1653.0">the position of the camera, the planning of the scene really needs </span></span><span class="sentence"><span data-start="1656.0">to create space within the scene for each required camera position in order </span></span><span class="sentence"><span data-start="1663.0">for the viewer's perspective to feel comfortable within each shot.</p><p></span></span><span class="sentence"><span data-start="1669.0">So while the two-shot worked well for that moment of reading the text, </span></span><span class="sentence"><span data-start="1674.0">it left very few options </span></span><span class="sentence"><span data-start="1675.0">to actually get different camera angles that could intercut comfortably. </span></span><span class="sentence"><span data-start="1679.0">So by picking that moment, </span></span><span class="sentence"><span data-start="1681.0">that emotional beat for Lauren's character to step away from Tom's, </span></span><span class="sentence"><span data-start="1685.0">we're able to make space for camera positions that would allow </span></span><span class="sentence"><span data-start="1687.0">intercutting drama coverage of single close proximity shots </span></span><span class="sentence"><span data-start="1691.0">while enhancing the emotional impact of that part of the scene.</p><p></span></span><span class="sentence"><span data-start="1695.0">And so this allows all of the techniques of traditional drama </span></span><span class="sentence"><span data-start="1698.0">editing, but in a way that's comfortable </span></span><span class="sentence"><span data-start="1700.0">and seamless for the viewer inside the immersive world.</p><p></span></span><span class="sentence"><span data-start="1705.0">In the same sequence, we also discovered another big learning </span></span><span class="sentence"><span data-start="1709.0">about dialogue across intercutting shots.</p><p></span></span><span class="sentence"><span data-start="1714.0">The ultra wide shot in this sequence was incredibly useful </span></span><span class="sentence"><span data-start="1718.0">in bridging moments between the close proximity shots. </span></span><span class="sentence"><span data-start="1723.0">But it led to this question that we needed to answer before we could lock </span></span><span class="sentence"><span data-start="1727.0">off the edit, which was what happens </span></span><span class="sentence"><span data-start="1731.0">in the spatial mix to the position </span></span><span class="sentence"><span data-start="1733.0">of dialogue if a cut point happens within a line of dialogue.</p><p></span></span><span class="sentence"><span data-start="1738.0">So you can see here if I switch to the Fairlight page and </span></span><span class="sentence"><span data-start="1744.0">select the correct track, you can see here the green crosshairs </span></span><span class="sentence"><span data-start="1748.0">which are the position of the sound of her dialogue track that she'll step into </span></span><span class="sentence"><span data-start="1753.0">before she has the first line of dialogue. </span></span><span class="sentence"><span data-start="1756.0">Now, the obvious and logical choice is that in each shot, </span></span><span class="sentence"><span data-start="1759.0">the voice should come from the position of the character. </span></span><span class="sentence"><span data-start="1762.0">But what was really strange was when we played this back, it felt wrong. </span></span><span class="sentence"><span data-start="1766.0">And it was powerfully unsettling watching that in the Vision Pro, </span></span><span class="sentence"><span data-start="1771.0">even though it wasn't immediately obvious to us what the cause of that was. </span></span><span class="sentence"><span data-start="1775.0">So for example, when Clara actually previewed this version, </span></span><span class="sentence"><span data-start="1778.0">she knew that something was wrong, but asked me if I'd used the wrong take </span></span><span class="sentence"><span data-start="1783.0">of the wide shot in the conform. Another member of our team looked at it </span></span><span class="sentence"><span data-start="1788.0">and said the wide shot was very jarring at this moment, </span></span><span class="sentence"><span data-start="1790.0">maybe it was wrong to cut to the wide shot at that point. </span></span><span class="sentence"><span data-start="1795.0">So Ben experimented with a version where the voice positioning </span></span><span class="sentence"><span data-start="1799.0">from the close-up is held in the wide shot. </span></span><span class="sentence"><span data-start="1802.0">And what we realized was happening was a form </span></span><span class="sentence"><span data-start="1805.0">of cognitive dissonance where the brain couldn't match the change </span></span><span class="sentence"><span data-start="1808.0">in position it was hearing in the audio with the image </span></span><span class="sentence"><span data-start="1811.0">of the character standing still.</p><p></span></span><span class="sentence"><span data-start="1814.0">So like the spatial confusion shots of the fine dining bakery, in this case it </span></span><span class="sentence"><span data-start="1820.0">was a change of position and then quickly back again that created </span></span><span class="sentence"><span data-start="1823.0">the dissonance. So by maintaining the dialogue position across </span></span><span class="sentence"><span data-start="1826.0">the brief wide shot, the dissonance was avoided </span></span><span class="sentence"><span data-start="1830.0">and the sequence now plays smoothly and comfortably for the viewer.</p><p></span></span><span class="sentence"><span data-start="1835.0">So despite how illogical that seemed, </span></span><span class="sentence"><span data-start="1837.0">it now becomes a seamless effect for the viewer. </span></span><span class="sentence"><span data-start="1841.0">Another technique which we discovered </span></span><span class="sentence"><span data-start="1843.0">the importance of on this project was cutting mid-action.</p><p></span></span><span class="sentence"><span data-start="1849.0">It's a classic technique but with far more importance in immersive </span></span><span class="sentence"><span data-start="1853.0">because it helps the viewer intuitively understand that this is continuous </span></span><span class="sentence"><span data-start="1856.0">action, which then helps them maintain their mental model of the world.</p><p></span></span><span class="sentence"><span data-start="1862.0">So this next sequence is behind the scenes iPhone footage.</p><p></span></span><span class="sentence"><span data-start="1872.0">So this is the scene that we're talking about. </span></span><span class="sentence"><span data-start="1875.0">And this is actually the most challenging sequence of both projects to shoot </span></span><span class="sentence"><span data-start="1879.0">and edit. </span></span><span class="sentence"><span data-start="1881.0">So the simple action of Lauren's character locking herself </span></span><span class="sentence"><span data-start="1884.0">out of her office and then seeing her security pass through </span></span><span class="sentence"><span data-start="1887.0">the glass was a lot harder than either of us had anticipated. </span></span><span class="sentence"><span data-start="1891.0">So in a traditional format, </span></span><span class="sentence"><span data-start="1892.0">you'd simply get a clean cutaway close-up of the security pass, </span></span><span class="sentence"><span data-start="1896.0">and you could see both what her character was looking at and cut </span></span><span class="sentence"><span data-start="1899.0">around the other action for timing. </span></span><span class="sentence"><span data-start="1902.0">But in Apple Immersive, these techniques don't apply. </span></span><span class="sentence"><span data-start="1905.0">So part of the solution was to cut on the action of her picking up the cake </span></span><span class="sentence"><span data-start="1910.0">to motivate a change in perspective from inside the room to outside the room, </span></span><span class="sentence"><span data-start="1915.0">where we could see what she was looking at.</p><p></span></span><span class="sentence"><span data-start="1919.0">So to break that down, </span></span><span class="sentence"><span data-start="1920.0">Clara ended up cutting from this wide shot of inside the room, </span></span><span class="sentence"><span data-start="1924.0">which doesn't look as dark in the Vision Pro, that's another </span></span><span class="sentence"><span data-start="1926.0">thing worth noting, </span></span><span class="sentence"><span data-start="1928.0">to over the shoulder as she stands back up with the cake, bridging that gap </span></span><span class="sentence"><span data-start="1932.0">with the action, </span></span><span class="sentence"><span data-start="1934.0">and before cutting back inside </span></span><span class="sentence"><span data-start="1936.0">to this moment of her seeing her security pass locked inside the room.</p><p></span></span><span class="sentence"><span data-start="1942.0">So cutting mid-action helped the viewer to comfortably and again </span></span><span class="sentence"><span data-start="1945.0">seamlessly understand the continuous flow of the action </span></span><span class="sentence"><span data-start="1949.0">while still seeing the crucial story elements.</p><p></span></span><span class="sentence"><span data-start="1954.0">So one final consideration for editorial in Apple Immersive is workflow </span></span><span class="sentence"><span data-start="1958.0">for music and foley. Almost all other audio software is only compatible </span></span><span class="sentence"><span data-start="1962.0">with standard frame rates and resolution, </span></span><span class="sentence"><span data-start="1965.0">so can't import Apple Immersive at 90 frames. </span></span><span class="sentence"><span data-start="1969.0">So we originally started with rendering a 2D QuickTime at 90 frames </span></span><span class="sentence"><span data-start="1973.0">and then bring that into a new 30 frames standard project, </span></span><span class="sentence"><span data-start="1976.0">maintain the lens space view for the fine dining bakery.</p><p></span></span><span class="sentence"><span data-start="1983.0">So by the time we got to the Dobos connection, </span></span><span class="sentence"><span data-start="1985.0">we realized that we could actually use the lens correction tool </span></span><span class="sentence"><span data-start="1989.0">in the edit page of Resolve to do a very rough undistort of the picture. </span></span><span class="sentence"><span data-start="1996.0">And then we could also use Resolve to create two views of the same image, </span></span><span class="sentence"><span data-start="2002.0">which allow our composer and Foley artist to work with a full image </span></span><span class="sentence"><span data-start="2008.0">so they could see the whole picture and when things enter </span></span><span class="sentence"><span data-start="2011.0">and leave the image was a crucial part of that. </span></span><span class="sentence"><span data-start="2014.0">But then the zoomed in view on the right that gives you more detail </span></span><span class="sentence"><span data-start="2018.0">to see critical action, which was also crucial </span></span><span class="sentence"><span data-start="2021.0">in interpreting what the actors were doing. </span></span><span class="sentence"><span data-start="2024.0">So we then use Resolve's </span></span><span class="sentence"><span data-start="2027.0">burn-in to do the source time code, </span></span><span class="sentence"><span data-start="2029.0">which is giving us a version </span></span><span class="sentence"><span data-start="2031.0">of the 90 frames per second time code relating back to the original timeline. </span></span><span class="sentence"><span data-start="2036.0">And then the REC-TC is giving us the 30-frame conversion of that that relates </span></span><span class="sentence"><span data-start="2040.0">to the composer and the rest of the audio team's audio workstations </span></span><span class="sentence"><span data-start="2045.0">at 30 frames a second.</p><p></span></span><span class="sentence"><span data-start="2052.0">Okay. So... We want </span></span><span class="sentence"><span data-start="2057.0">to show you this big on screen. </span></span><span class="sentence"><span data-start="2059.0">This is our composer, Carlo Giacco, working at his workstation. </span></span><span class="sentence"><span data-start="2064.0">You can see the two-view image there on his screen.</p><p></span></span><span class="sentence"><span data-start="2071.0">That was really effective for him to work with. </span></span><span class="sentence"><span data-start="2077.0">It allowed him to work basically as if this was a normal format project </span></span><span class="sentence"><span data-start="2083.0">and it just dovetailed into his normal systems. </span></span><span class="sentence"><span data-start="2085.0">But he had these two views so that he could get the full picture </span></span><span class="sentence"><span data-start="2089.0">and then the critical detail as well.</p><p></span></span><span class="sentence"><span data-start="2094.0">And because it was able to fit within his existing system, </span></span><span class="sentence"><span data-start="2098.0">it was a very smooth workflow there. But then </span></span><span class="sentence"><span data-start="2100.0">because also we had the reference to the 90 frames per second time code </span></span><span class="sentence"><span data-start="2104.0">as well, that was able to feed seamlessly back </span></span><span class="sentence"><span data-start="2106.0">into our Apple Immersive Finishing Pipeline with the spatial audio. </span></span><span class="sentence"><span data-start="2111.0">So both of our projects have been invaluable explorations into the new concepts </span></span><span class="sentence"><span data-start="2115.0">and ideas of editing for Apple Immersive. </span></span><span class="sentence"><span data-start="2118.0">So they've helped us confirm some theories, but also discover </span></span><span class="sentence"><span data-start="2121.0">some truths that inform some of the new grammar of this medium. </span></span><span class="sentence"><span data-start="2125.0">And that could only be learned on real projects. </span></span><span class="sentence"><span data-start="2129.0">So if we can leave you with a few key thoughts. </span></span><span class="sentence"><span data-start="2132.0">First of all, B-Raw Immersive </span></span><span class="sentence"><span data-start="2134.0">in DaVinci Resolve Studio automatically handles most of the challenges, </span></span><span class="sentence"><span data-start="2139.0">the technical challenges of immersive and stereoscopic. </span></span><span class="sentence"><span data-start="2143.0">The next point is don't be afraid of proxy workflow. </span></span><span class="sentence"><span data-start="2145.0">It makes things really easy.</p><p></span></span><span class="sentence"><span data-start="2149.0">Be prepared to do many more work </span></span><span class="sentence"><span data-start="2151.0">in progress renders than you would normally do. It's </span></span><span class="sentence"><span data-start="2154.0">so important to then check them in the Vision Pro. </span></span><span class="sentence"><span data-start="2157.0">So part of the new grammar of editing revolves around the three P's </span></span><span class="sentence"><span data-start="2160.0">of Apple Immersive in Action.</p><p></span></span><span class="sentence"><span data-start="2165.0">The viewer is the camera. </span></span><span class="sentence"><span data-start="2167.0">And because of that, it's necessary to create space for them within the room </span></span><span class="sentence"><span data-start="2171.0">and within the scene. </span></span><span class="sentence"><span data-start="2173.0">And finally, because of this spatial awareness, </span></span><span class="sentence"><span data-start="2177.0">the viewer needs time to reorient themselves before any change </span></span><span class="sentence"><span data-start="2180.0">in camera position.</p><p></span></span><span class="sentence"><span data-start="2183.0">So we hope this has given you some food </span></span><span class="sentence"><span data-start="2185.0">for thought in your own Apple Immersive editing journey.</p><p></span></span><span class="sentence"><span data-start="2190.0">And a little plug, if you found our tips helpful, we're excited </span></span><span class="sentence"><span data-start="2193.0">to announce we have a book, Cinematic Immersive for Professionals, </span></span><span class="sentence"><span data-start="2197.0">The Creative and Technical Guide to Planning and Filming </span></span><span class="sentence"><span data-start="2199.0">for the Apple Immersive Video Format. </span></span><span class="sentence"><span data-start="2201.0">This is going to be available through Apple Books very </span></span><span class="sentence"><span data-start="2203.0">soon. Thank you, everyone.</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+									
+								</ul>
+							</section>
+						</li>
+
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="Meet with Apple" 
+		data-event-id="meet-with-apple-234" 
+		data-session-id="234" 
+		data-video-name="Hands-on experience with editing for Apple Immersive Video" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?34212621148">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+	<developer-breadcrumbs>
+		<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+		<li class="footer-breadcrumbs-item"><a href="/videos/meet-with-apple/">Meet with Apple</a></li>		<li class="footer-breadcrumbs-item">Hands-on experience with editing for Apple Immersive Video</li>
+	</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?35212621148">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?35212621148"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?03042643159"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?18162640138"></script>
+	<script src="/videos/scripts/hls/hls.min.js?18162640138"></script>
+</body>
+</html>

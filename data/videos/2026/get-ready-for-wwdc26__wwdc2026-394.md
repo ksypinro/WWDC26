@@ -1,0 +1,83 @@
+---
+source_url: "https://developer.apple.com/videos/play/wwdc2026/394/"
+video_id: "wwdc2026-394"
+title: "Get ready for WWDC26"
+year: 2026
+fetched_at: "2026-06-17T14:34:45+00:00"
+---
+
+# Get ready for WWDC26
+
+## Title
+
+Get ready for WWDC26
+
+## Description
+
+Get the inside track on everything Apple has to offer — and make the most of every session, lab, and moment.
+
+## Video Link
+
+https://devstreaming-cdn.apple.com/videos/wwdc/2026/394/3/957ab100-9008-44f0-804b-37ad25ee524c/cmaf.m3u8
+
+## Chapters
+
+Not available on page
+
+## Resources
+
+- [Sign up for Group Labs](https://developer.apple.com/wwdc26/schedule/group-labs)
+- [HD Video](https://devstreaming-cdn.apple.com/videos/wwdc/2026/394/3/957ab100-9008-44f0-804b-37ad25ee524c/downloads/wwdc2026-394_hd.mp4?dl=1)
+- [SD Video](https://devstreaming-cdn.apple.com/videos/wwdc/2026/394/3/957ab100-9008-44f0-804b-37ad25ee524c/downloads/wwdc2026-394_sd.mp4?dl=1)
+
+## Related Video Links
+
+Not available on page
+
+## Summary
+
+Not available on page
+
+## Transcript
+
+[00:00] Hello developers.
+[00:01] WWDC26 is almost here.
+[00:04] It’s a full week of technology, creativity,
+[00:07] and community, all online and free.
+[00:10] Here’s how you can get ready right now.
+[00:12] Download the Apple Developer app.
+[00:13] It’s a great place to experience
+[00:15] the entire conference.
+[00:17] Plus, it’s got great new stickers,
+[00:18] including our favorite dogcow Clarus.
+[00:21] Make sure you have a free Apple Developer account
+[00:23] to get personalized recommendations
+[00:25] for activities and more than 100 sessions
+[00:28] on developer.apple.com.
+[00:30] Set reminders.
+[00:31] Monday, June 8th, Keynote at 10 a.m. Pacific,
+[00:34] and Platforms State of the Union
+[00:36] follows at one.
+[00:37] Next, sign up for Group Labs
+[00:39] to check out live streaming Q&A’s
+[00:40] hosted by the Apple engineers and designers
+[00:42] who build the technologies you use every day.
+[00:45] Get answers on the Apple Developer Forums now
+[00:48] and during WWDC.
+[00:50] Find your community.
+[00:51] WWDC is for all developers
+[00:53] and activities are happening all week online
+[00:56] and around the world.
+[00:58] And say hello to this year’s WWDC playlist
+[01:00] made by our friends at Apple Music.
+[01:02] Check out the 2026 Apple Design Award finalists.
+[01:05] The best apps and games in the world.
+[01:08] Get the WWDC26 wallpaper.
+[01:10] New wallpaper, new you.
+[01:12] And practice using the Alien sticker in all of your threads.
+[01:15] WWDC26 takes place June 8th through the 12th.
+[01:19] See you there.
+
+## Code
+
+Not available on page

@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?34212621148" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?34212621148" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?34212621148" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?35212621148"></script>
+<script src="/assets/scripts/settings.js?35212621148"></script>
+<script src="/assets/scripts/language-locales.js?35212621148"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?35212621148"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?35212621148"></script>
+
+<script async src="/assets/scripts/retinate.js?35212621148"></script>
+<script src="/assets/scripts/global-logout.js?35212621148"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?39142634168"></script>
+
+
+
+<template id="account-menu-authenticated-template">
+  <div
+    class="account-menu-user-header"
+    role="banner"
+    aria-label="User information"
+    data-aria-label="userInformation"
+  >
+    <div
+      class="account-menu-avatar"
+      data-slot="initial"
+      aria-hidden="true"
+    ></div>
+    <div class="account-menu-user-info">
+      <div class="account-menu-user-name" data-slot="name"></div>
+      <div class="account-menu-user-email" data-slot="email"></div>
+    </div>
+  </div>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Account actions" data-aria-label="accountActions">
+    <a href="/account" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117.045 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.17045em; overflow: visible;">
+        <path fill="currentColor" d="M58.496 84.972C85.999 84.972 108.321 62.701 108.321 35.198C108.321 7.695 85.999-14.575 58.496-14.575C31.045-14.575 8.723 7.695 8.723 35.198C8.723 62.701 31.045 84.972 58.496 84.972ZM58.496 76.704C35.551 76.704 17.031 58.143 17.031 35.198C17.031 12.254 35.551-6.308 58.496-6.308C81.441-6.308 100.002 12.254 100.002 35.198C100.002 58.143 81.441 76.704 58.496 76.704ZM91.931 67.386L91.775 66.837C89.342 59.663 76.437 51.8 58.496 51.8C40.576 51.8 27.723 59.652 25.269 66.805L25.113 67.386C33.938 76.078 49.004 81.148 58.507 81.148C68.082 81.148 83.032 76.12 91.931 67.386ZM58.496 43.534C67.894 43.637 75.255 35.61 75.255 25.113C75.255 15.238 67.862 7.065 58.496 7.065C49.182 7.065 41.727 15.238 41.789 25.113C41.841 35.61 49.099 43.43 58.496 43.534Z"/>
+        </svg>
+      </span>
+      <span data-slot="accountOverview"><!-- Account --></span>
+    </a>
+    <a href="https://appstoreconnect.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114.927 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.14927em; overflow: visible;">
+        <defs>
+          <mask id="sf-app-badge-mask-0">
+            <rect x="-25" y="-25" width="164.927" height="120.459" fill="white"/>
+            <path d="M94.508 21.908C107.427 21.908 118.135 11.252 118.135-1.719C118.135-14.637 107.427-25.294 94.508-25.294C81.59-25.294 70.933-14.637 70.933-1.719C70.933 11.252 81.59 21.908 94.508 21.908Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-app-badge-mask-0)" d="M39.031 80.204L75.902 80.204C84.459 80.204 91.145 77.713 95.537 73.321C100.084 68.877 102.472 62.18 102.472 53.633L102.472 16.825C102.472 8.279 100.095 1.592 95.537-2.862C91.083-7.316 84.459-9.745 75.902-9.745L39.031-9.745C30.475-9.745 23.736-7.254 19.344-2.862C14.849 1.582 12.461 8.279 12.461 16.825L12.461 53.633C12.461 62.18 14.838 68.867 19.344 73.321C23.757 77.734 30.475 80.204 39.031 80.204ZM39.031 72.35C32.941 72.35 28.223 70.626 25.125 67.591C21.987 64.442 20.314 59.776 20.314 53.633L20.314 16.825C20.314 10.683 21.987 6.017 25.125 2.868C28.171-0.115 32.941-1.891 39.031-1.891L75.902-1.891C81.941-1.891 86.7-0.167 89.797 2.868C92.946 6.017 94.619 10.683 94.619 16.825L94.619 53.633C94.619 59.776 92.946 64.442 89.797 67.591C86.752 70.574 81.941 72.35 75.902 72.35Z"/>
+        <path fill="currentColor" d="M94.508 15.282C103.767 15.282 111.458 7.643 111.458-1.667C111.458-10.936 103.767-18.565 94.508-18.565C85.25-18.565 77.61-10.936 77.61-1.667C77.61 7.643 85.25 15.282 94.508 15.282Z"/>
+        </svg>
+      </span>
+      <span data-slot="appStoreConnect"><!-- App Store Connect --></span>
+    </a>
+    <a href="/account/resources/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.28282em; overflow: visible;">
+        <path fill="currentColor" d="M34.577 77.349L45.175 77.349C46.163 77.349 46.88 77.608 47.607 78.336L55.151 85.817C61.313 92.021 66.975 91.969 73.137 85.817L80.681 78.336C81.409 77.608 82.126 77.349 83.165 77.349L93.712 77.349C102.405 77.349 106.47 73.325 106.47 64.59L106.47 53.991C106.47 53.004 106.792 52.287 107.509 51.549L114.939 44.015C121.142 37.853 121.091 32.192 114.939 25.967L107.509 18.486C106.792 17.758 106.47 16.989 106.47 15.991L106.47 5.455C106.47-3.239 102.457-7.366 93.712-7.366L83.165-7.366C82.126-7.366 81.409-7.626 80.681-8.353L73.137-15.772C66.965-21.997 61.313-22.007 55.141-15.772L47.607-8.353C46.89-7.636 46.163-7.366 45.175-7.366L34.577-7.366C25.831-7.366 21.818-3.342 21.818 5.455L21.818 15.991C21.818 16.989 21.548 17.758 20.831 18.486L13.349 25.967C7.146 32.192 7.198 37.853 13.349 44.015L20.831 51.549C21.548 52.287 21.818 53.004 21.818 53.991L21.818 64.59C21.818 73.284 25.831 77.349 34.577 77.349ZM34.577 69.599C30.256 69.599 29.568 68.911 29.568 64.59L29.568 51.431C29.568 49.926 29.091 48.795 28.063 47.768L18.81 38.555C15.745 35.45 15.745 34.585 18.81 31.427L28.063 22.277C29.091 21.198 29.568 20.056 29.568 18.603L29.568 5.455C29.568 1.009 30.193 0.436 34.577 0.436L47.725 0.436C49.23 0.436 50.371 0.01 51.399-1.121L60.601-10.323C63.707-13.428 64.582-13.428 67.688-10.323L76.889-1.121C77.969 0.01 79.11 0.436 80.564 0.436L93.712 0.436C98.033 0.436 98.731 1.071 98.731 5.455L98.731 18.603C98.731 20.056 99.208 21.198 100.277 22.277L109.489 31.427C112.595 34.585 112.595 35.45 109.489 38.555L100.277 47.768C99.208 48.795 98.731 49.926 98.731 51.431L98.731 64.59C98.731 68.911 98.033 69.599 93.712 69.599L80.564 69.599C79.11 69.599 77.969 70.024 76.889 71.103L67.688 80.357C64.582 83.411 63.707 83.411 60.601 80.357L51.399 71.103C50.371 70.024 49.23 69.599 47.725 69.599Z"/>
+        <path fill="currentColor" d="M58.849 58.158C60.475 58.158 61.832 57.391 62.776 55.89L85.125 20.782C85.653 19.819 86.296 18.721 86.296 17.643C86.296 15.478 84.337 14.079 82.317 14.079C81.063 14.079 79.799 14.805 78.918 16.265L58.631 48.77L49.02 36.306C47.881 34.742 46.793 34.348 45.466 34.348C43.301 34.348 41.695 36.036 41.695 38.223C41.695 39.269 42.089 40.316 42.804 41.259L54.663 55.89C55.917 57.505 57.201 58.158 58.849 58.158Z"/>
+        </svg>
+      </span>
+      <span data-slot="certificatesIDsProfiles"
+        ><!-- Certificates, IDs & Profiles --></span
+      >
+    </a>
+    <a href="/events/view/my-events" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.046 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.07046em; overflow: visible;">
+        <path fill="currentColor" d="M27.572 87.552L79.423 87.552C89.479 87.552 94.586 82.415 94.586 72.234L94.586-1.796C94.586-12.028 89.51-17.113 79.423-17.113L64.916-17.113C63.29-17.113 62.15-15.963 62.15-14.171C62.15-9.111 58.679-5.566 53.523-5.566C48.327-5.566 44.793-9.111 44.793-14.171C44.793-15.963 43.705-17.113 42.027-17.113L27.572-17.113C17.495-17.113 12.461-12.028 12.461-1.796L12.461 72.234C12.461 82.415 17.516 87.552 27.572 87.552ZM28.007 79.699C22.924 79.699 20.314 76.944 20.314 72.11L20.314-1.671C20.314-6.547 22.924-9.26 28.007-9.26L41.902-9.26L37.353-12.068C38.234-3.494 44.566 2.08 53.523 2.08C62.439 2.08 68.813-3.494 69.693-12.068L65.093-9.26L79.04-9.26C84.071-9.26 86.691-6.547 86.691-1.671L86.691 72.11C86.691 76.944 84.071 79.699 79.04 79.699Z"/>
+        <path fill="currentColor" d="M35.043 19.226L72.065 19.226C73.786 19.226 75.061 17.91 75.061 16.179C75.061 14.5 73.786 13.225 72.065 13.225L35.043 13.225C33.271 13.225 31.986 14.5 31.986 16.179C31.986 17.91 33.271 19.226 35.043 19.226Z"/>
+        <path fill="currentColor" d="M35.043 36.582L52.571 36.582C54.302 36.582 55.587 35.245 55.587 33.587C55.587 31.866 54.302 30.54 52.571 30.54L35.043 30.54C33.271 30.54 31.986 31.866 31.986 33.587C31.986 35.245 33.271 36.582 35.043 36.582Z"/>
+        </svg>
+      </span>
+      <span data-slot="viewEvents"><!-- Events --></span>
+    </a>
+    <a href="https://feedbackassistant.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.507 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.32507em; overflow: visible;">
+        <path fill="currentColor" d="M42.493 88.831C44.907 88.831 46.565 87.566 49.465 84.946L66.353 69.961L97.694 69.961C112.219 69.961 120.056 61.896 120.056 47.599L120.056 10.188C120.056-4.109 112.219-12.174 97.694-12.174L34.823-12.174C20.298-12.174 12.461-4.13 12.461 10.188L12.461 47.599C12.461 61.917 20.298 69.961 34.823 69.961L37.126 69.961L37.126 82.645C37.126 86.427 39.064 88.831 42.493 88.831ZM44.492 79.91L44.492 65.776C44.492 63.103 43.497 62.108 40.824 62.108L34.844 62.108C24.95 62.108 20.314 57.099 20.314 47.578L20.314 10.209C20.314 0.729 24.95-4.269 34.844-4.269L97.673-4.269C107.524-4.269 112.202 0.729 112.202 10.209L112.202 47.578C112.202 57.099 107.524 62.108 97.673 62.108L66.034 62.108C63.349 62.108 61.95 62.512 60.104 64.43Z"/>
+        <path fill="currentColor" d="M66.232 37.704C68.595 37.704 69.943 36.398 69.994 33.827L70.709 8.082C70.709 5.615 68.792 3.739 66.181 3.739C63.558 3.739 61.693 5.563 61.745 8.03L62.419 33.827C62.47 36.346 63.808 37.704 66.232 37.704ZM66.232 53.574C69.053 53.574 71.511 51.365 71.511 48.503C71.511 45.641 69.105 43.432 66.232 43.432C63.401 43.432 60.995 45.693 60.995 48.503C60.995 51.313 63.453 53.574 66.232 53.574Z"/>
+        </svg>
+      </span>
+      <span data-slot="feedbackAssistant"><!-- Feedback Assistant --></span>
+    </a>
+    <a href="/forums/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.127 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.65127em; overflow: visible;">
+        <defs>
+          <mask id="sf-bubble-left-and-bubble-right-mask-0">
+            <rect x="-25" y="-25" width="215.127" height="120.459" fill="white"/>
+            <path d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-bubble-left-and-bubble-right-mask-0)" d="M34.823 61.571L37.126 61.571L37.126 74.317C37.126 78.036 39.064 80.451 42.493 80.451C44.907 80.451 46.565 79.176 49.465 76.556L66.353 61.571L97.694 61.571C112.219 61.571 120.056 53.506 120.056 39.209L120.056 1.86C120.056-12.448 112.219-20.502 97.694-20.502L34.823-20.502C20.298-20.502 12.461-12.521 12.461 1.86L12.461 39.209C12.461 53.579 20.298 61.571 34.823 61.571ZM34.844 53.717C24.95 53.717 20.314 48.719 20.314 39.188L20.314 1.881C20.314-7.651 24.95-12.659 34.844-12.659L97.673-12.659C107.524-12.659 112.202-7.651 112.202 1.881L112.202 39.188C112.202 48.719 107.524 53.717 97.673 53.717L66.034 53.717C63.349 53.717 61.95 54.122 60.104 56.05L44.492 71.52L44.492 57.385C44.492 54.712 43.497 53.717 40.824 53.717Z"/>
+        <path fill="currentColor" d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343ZM86.023 65.489C76.477 65.489 72.324 61.006 72.324 51.822L72.335 25.622C72.335 16.49 76.477 11.975 86.023 11.975L131.117 11.975C140.675 11.975 144.764 16.49 144.764 25.622L144.764 51.79C144.764 60.934 140.664 65.489 131.117 65.489L126.671 65.489C124.548 65.489 122.859 66.743 122.859 69.509L122.859 82.278L106.39 67.532C104.72 65.987 103.373 65.489 101.392 65.489Z"/>
+        </svg>
+      </span>
+      <span data-slot="forums"><!-- Forums --></span>
+    </a>
+  </nav>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Sign out" data-aria-label="signOut">
+    <a href="/logout/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.38282em; overflow: visible;">
+        <defs>
+          <mask id="sf-rectangle-portrait-and-arrow-right-mask-0">
+            <rect x="-25" y="-25" width="188.282" height="120.459" fill="white"/>
+            <path d="M58.186 48.243L120.556 48.243C127.658 48.243 133.497 42.353 133.497 35.198C133.497 28.043 127.658 22.154 120.556 22.154L58.186 22.154C51.083 22.154 45.193 28.043 45.193 35.198C45.193 42.353 51.083 48.243 58.186 48.243Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-rectangle-portrait-and-arrow-right-mask-0)" d="M32.893 87.552L74.164 87.552C87.266 87.552 94.586 80.285 94.586 67.12L94.586 3.318C94.586-9.794 87.266-17.113 74.164-17.113L32.893-17.113C19.791-17.113 12.461-9.794 12.461 3.318L12.461 67.12C12.461 80.285 19.791 87.552 32.893 87.552ZM32.882 79.699C24.847 79.699 20.314 75.156 20.314 67.12L20.314 3.308C20.314-4.717 24.847-9.26 32.882-9.26L74.175-9.26C82.2-9.26 86.691-4.717 86.691 3.308L86.691 67.12C86.691 75.156 82.2 79.699 74.175 79.699Z"/>
+        <path fill="currentColor" d="M54.363 35.198C54.363 37.271 56.103 39.073 58.186 39.073L107.808 39.073L120.98 38.494C122.783 38.39 124.275 37.001 124.275 35.198C124.275 33.396 122.783 32.007 120.98 31.903L107.808 31.323L58.186 31.323C56.103 31.323 54.363 33.126 54.363 35.198ZM102.999 18.645C102.999 19.578 103.393 20.614 104.159 21.329L112.206 28.858L118.971 35.198L112.206 41.528L104.159 49.057C103.393 49.772 102.999 50.756 102.999 51.689C102.999 53.74 104.439 55.284 106.46 55.284C107.485 55.284 108.252 54.849 109.019 54.082L124.515 38.027C125.489 37.053 125.821 36.183 125.821 35.198C125.821 34.214 125.489 33.344 124.515 32.37L109.019 16.304C108.252 15.537 107.485 15.102 106.46 15.102C104.439 15.102 102.999 16.584 102.999 18.645Z"/>
+        </svg>
+      </span>
+      <span data-slot="signOut"><!-- Sign out --></span>
+    </a>
+  </nav>
+</template>
+
+<link rel="stylesheet" href="/assets/includes/global-session-nav/session.css" type="text/css" />
+
+<script>
+  // Synchronously disables the account link before first paint so the user
+  // cannot navigate away before session.js registers its click listener.
+  (function () {
+    var accountLink = document.querySelector(".globalnav-link-account");
+
+    if (accountLink) {
+      var href = accountLink.getAttribute("href");
+
+      if (href) {
+        accountLink.dataset.pendingHref = href;
+        accountLink.removeAttribute("href");
+        accountLink.style.cursor = "default";
+      }
+    }
+  })();
+</script>
+
+<script type="module" src="/assets/includes/global-session-nav/session.js"></script>
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Build agentic app experiences with the Foundation Models framework - WWDC26 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Build agentic app experiences with the Foundation Models framework - WWDC26 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Learn how to take your intelligence features further with Foundation Models framework primitives for dynamic context and agentic...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2026/242/" />
+	<meta property="og:title" content="Build agentic app experiences with the Foundation Models framework - WWDC26 - Videos - Apple Developer" />
+	<meta property="og:description" content="Learn how to take your intelligence features further with Foundation Models framework primitives for dynamic context and agentic..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2026/242/4/7f05515d-be1a-43a0-9962-a1f77f115666/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2026/242/4/7f05515d-be1a-43a0-9962-a1f77f115666/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10765/10765_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2026-06-08">
+	<meta itemprop="uploadDate" content="2026-06-08">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2026/242/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2026/242/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2026/242/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2026/242/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2026/242/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2026/242/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2026/242/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2026/242/" />
+
+</head>
+<body class="view-play"
+	>
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?34212621148" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?35212621148"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?34212621148" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;" data-aa-content-module="global-header">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?35212621148"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10765/10765_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2026/242/4/7f05515d-be1a-43a0-9962-a1f77f115666/cmaf.m3u8" data-id="wwdc2026-242" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10765/10765_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/9B2E82C5-4DDF-4B9A-9459-328D8E297696/10765/10765_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+															<ul class="tabs">
+						
+						<li class="tab"
+							data-supplement-id="details"
+							data-language-code="en"
+							data-video-id="wwdc2026-242"
+													>
+							<a href="#">
+								<span class="smaller">
+									About
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="summary"
+							data-language-code="en"
+							data-video-id="wwdc2026-242"
+						>
+							<a href="#">
+								<span class="smaller">
+									Summary
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="transcript"
+							data-language-code="en"
+							data-video-id="wwdc2026-242"
+						>
+							<a href="#">
+								<span class="smaller">
+									Transcript
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="sample-code"
+							data-language-code="en"
+							data-video-id="wwdc2026-242"
+						>
+							<a href="#">
+								<span class="smaller">
+									Code
+								</span>
+							</a>
+						</li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+																<h1>Build agentic app experiences with the Foundation Models framework</h1>
+							</div>
+
+							<p>Learn how to take your intelligence features further with Foundation Models framework primitives for dynamic context and agentic workflows. We'll walk through engineering shared context, setting up privacy boundaries, and managing key value caching. Discover how to orchestrate smooth handoffs between local and server models.<br />
+</p>
+
+															
+								<h2>Chapters</h2>
+								<ul class="no-bullet chapter-list">
+																	<li class="chapter-item" data-start-time="0">0:00 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=0" data-start-time="0" data-chapter-end-time="167" data-chapter-lenght="167" data-chapter-index="1">Introduction</a></li>
+																	<li class="chapter-item" data-start-time="167">2:47 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=167" data-start-time="167" data-chapter-end-time="227" data-chapter-lenght="60" data-chapter-index="2">The example app and agents</a></li>
+																	<li class="chapter-item" data-start-time="227">3:47 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=227" data-start-time="227" data-chapter-end-time="285" data-chapter-lenght="58" data-chapter-index="3">Declaring a dynamic profile</a></li>
+																	<li class="chapter-item" data-start-time="285">4:45 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=285" data-start-time="285" data-chapter-end-time="336" data-chapter-lenght="51" data-chapter-index="4">Dynamic instructions</a></li>
+																	<li class="chapter-item" data-start-time="336">5:36 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=336" data-start-time="336" data-chapter-end-time="441" data-chapter-lenght="105" data-chapter-index="5">Configuring models per phase</a></li>
+																	<li class="chapter-item" data-start-time="441">7:21 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=441" data-start-time="441" data-chapter-end-time="530" data-chapter-lenght="89" data-chapter-index="6">Transcript management and history transforms</a></li>
+																	<li class="chapter-item" data-start-time="530">8:50 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=530" data-start-time="530" data-chapter-end-time="579" data-chapter-lenght="49" data-chapter-index="7">Custom modifiers</a></li>
+																	<li class="chapter-item" data-start-time="579">9:39 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=579" data-start-time="579" data-chapter-end-time="772" data-chapter-lenght="193" data-chapter-index="8">Lifecycle modifiers and session properties</a></li>
+																	<li class="chapter-item" data-start-time="772">12:52 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=772" data-start-time="772" data-chapter-end-time="846" data-chapter-lenght="74" data-chapter-index="9">Orchestration: baton-pass</a></li>
+																	<li class="chapter-item" data-start-time="846">14:06 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=846" data-start-time="846" data-chapter-end-time="918" data-chapter-lenght="72" data-chapter-index="10">Orchestration: phone-a-friend and skills</a></li>
+																	<li class="chapter-item" data-start-time="918">15:18 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=918" data-start-time="918" data-chapter-end-time="1032" data-chapter-lenght="114" data-chapter-index="11">Tool calling mode</a></li>
+																	<li class="chapter-item" data-start-time="1032">17:12 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=1032" data-start-time="1032" data-chapter-end-time="1107" data-chapter-lenght="75" data-chapter-index="12">Transcript error handling</a></li>
+																	<li class="chapter-item" data-start-time="1107">18:27 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=1107" data-start-time="1107" data-chapter-end-time="1284" data-chapter-lenght="177" data-chapter-index="13">Performance, accuracy, and evaluations</a></li>
+																	<li class="chapter-item" data-start-time="1284">21:24 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=1284" data-start-time="1284" data-chapter-end-time="1303" data-chapter-lenght="19" data-chapter-index="14">Next steps</a></li>
+																</ul>
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="document"><a href="https://developer.apple.com/documentation/FoundationModels/composing-dynamic-sessions-with-instructions-and-profiles" target="_blank">Composing dynamic sessions with instructions and profiles</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2026/242/4/7f05515d-be1a-43a0-9962-a1f77f115666/downloads/wwdc2026-242_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2026/242/4/7f05515d-be1a-43a0-9962-a1f77f115666/downloads/wwdc2026-242_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+							
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2026/242/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="7.0">Hello everyone! </span></span><span class="sentence"><span data-start="8.0">And thank you for joining us! </span></span><span class="sentence"><span data-start="10.0">My name is Erik. </span></span><span class="sentence"><span data-start="11.0">And I'm Oliver. </span></span><span class="sentence"><span data-start="12.0">Today, we're going to dig into a new set of APIs that open up whole new possibilities </span></span><span class="sentence"><span data-start="16.0">for your apps; </span></span><span class="sentence"><span data-start="18.0">Dynamic profiles! </span></span><span class="sentence"><span data-start="19.0">But before we dive into the code, we want to lay the groundwork by identifying </span></span><span class="sentence"><span data-start="24.0">the problems these APIs solve, and our philosophy behind their design. </span></span><span class="sentence"><span data-start="29.0">The first challenge these APIs solve is context management. </span></span><span class="sentence"><span data-start="33.0">In long running sessions, dynamic profiles let you trim or summarize the transcript </span></span><span class="sentence"><span data-start="38.0">to keep it within the model's context window. </span></span><span class="sentence"><span data-start="40.0">The second problem these APIs solve is establishing boundaries. </span></span><span class="sentence"><span data-start="45.0">When using multiple models, you should design around capability and cost considerations. </span></span><span class="sentence"><span data-start="50.0">Dynamic profiles give you that option. </span></span><span class="sentence"><span data-start="53.0">This field is changing week-to-week. </span></span><span class="sentence"><span data-start="56.0">The primitives that we're introducing are designed to be flexible, </span></span><span class="sentence"><span data-start="60.0">ensuring it's possible to build today's abstractions, and tomorrow's. </span></span><span class="sentence"><span data-start="64.0">Exactly! </span></span><span class="sentence"><span data-start="65.0">Dynamic profiles enable context engineering, defining model boundaries, </span></span><span class="sentence"><span data-start="70.0">and can be scaffolded into just about any architecture. </span></span><span class="sentence"><span data-start="73.0">And it's in that spirit today that we're announcing a new package; </span></span><span class="sentence"><span data-start="77.0">Foundation Models framework utilities. </span></span><span class="sentence"><span data-start="80.0">Utilities is an open source Swift package </span></span><span class="sentence"><span data-start="83.0">that houses components helpful for building agentic experiences. </span></span><span class="sentence"><span data-start="87.0">It will be updated in between OS releases and give you access to emerging </span></span><span class="sentence"><span data-start="92.0">or experimental patterns, all backed by dynamic profiles. </span></span><span class="sentence"><span data-start="96.0">So now that we've set the stage, let's jump into our agenda. </span></span><span class="sentence"><span data-start="100.0">In the first half of this video, </span></span><span class="sentence"><span data-start="101.0">Oliver is going to teach you about the mechanics of dynamic profiles. </span></span><span class="sentence"><span data-start="106.0">In the second half, I'll rejoin to cover some advanced topics </span></span><span class="sentence"><span data-start="109.0">related to orchestration patterns. </span></span><span class="sentence"><span data-start="111.0">Finally, we'll wrap up with a foray into performance and accuracy considerations. </span></span><span class="sentence"><span data-start="117.0">So with that, it's over to you Oliver! </span></span><span class="sentence"><span data-start="119.0">Thanks Erik.</p><p></span></span><span class="sentence"><span data-start="121.0">With the introduction of the LanguageModel protocol </span></span><span class="sentence"><span data-start="123.0">and PrivateCloudComputeLanguageModel, </span></span><span class="sentence"><span data-start="125.0">you now have more models than ever to choose from. </span></span><span class="sentence"><span data-start="128.0">DynamicProfile is a new API that gives you the ability to switch models </span></span><span class="sentence"><span data-start="133.0">within your LanguageModelSession, </span></span><span class="sentence"><span data-start="135.0">providing you with the flexibility to select the best configuration </span></span><span class="sentence"><span data-start="139.0">for the task at hand.</p><p></span></span><span class="sentence"><span data-start="141.0">DynamicProfile is the foundation on which you can build many useful abstractions, </span></span><span class="sentence"><span data-start="146.0">such as agents or skills.</p><p></span></span><span class="sentence"><span data-start="148.0">Today, I'll give you a tour of the API starting with leveraging multiple models, </span></span><span class="sentence"><span data-start="153.0">before diving into transcript considerations </span></span><span class="sentence"><span data-start="156.0">and finishing with session lifecycle events. </span></span><span class="sentence"><span data-start="159.0">Let's start by looking at an example.</p><p></span></span><span class="sentence"><span data-start="163.0">I'm working on a craft app called Origami </span></span><span class="sentence"><span data-start="165.0">which can produce both origami and crochet tutorials.</p><p></span></span><span class="sentence"><span data-start="170.0">Here, the user will upload images and our app will help them </span></span><span class="sentence"><span data-start="173.0">brainstorm ideas using the image as inspiration.</p><p></span></span><span class="sentence"><span data-start="178.0">The user can provide feedback on the shortlist of ideas </span></span><span class="sentence"><span data-start="181.0">before a tutorial is generated for the selected concept. </span></span><span class="sentence"><span data-start="185.0">While the user works through the tutorial, they can upload in-progress photos </span></span><span class="sentence"><span data-start="189.0">and get advice on their technique.</p><p></span></span><span class="sentence"><span data-start="192.0">Each stage in the app requires shared context but individually, </span></span><span class="sentence"><span data-start="197.0">they have a unique set of priorities. </span></span><span class="sentence"><span data-start="200.0">They may benefit from a diverse set of models, </span></span><span class="sentence"><span data-start="203.0">with different instructions and generation options.</p><p></span></span><span class="sentence"><span data-start="207.0">These configurations are agents - they act on your app's behalf, </span></span><span class="sentence"><span data-start="211.0">and are configured with a particular goal and set of capabilities in mind. </span></span><span class="sentence"><span data-start="216.0">DynamicProfile allows you to declare individual Profiles, </span></span><span class="sentence"><span data-start="219.0">which represent a configuration state or agent in your LanguageModelSession.</p><p></span></span><span class="sentence"><span data-start="224.0">A Profile is made up of instructions, tools, and modifiers </span></span><span class="sentence"><span data-start="228.0">for configuring things like the model, temperature, samplingMode and more. </span></span><span class="sentence"><span data-start="234.0">So let's start by declaring a DynamicProfile for our craft experience.</p><p></span></span><span class="sentence"><span data-start="239.0">Here, we have an Observable class called CraftOrchestrator </span></span><span class="sentence"><span data-start="243.0">that will track the different phases of the app. </span></span><span class="sentence"><span data-start="247.0">We'll focus on the brainstorming phase first, </span></span><span class="sentence"><span data-start="249.0">which is used for presenting different craft project ideas to the user.</p><p></span></span><span class="sentence"><span data-start="255.0">Here, our new profile has some instructions </span></span><span class="sentence"><span data-start="258.0">explaining its goal </span></span><span class="sentence"><span data-start="260.0">and a tool for generating titles.</p><p></span></span><span class="sentence"><span data-start="263.0">Because origami is a complicated craft, </span></span><span class="sentence"><span data-start="266.0">let's also include some additional instructions and tools </span></span><span class="sentence"><span data-start="269.0">but only when the user is working on an origami project.</p><p></span></span><span class="sentence"><span data-start="274.0">OrigamiExpert makes use of another new type called DynamicInstructions. </span></span><span class="sentence"><span data-start="280.0">DynamicInstructions enables grouping of relevant tools and instructions together </span></span><span class="sentence"><span data-start="284.0">into a single component that can be reused throughout your codebase.</p><p></span></span><span class="sentence"><span data-start="289.0">OrigamiExpert contains knowledge and tools </span></span><span class="sentence"><span data-start="293.0">that can be reused every time we're prompting a model about origami. </span></span><span class="sentence"><span data-start="298.0">DynamicInstructions are also composable </span></span><span class="sentence"><span data-start="301.0">so nesting OrigamiExpert inside another DynamicInstructions body </span></span><span class="sentence"><span data-start="306.0">will concatenate the instructions and tools together. </span></span><span class="sentence"><span data-start="310.0">Here, we've created BrainstormFacilitator to hold our profile's instructions. </span></span><span class="sentence"><span data-start="315.0">Now we can clean up our brainstorming profile using the new declaration. </span></span><span class="sentence"><span data-start="320.0">Since brainstorming requires both a broad knowledge of crafts and creative thinking, </span></span><span class="sentence"><span data-start="326.0">this profile will use PrivateCloudComputeLanguageModel, </span></span><span class="sentence"><span data-start="329.0">which is a new model available in Foundation Models.</p><p></span></span><span class="sentence"><span data-start="333.0">Be sure to check out the talk from Louis </span></span><span class="sentence"><span data-start="335.0">on PCC in Foundation Models to learn more about what this model </span></span><span class="sentence"><span data-start="339.0">has to offer. </span></span><span class="sentence"><span data-start="341.0">We'll also set the temperature to 1, </span></span><span class="sentence"><span data-start="343.0">to allow the model to produce more creative responses.</p><p></span></span><span class="sentence"><span data-start="347.0">We've just defined our first agent using DynamicProfiles.</p><p></span></span><span class="sentence"><span data-start="353.0">Let's move on to the next mode in our profile: planning.</p><p></span></span><span class="sentence"><span data-start="357.0">The "planning" profile is responsible for creating directions </span></span><span class="sentence"><span data-start="361.0">for an agreed upon craft project.</p><p></span></span><span class="sentence"><span data-start="363.0">Again, we'll use PCCLanguageModel since this requires in-depth knowledge of crafts.</p><p></span></span><span class="sentence"><span data-start="370.0">We'll also configure reasoningLevel, </span></span><span class="sentence"><span data-start="372.0">which is a capability available to most server models. </span></span><span class="sentence"><span data-start="375.0">This controls the model's capacity to think through the problem </span></span><span class="sentence"><span data-start="378.0">before responding. </span></span><span class="sentence"><span data-start="380.0">Since generating a tutorial is complex, we'll set it to deep.</p><p></span></span><span class="sentence"><span data-start="385.0">Lastly, the "reviewing" phase provides advice and guidance </span></span><span class="sentence"><span data-start="389.0">as the user works through the tutorial.</p><p></span></span><span class="sentence"><span data-start="392.0">To save on unnecessary server calls, this makes use of SystemLanguageModel.</p><p></span></span><span class="sentence"><span data-start="398.0">And just like that, we've finished defining our crafting DynamicProfile.</p><p></span></span><span class="sentence"><span data-start="403.0">To make use of DynamicProfile in your session, </span></span><span class="sentence"><span data-start="406.0">it's as simple as using the new LanguageModelSession initializer.</p><p></span></span><span class="sentence"><span data-start="411.0">Note that the body of a DynamicProfile is re-evaluated </span></span><span class="sentence"><span data-start="415.0">each time the model is prompted, </span></span><span class="sentence"><span data-start="417.0">so as the app moves between each mode, </span></span><span class="sentence"><span data-start="420.0">the persona of the LanguageModelSession changes.</p><p></span></span><span class="sentence"><span data-start="424.0">You can think of this as swapping hats, or switching agents. </span></span><span class="sentence"><span data-start="427.0">You can move from brainstorming </span></span><span class="sentence"><span data-start="429.0">to planning, </span></span><span class="sentence"><span data-start="431.0">to reviewing. </span></span><span class="sentence"><span data-start="432.0">All by changing the mode.</p><p></span></span><span class="sentence"><span data-start="434.0">You've now seen how you can route between different models using DynamicProfile. </span></span><span class="sentence"><span data-start="439.0">But it's important to consider that each model may have different context size limits.</p><p></span></span><span class="sentence"><span data-start="445.0">Our craft example switches between PCCLanguageModel and SystemLanguageModel. </span></span><span class="sentence"><span data-start="451.0">When moving between models, </span></span><span class="sentence"><span data-start="452.0">you may need to trim unnecessary entries to stay within the context size. </span></span><span class="sentence"><span data-start="457.0">But that's not the only reason for adjusting the model's context. </span></span><span class="sentence"><span data-start="460.0">You can also improve the model's focus by removing irrelevant entries, </span></span><span class="sentence"><span data-start="464.0">or redact private information from existing entries </span></span><span class="sentence"><span data-start="468.0">when moving to a less private model.</p><p></span></span><span class="sentence"><span data-start="471.0">The transcript is LanguageModelSession's representation of the model's context. </span></span><span class="sentence"><span data-start="476.0">DynamicInstructions offers one way to modify the transcript. </span></span><span class="sentence"><span data-start="480.0">More specifically, it allows modifying the instructions entry. </span></span><span class="sentence"><span data-start="485.0">For updating the remaining entries, </span></span><span class="sentence"><span data-start="487.0">we'll use a window into the transcript called "history".</p><p></span></span><span class="sentence"><span data-start="492.0">Dropping tool calls is one easy way to trim history. </span></span><span class="sentence"><span data-start="496.0">Let's take a look at how you'd implement this.</p><p></span></span><span class="sentence"><span data-start="500.0">historyTransform can be applied to a profile </span></span><span class="sentence"><span data-start="503.0">to transform the history prior to prompting the model.</p><p></span></span><span class="sentence"><span data-start="507.0">This is the opportune time to filter out entries </span></span><span class="sentence"><span data-start="510.0">that may not be necessary for the request.</p><p></span></span><span class="sentence"><span data-start="513.0">Applying a transformation on our "reviewing" profile </span></span><span class="sentence"><span data-start="516.0">helps keep the transcript within the on device model's context size. </span></span><span class="sentence"><span data-start="521.0">Transforms don't permanently mutate the session's transcript. </span></span><span class="sentence"><span data-start="525.0">Instead, they're local transformations applied prior to prompting the model.</p><p></span></span><span class="sentence"><span data-start="529.0">This means you don't need to worry about losing context </span></span><span class="sentence"><span data-start="532.0">that may become relevant at a later point.</p><p></span></span><span class="sentence"><span data-start="535.0">Our historyTransform has a lot going on. </span></span><span class="sentence"><span data-start="538.0">Let me show you how we can use custom modifiers </span></span><span class="sentence"><span data-start="541.0">to hide the complexity of our transform.</p><p></span></span><span class="sentence"><span data-start="544.0">First, we'll declare a new type </span></span><span class="sentence"><span data-start="546.0">that conforms to DynamicProfileModifier </span></span><span class="sentence"><span data-start="549.0">and apply our historyTransform.</p><p></span></span><span class="sentence"><span data-start="552.0">We can then make it available for reuse by implementing an extension </span></span><span class="sentence"><span data-start="556.0">on DynamicProfile. </span></span><span class="sentence"><span data-start="558.0">Any new Profiles that would benefit from reducing context </span></span><span class="sentence"><span data-start="562.0">can now utilize the new modifier.</p><p></span></span><span class="sentence"><span data-start="565.0">We've made a number of useful modifiers available in the new Foundation Models </span></span><span class="sentence"><span data-start="569.0">framework utilities package. </span></span><span class="sentence"><span data-start="571.0">We encourage you to take a look. </span></span><span class="sentence"><span data-start="574.0">Custom modifiers are a great way to build </span></span><span class="sentence"><span data-start="577.0">reusable configuration for your declarations.</p><p></span></span><span class="sentence"><span data-start="580.0">But transforms aren't the only way that you can influence the transcript. </span></span><span class="sentence"><span data-start="584.0">Let's take a look at another more stateful approach.</p><p></span></span><span class="sentence"><span data-start="589.0">At certain points in the session, you may need to summarize earlier entries </span></span><span class="sentence"><span data-start="593.0">from the existing transcript to reclaim context.</p><p></span></span><span class="sentence"><span data-start="597.0">Doing this after each model's response </span></span><span class="sentence"><span data-start="600.0">provides a clear boundary in the session's lifecycle.</p><p></span></span><span class="sentence"><span data-start="604.0">Let's take a look at how we can perform our summarize operation </span></span><span class="sentence"><span data-start="607.0">after each response using a new set of modifiers.</p><p></span></span><span class="sentence"><span data-start="611.0">Lifecycle modifiers provide access to your profile's progress </span></span><span class="sentence"><span data-start="616.0">by giving you the opportunity to run imperative code </span></span><span class="sentence"><span data-start="619.0">directly in your profile declaration. </span></span><span class="sentence"><span data-start="622.0">This can be useful for updating state </span></span><span class="sentence"><span data-start="624.0">external to your session, like reflecting progress in UI. </span></span><span class="sentence"><span data-start="628.0">But it's also useful for internal state updates, </span></span><span class="sentence"><span data-start="631.0">like changing the mode in our craft profile or modifying the session's history.</p><p></span></span><span class="sentence"><span data-start="637.0">Let's use the onResponse modifier to mutate the history </span></span><span class="sentence"><span data-start="641.0">at the response boundary that I mentioned earlier. </span></span><span class="sentence"><span data-start="644.0">You'll notice this is also making use of another new concept: session properties. </span></span><span class="sentence"><span data-start="649.0">Session properties allow you to define state </span></span><span class="sentence"><span data-start="652.0">that's accessible from any Tool or Profile. </span></span><span class="sentence"><span data-start="655.0">The history property that we just used is a built-in property </span></span><span class="sentence"><span data-start="659.0">provided by the framework. </span></span><span class="sentence"><span data-start="661.0">It captures the session's history and can be used as an alternative </span></span><span class="sentence"><span data-start="664.0">to historyTransform for updating the transcript. </span></span><span class="sentence"><span data-start="668.0">Keep in mind that the history property is lossy </span></span><span class="sentence"><span data-start="672.0">and its changes will be reflected across all profiles in the session. </span></span><span class="sentence"><span data-start="676.0">For lossless transformations targeted to specific profiles, </span></span><span class="sentence"><span data-start="681.0">you should prefer historyTransform. </span></span><span class="sentence"><span data-start="683.0">In addition to history, you can also create your own session properties. </span></span><span class="sentence"><span data-start="688.0">Let's create a new property to store our conversation summary when onResponse is called.</p><p></span></span><span class="sentence"><span data-start="694.0">You can declare properties using the @SessionPropertyEntry macro </span></span><span class="sentence"><span data-start="698.0">within an extension on SessionPropertyValues. </span></span><span class="sentence"><span data-start="701.0">All session properties are mutable and must have an initial value. </span></span><span class="sentence"><span data-start="706.0">Here, we've declared our summary as an optional string. </span></span><span class="sentence"><span data-start="709.0">Each Profile can now read the value of the summary </span></span><span class="sentence"><span data-start="712.0">by accessing the session property that we just declared. </span></span><span class="sentence"><span data-start="716.0">We'll include the summary in our profile's instructions to ensure they have the context </span></span><span class="sentence"><span data-start="721.0">on the transcript entries that were dropped.</p><p></span></span><span class="sentence"><span data-start="725.0">Any profile can write to the property and changes will be visible across the session.</p><p></span></span><span class="sentence"><span data-start="732.0">Now let me produce a conversation summary for you.</p><p></span></span><span class="sentence"><span data-start="735.0">Use lifecycle modifiers to run code at specific points in the session. </span></span><span class="sentence"><span data-start="740.0">Use the history property to update the session's history for all profiles. </span></span><span class="sentence"><span data-start="745.0">And use custom session properties </span></span><span class="sentence"><span data-start="747.0">for storing state that's shared by all session components. </span></span><span class="sentence"><span data-start="751.0">And with that, I'll hand it back to Erik </span></span><span class="sentence"><span data-start="753.0">to teach you about agent orchestration. </span></span><span class="sentence"><span data-start="756.0">Thanks Oliver! </span></span><span class="sentence"><span data-start="758.0">Hopefully, you're starting to develop an intuition for how profiles can be used </span></span><span class="sentence"><span data-start="761.0">to build things like agents. </span></span><span class="sentence"><span data-start="763.0">Let's take a look at two common patterns for orchestrating agentic experiences.</p><p></span></span><span class="sentence"><span data-start="769.0">We like to refer to these patterns as baton-pass and phone-a-friend.</p><p></span></span><span class="sentence"><span data-start="774.0">Baton-pass is a collaboration and phone-a-friend is a consultation. </span></span><span class="sentence"><span data-start="780.0">Let's look at baton-pass first.</p><p></span></span><span class="sentence"><span data-start="783.0">In this pattern, there are two or more profiles, </span></span><span class="sentence"><span data-start="786.0">typically each leveraging different models.</p><p></span></span><span class="sentence"><span data-start="790.0">There also needs to be a variable that controls which profile is active.</p><p></span></span><span class="sentence"><span data-start="796.0">Finally, we give each profile a tool that allows the model to set that variable.</p><p></span></span><span class="sentence"><span data-start="803.0">Together, these pieces make up the baton-pass pattern.</p><p></span></span><span class="sentence"><span data-start="808.0">If we're currently brainstorming and ask how to fold a crane, </span></span><span class="sentence"><span data-start="811.0">the brainstorm profile will call a tool to pass the baton to the tutorial profile. </span></span><span class="sentence"><span data-start="817.0">A tool output signals a successful handoff, and the tutorial profile produces </span></span><span class="sentence"><span data-start="822.0">the final answer.</p><p></span></span><span class="sentence"><span data-start="824.0">The most important attributes of the baton-pass pattern </span></span><span class="sentence"><span data-start="828.0">are that the full transcript history is visible to both profiles, </span></span><span class="sentence"><span data-start="832.0">and that the profile that receives the baton </span></span><span class="sentence"><span data-start="835.0">can carry it across the finish line and provide the final response.</p><p></span></span><span class="sentence"><span data-start="840.0">Both of those attributes will be in contrast to the next pattern we look at: </span></span><span class="sentence"><span data-start="845.0">phone-a-friend.</p><p></span></span><span class="sentence"><span data-start="848.0">In the phone-a-friend pattern, you also rely on tool calling. </span></span><span class="sentence"><span data-start="852.0">The key difference is that instead of toggling a variable, </span></span><span class="sentence"><span data-start="856.0">the tool spawns a short-lived session.</p><p></span></span><span class="sentence"><span data-start="860.0">If we ask for a fun project for kids, </span></span><span class="sentence"><span data-start="863.0">the model may reason that it needs a title for the project, </span></span><span class="sentence"><span data-start="866.0">and call its phone-a-friend tool to consult with the title profile.</p><p></span></span><span class="sentence"><span data-start="871.0">The phone-a-friend tool spawns a new session with an independent transcript </span></span><span class="sentence"><span data-start="876.0">prompts it, and then delivers the response back as tool output.</p><p></span></span><span class="sentence"><span data-start="882.0">The child session disappears, and the parent session </span></span><span class="sentence"><span data-start="885.0">produces the final response. </span></span><span class="sentence"><span data-start="887.0">The most important attributes of the phone-a-friend pattern </span></span><span class="sentence"><span data-start="891.0">are that the transcripts for each profile are isolated, </span></span><span class="sentence"><span data-start="894.0">and that the parent profile is always responsible for giving the final answer.</p><p></span></span><span class="sentence"><span data-start="900.0">Baton-pass and phone-a-friend are good tools to have in your belt, </span></span><span class="sentence"><span data-start="904.0">but there are other options as well.</p><p></span></span><span class="sentence"><span data-start="907.0">For example, the Foundation Models framework utilities package </span></span><span class="sentence"><span data-start="910.0">houses a Skills type, which you may be familiar with as a popular pattern </span></span><span class="sentence"><span data-start="915.0">for procedural context loading.</p><p></span></span><span class="sentence"><span data-start="918.0">So now that you've got a grasp on the many ways tools can be used for orchestration, </span></span><span class="sentence"><span data-start="922.0">we're going to look at a new knob you can use </span></span><span class="sentence"><span data-start="924.0">to exert control over when tool calls happen - </span></span><span class="sentence"><span data-start="926.0">Tool calling mode.</p><p></span></span><span class="sentence"><span data-start="929.0">Tool calling mode has three options: </span></span><span class="sentence"><span data-start="932.0">allowed, disallowed, and required. </span></span><span class="sentence"><span data-start="936.0">The default value is "allowed", which is the existing behavior. </span></span><span class="sentence"><span data-start="940.0">The model may produce a tool call or it may respond directly. </span></span><span class="sentence"><span data-start="944.0">This is the option to use when you just don't know if tools will be necessary or not, </span></span><span class="sentence"><span data-start="949.0">which is the most common case.</p><p></span></span><span class="sentence"><span data-start="952.0">"disallowed" prevents the model from calling tools. </span></span><span class="sentence"><span data-start="955.0">This can be helpful if the user navigates into a part of your app </span></span><span class="sentence"><span data-start="959.0">where the session's tools are known to be irrelevant.</p><p></span></span><span class="sentence"><span data-start="963.0">Finally, "required" means that the model can only call tools. </span></span><span class="sentence"><span data-start="967.0">And this can be particularly useful in agentic systems that represent </span></span><span class="sentence"><span data-start="971.0">all actions as tool calls.</p><p></span></span><span class="sentence"><span data-start="975.0">If you're using profiles, you can specify tool calling mode with a modifier.</p><p></span></span><span class="sentence"><span data-start="981.0">If you're not using a profile, tool calling mode can be set via </span></span><span class="sentence"><span data-start="985.0">GenerationOptions when calling respond(to:).</p><p></span></span><span class="sentence"><span data-start="989.0">Here's the most important thing to remember. </span></span><span class="sentence"><span data-start="993.0">When tool calling is required, the model is essentially in a while loop - </span></span><span class="sentence"><span data-start="997.0">it is your job to ensure that there is an exit condition of some kind.</p><p></span></span><span class="sentence"><span data-start="1003.0">One good option is to conditionalize the tool call mode on a variable.</p><p></span></span><span class="sentence"><span data-start="1008.0">Here, we're requiring tool calls until the model calls the database tool.</p><p></span></span><span class="sentence"><span data-start="1015.0">A second, more forceful option is to equip your model with a final answer tool </span></span><span class="sentence"><span data-start="1020.0">that throws an error. </span></span><span class="sentence"><span data-start="1022.0">Throwing an error aborts the tool calling loop </span></span><span class="sentence"><span data-start="1024.0">and immediately returns control flow to you.</p><p></span></span><span class="sentence"><span data-start="1028.0">By default, when you throw an error from a tool, or when you cancel a response, </span></span><span class="sentence"><span data-start="1032.0">your session's transcript will roll back to its previous state.</p><p></span></span><span class="sentence"><span data-start="1038.0">For advanced use cases where you want to allow cancelling part way through a response </span></span><span class="sentence"><span data-start="1042.0">and then resuming again, you need to keep your transcript in state after an error.</p><p></span></span><span class="sentence"><span data-start="1049.0">We've added new API to enable this. </span></span><span class="sentence"><span data-start="1052.0">If you're using profiles, you can now set "transcriptErrorHandlingPolicy" </span></span><span class="sentence"><span data-start="1057.0">using a modifier. </span></span><span class="sentence"><span data-start="1059.0">If you're not using a profile, you can set it directly on your session.</p><p></span></span><span class="sentence"><span data-start="1065.0">The two options are ".revertTranscript" and ".preserveTranscript".</p><p></span></span><span class="sentence"><span data-start="1070.0">When using ".preserveTranscript", the onus is on you to put your transcript back </span></span><span class="sentence"><span data-start="1076.0">into a good state if you intend to continue using your session.</p><p></span></span><span class="sentence"><span data-start="1081.0">To facilitate that, the "transcript" property on session is now mutable. </span></span><span class="sentence"><span data-start="1087.0">Remember though, you can only modify the transcript when the session's </span></span><span class="sentence"><span data-start="1091.0">"isResponding" property is false. </span></span><span class="sentence"><span data-start="1094.0">Attempting to mutate the transcript during a response is a programmer error.</p><p></span></span><span class="sentence"><span data-start="1101.0">Now that we've taken a look at our new APIs, we need to talk about </span></span><span class="sentence"><span data-start="1104.0">the implications of mutating the transcript on performance and accuracy.</p><p></span></span><span class="sentence"><span data-start="1109.0">Key-value, or KV caches are an important optimization mechanism </span></span><span class="sentence"><span data-start="1113.0">in large language models </span></span><span class="sentence"><span data-start="1115.0">and they can be invalidated by transcript mutations.</p><p></span></span><span class="sentence"><span data-start="1119.0">Generally, appending to the transcript preserves the KV cache, </span></span><span class="sentence"><span data-start="1123.0">and minimizes the time-to-firsttoken.</p><p></span></span><span class="sentence"><span data-start="1127.0">If you rewrite history by removing entries, </span></span><span class="sentence"><span data-start="1131.0">changing the attached tools, or updating the instructions, </span></span><span class="sentence"><span data-start="1134.0">that will typically trigger a cache invalidation, and can increase latency.</p><p></span></span><span class="sentence"><span data-start="1139.0">Now, we didn't talk about this last year because we intentionally shaped </span></span><span class="sentence"><span data-start="1144.0">LanguageModelsSession APIs to be append only. </span></span><span class="sentence"><span data-start="1148.0">By default, they ensured optimal use.</p><p></span></span><span class="sentence"><span data-start="1152.0">But this year, we're taking the training wheels off, so to say.</p><p></span></span><span class="sentence"><span data-start="1158.0">It's important to understand that different models have different caching behavior </span></span><span class="sentence"><span data-start="1163.0">and the only way to be certain is by measuring.</p><p></span></span><span class="sentence"><span data-start="1167.0">The best way to do that is the upgraded Foundation Models Instrument in Xcode.</p><p></span></span><span class="sentence"><span data-start="1173.0">For more about detecting cache invalidations with Instruments, </span></span><span class="sentence"><span data-start="1176.0">make sure to check out our video on debugging and profiling.</p><p></span></span><span class="sentence"><span data-start="1181.0">In addition to performance implications, the other thing you have to be careful about </span></span><span class="sentence"><span data-start="1185.0">when rewriting history is accuracy, </span></span><span class="sentence"><span data-start="1188.0">because it's possible to confuse the model.</p><p></span></span><span class="sentence"><span data-start="1191.0">Let's say I have a session where I asked the model to think of fun </span></span><span class="sentence"><span data-start="1195.0">origami project names.</p><p></span></span><span class="sentence"><span data-start="1198.0">And then let's say I add a generate title tool to the session, </span></span><span class="sentence"><span data-start="1204.0">and prompt it for more ideas. </span></span><span class="sentence"><span data-start="1206.0">What do you expect will happen next? </span></span><span class="sentence"><span data-start="1209.0">If we're lucky, the model will use the tool like we want.</p><p></span></span><span class="sentence"><span data-start="1214.0">But it's also possible that the model will notice it previously generated titles </span></span><span class="sentence"><span data-start="1220.0">without the tool, </span></span><span class="sentence"><span data-start="1222.0">and may think it's supposed to do that again. </span></span><span class="sentence"><span data-start="1225.0">That's not what we want. Our history modification confused the model.</p><p></span></span><span class="sentence"><span data-start="1230.0">When you start to get into nuanced transcript modifications like this, </span></span><span class="sentence"><span data-start="1234.0">it becomes even more important to use the Evaluations framework to create eval sets </span></span><span class="sentence"><span data-start="1239.0">and quantify the effect of context engineering strategies. </span></span><span class="sentence"><span data-start="1243.0">Data driven optimization is the only way to be confident. </span></span><span class="sentence"><span data-start="1248.0">I highly recommend watching all of our videos about the evaluations framework.</p><p></span></span><span class="sentence"><span data-start="1253.0">Alright, that brings us to the end of our section on performance and accuracy.</p><p></span></span><span class="sentence"><span data-start="1258.0">That was a lot! </span></span><span class="sentence"><span data-start="1260.0">Are you ready to bring it home Oliver? </span></span><span class="sentence"><span data-start="1262.0">You know it. </span></span><span class="sentence"><span data-start="1263.0">We've shown you how dynamic profiles allow you to steer model behavior and manage </span></span><span class="sentence"><span data-start="1268.0">your session's transcript. </span></span><span class="sentence"><span data-start="1269.0">We talked through patterns like phone-a-friend and baton-pass, </span></span><span class="sentence"><span data-start="1273.0">tool calling mode, manual transcript management, and even KV caches. </span></span><span class="sentence"><span data-start="1277.0">And we hope you're as enthusiastic about </span></span><span class="sentence"><span data-start="1279.0">Foundation Models framework utilities as we are!</p><p></span></span><span class="sentence"><span data-start="1282.0">Next, try playing around with the sample app. </span></span><span class="sentence"><span data-start="1285.0">Or test out PCC together with the revamped Xcode instrument.</p><p></span></span><span class="sentence"><span data-start="1292.0">Until next time, thanks for watching. </span></span><span class="sentence"><span data-start="1294.0">Thank you!</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>5:04 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=304" data-start-time="304">DynamicInstructions</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// DynamicInstructions</span>
+  
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">BrainstormFacilitator</span>: <span class="syntax-title class_">DynamicInstructions</span> {
+      <span class="syntax-keyword">var</span> orchestrator: <span class="syntax-type">CraftOrchestrator</span>
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicInstructions</span> {
+          <span class="syntax-type">Instructions</span> {
+              <span class="syntax-string">&quot;You are a warm and friendly expert crafting brainstorm facilitator.&quot;</span>
+          }
+          <span class="syntax-comment">// Tools</span>
+          <span class="syntax-type">GenerateProjectTitle</span>()
+          <span class="syntax-comment">// Conditionally include Origami knowledge</span>
+          <span class="syntax-keyword">if</span> orchestrator.techniques.contains(.origami) {
+              <span class="syntax-type">OrigamiExpert</span>()
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>6:41 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=401" data-start-time="401">DynamicProfile</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// DynamicProfile</span>
+
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">CraftProfile</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-keyword">var</span> orchestrator: <span class="syntax-type">CraftOrchestrator</span>
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-keyword">switch</span> orchestrator.mode {
+          <span class="syntax-keyword">case</span> .brainstorming:
+              <span class="syntax-type">Profile</span> { <span class="syntax-type">BrainstormFacilitator</span>(orchestrator: orchestrator) }
+                  .model(orchestrator.pccLanguageModel)
+                  .temperature(<span class="syntax-number">1</span>)
+          <span class="syntax-keyword">case</span> .planning:
+              <span class="syntax-type">Profile</span> { <span class="syntax-type">TutorialAuthor</span>(orchestrator: orchestrator) }
+                  .model(orchestrator.pccLanguageModel)
+                  .reasoningLevel(.deep)
+          <span class="syntax-keyword">case</span> .reviewing:
+              <span class="syntax-type">Profile</span> { <span class="syntax-type">CraftCoach</span>() }
+                  .model(orchestrator.systemLanguageModel)
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>6:43 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=403" data-start-time="403">Initialize your session with your dynamic profile</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Initialize your session with your dynamic profile</span>
+  <span class="syntax-keyword">let</span> session <span class="syntax-operator">=</span> <span class="syntax-type">LanguageModelSession</span>(profile: <span class="syntax-type">CraftProfile</span>(orchestrator: orchestrator))</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>8:33 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=513" data-start-time="513">Transcript management</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Transcript management</span>
+  
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">CraftProfile</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-keyword">var</span> orchestrator: <span class="syntax-type">CraftOrchestrator</span>
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-keyword">switch</span> orchestrator.mode {
+          <span class="syntax-keyword">case</span> .reviewing:
+              <span class="syntax-type">Profile</span> { <span class="syntax-type">CraftCoach</span>() }
+                  .model(orchestrator.systemLanguageModel)
+                  .historyTransform { history <span class="syntax-keyword">in</span>
+                      <span class="syntax-comment">// Update the history for your profile</span>
+                      <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> latestResponseIndex <span class="syntax-operator">=</span> lastResponseEntryIndex(history) <span class="syntax-keyword">else</span> {
+                          <span class="syntax-keyword">return</span> history
+                      }
+                      <span class="syntax-keyword">let</span> filteredHistory <span class="syntax-operator">=</span> history[<span class="syntax-number">0</span><span class="syntax-operator">..&lt;</span>latestResponseIndex].filter { entry <span class="syntax-keyword">in</span>
+                          isToolCallsOrToolOutput(entry)
+                      }
+                      <span class="syntax-keyword">return</span> filteredHistory <span class="syntax-operator">+</span> history[latestResponseIndex<span class="syntax-operator">...</span>]
+                  }
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>9:15 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=555" data-start-time="555">Custom modifiers</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Custom modifiers</span>
+  
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">DroppingToolCallsProfileModifier</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfileModifier</span> {
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">body</span>(<span class="syntax-params">content</span>: <span class="syntax-type">Content</span>) -&gt; <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicProfile</span> {
+          content
+              .historyTransform { history <span class="syntax-keyword">in</span>
+                  <span class="syntax-keyword">guard</span> <span class="syntax-keyword">let</span> latestResponseIndex <span class="syntax-operator">=</span> lastResponseEntryIndex(history) <span class="syntax-keyword">else</span> {
+                      <span class="syntax-keyword">return</span> history
+                  }
+                  <span class="syntax-keyword">let</span> filteredHistory <span class="syntax-operator">=</span> history[<span class="syntax-number">0</span><span class="syntax-operator">..&lt;</span>latestResponseIndex].filter { entry <span class="syntax-keyword">in</span>
+                      isToolCallsOrToolOutput(entry)
+                  }
+                  <span class="syntax-keyword">return</span> filteredHistory <span class="syntax-operator">+</span> history[latestResponseIndex<span class="syntax-operator">...</span>]
+              }
+      }
+  }
+
+  <span class="syntax-keyword">extension</span> <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">droppingCompletedToolCalls</span>() -&gt; <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-keyword">self</span>.modifier(<span class="syntax-type">DroppingToolCallsProfileModifier</span>())
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>9:27 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=567" data-start-time="567">History management modifiers</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// History management modifiers</span>
+
+  <span class="syntax-keyword">import</span> FoundationModelsUtilities
+
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">CraftProfile</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-keyword">var</span> orchestrator: <span class="syntax-type">CraftOrchestrator</span>
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-keyword">switch</span> orchestrator.mode {
+          <span class="syntax-keyword">case</span> .reviewing:
+              <span class="syntax-type">Profile</span> { <span class="syntax-type">CraftCoach</span>() }
+                  <span class="syntax-comment">// Keep the most recent 10 entries</span>
+                  <span class="syntax-comment">// after dropping finished tool calls</span>
+                  .rollingWindow(size: .entries(<span class="syntax-number">10</span>))
+                  .droppingCompletedToolCalls()
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>10:48 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=648" data-start-time="648">Lifecycle modifiers</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Lifecycle modifiers</span>
+  
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">CraftProfile</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-meta">@SessionProperty</span>(\.history) <span class="syntax-keyword">var</span> history
+      <span class="syntax-keyword">var</span> orchestrator: <span class="syntax-type">CraftOrchestrator</span>
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-keyword">switch</span> orchestrator.mode {
+          <span class="syntax-keyword">case</span> .planning:
+              <span class="syntax-type">Profile</span> { <span class="syntax-type">TutorialAuthor</span>(orchestrator: orchestrator) }
+                  .model(orchestrator.pccLanguageModel)
+                  .reasoningLevel(.deep)
+                  .onResponse {
+                      <span class="syntax-comment">// Update history</span>
+                      <span class="syntax-keyword">if</span> history.count <span class="syntax-operator">&gt;</span> <span class="syntax-number">50</span>, <span class="syntax-keyword">let</span> responseIndex <span class="syntax-operator">=</span> lastResponseIndex(history) {
+                          history <span class="syntax-operator">=</span> history[responseIndex<span class="syntax-operator">...</span>]
+                      }
+                  }
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>11:40 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=700" data-start-time="700">Declare a custom session property</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Session properties — declaration</span>
+
+  <span class="syntax-keyword">extension</span> <span class="syntax-title class_">SessionPropertyValues</span> {
+      <span class="syntax-meta">@SessionPropertyEntry</span> <span class="syntax-keyword">var</span> summary: <span class="syntax-type">String</span>?
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>12:24 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=744" data-start-time="744">Read and write session properties in a profile</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Session properties</span>
+  
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">CraftProfile</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-meta">@SessionProperty</span>(\.history) <span class="syntax-keyword">var</span> history
+      <span class="syntax-meta">@SessionProperty</span>(\.summary) <span class="syntax-keyword">var</span> summary
+      <span class="syntax-keyword">var</span> orchestrator: <span class="syntax-type">CraftOrchestrator</span>
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-keyword">switch</span> orchestrator.mode {
+          <span class="syntax-keyword">case</span> .planning:
+              <span class="syntax-type">Profile</span> {
+                  <span class="syntax-type">TutorialAuthor</span>(orchestrator: orchestrator)
+                  <span class="syntax-keyword">if</span> <span class="syntax-keyword">let</span> summary {
+                      <span class="syntax-type">Instructions</span> { <span class="syntax-string">&quot;Summary: <span class="syntax-subst">\(summary)</span>&quot;</span> }
+                  }
+              }
+              .onResponse {
+                  <span class="syntax-keyword">if</span> history.count <span class="syntax-operator">&gt;</span> <span class="syntax-number">50</span>, <span class="syntax-keyword">let</span> responseIndex <span class="syntax-operator">=</span> lastResponse(history.prefix(<span class="syntax-number">40</span>)) {
+                      summary <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> summarize(history[<span class="syntax-number">0</span><span class="syntax-operator">..&lt;</span>responseIndex])
+                      history <span class="syntax-operator">=</span> history[responseIndex<span class="syntax-operator">...</span>]
+                  }
+              }
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>13:02 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=782" data-start-time="782">Orchestration: baton-pass</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Baton-pass</span>
+  
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">CraftProfile</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-keyword">var</span> orchestrator: <span class="syntax-type">CraftOrchestrator</span>
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-keyword">switch</span> orchestrator.mode {
+          <span class="syntax-keyword">case</span> .brainstorm:
+              <span class="syntax-type">Profile</span> {
+                  <span class="syntax-type">BrainstormInstructions</span>()
+                  <span class="syntax-type">BatonPassTool</span>()
+              }
+              .onToolCall { orchestrator.mode <span class="syntax-operator">=</span> .tutorial }
+              .model(orchestrator.serverModel)
+          <span class="syntax-keyword">case</span> .tutorial:
+              <span class="syntax-type">Profile</span> {
+                  <span class="syntax-type">TutorialInstructions</span>()
+                  <span class="syntax-type">BatonPassTool</span>()
+              }
+              .onToolCall { orchestrator.mode <span class="syntax-operator">=</span> .brainstorm }
+              .model(orchestrator.systemModel)
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>14:14 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=854" data-start-time="854">Orchestration: phone-a-friend</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Phone-a-friend</span>
+
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">CraftProfile</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-type">Profile</span> {
+              <span class="syntax-type">BrainstormInstructions</span>()
+              <span class="syntax-type">PhoneFriendTool</span>(
+                  name: <span class="syntax-string">&quot;generate_title&quot;</span>,
+                  description: <span class="syntax-string">&quot;Generate a creative project title&quot;</span>,
+                  profile: <span class="syntax-type">TitleProfile</span>()
+              )
+          }
+      }
+  }
+
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">PhoneFriendTool</span>&lt;<span class="syntax-title class_">P</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span>&gt;: <span class="syntax-title class_">Tool</span> {
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">call</span>(<span class="syntax-params">arguments</span>: <span class="syntax-type">GeneratedContent</span>) <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; <span class="syntax-type">String</span> {
+          <span class="syntax-keyword">let</span> session <span class="syntax-operator">=</span> <span class="syntax-type">LanguageModelSession</span>(profile: profile())
+          <span class="syntax-keyword">let</span> response <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> session.respond(to: arguments)
+          <span class="syntax-keyword">return</span> response.content
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>15:15 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=915" data-start-time="915">The skills pattern</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// The skills pattern</span>
+  
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">CraftingSkills</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicInstructions</span> {
+      <span class="syntax-keyword">var</span> activations: <span class="syntax-type">SkillActivations</span>
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">DynamicInstructions</span> {
+          <span class="syntax-type">Skills</span>(activations: activations) {
+              <span class="syntax-type">Skill</span>(
+                  name: <span class="syntax-string">&quot;origami_folds&quot;</span>,
+                  description: <span class="syntax-string">&quot;Details about specific types of folds&quot;</span>,
+                  prompt: <span class="syntax-string">&quot;&quot;&quot;
+                      Valley Fold: Paper is folded toward you, creating a V-shaped crease
+                      Mountain Fold: Paper is folded away from you, creating an inverted V
+                      ...
+                      &quot;&quot;&quot;</span>
+              )
+              <span class="syntax-type">Skill</span>(<span class="syntax-operator">...</span>)
+              <span class="syntax-type">Skill</span>(<span class="syntax-operator">...</span>)
+          }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>15:31 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=931" data-start-time="931">Tool calling mode</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Tool calling mode</span>
+  
+  <span class="syntax-keyword">public</span> <span class="syntax-keyword">struct</span> <span class="syntax-title class_">ToolCallingMode</span>: <span class="syntax-title class_">Sendable</span> {
+      <span class="syntax-keyword">public</span> <span class="syntax-keyword">static</span> <span class="syntax-keyword">let</span> allowed: <span class="syntax-type">ToolCallingMode</span>
+      <span class="syntax-keyword">public</span> <span class="syntax-keyword">static</span> <span class="syntax-keyword">let</span> disallowed: <span class="syntax-type">ToolCallingMode</span>
+      <span class="syntax-keyword">public</span> <span class="syntax-keyword">static</span> <span class="syntax-keyword">let</span> <span class="syntax-keyword">required</span>: <span class="syntax-type">ToolCallingMode</span>
+  }
+  
+  <span class="syntax-comment">// Pass tool calling mode as a profile modifier</span>
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">OrigamiExpert</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">LanguageModelSession</span>.<span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-type">Profile</span> {
+              <span class="syntax-type">Instructions</span>(<span class="syntax-string">&quot;You are an origami expert&quot;</span>)
+              <span class="syntax-type">QueryOrigamiDatabaseTool</span>()
+              <span class="syntax-type">ShowDirectionsTool</span>()
+          }
+          .toolCallingMode(.required)
+      }
+  }
+
+  <span class="syntax-comment">// Or pass it as a generation option</span>
+  <span class="syntax-keyword">let</span> response <span class="syntax-operator">=</span> <span class="syntax-keyword">try</span> <span class="syntax-keyword">await</span> session.respond(
+      to: <span class="syntax-string">&quot;Write out the instructions for folding a paper crane.&quot;</span>,
+      options: <span class="syntax-type">GenerationOptions</span>(toolCallingMode: .required)
+  )</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>16:47 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=1007" data-start-time="1007">Escaping a tool call loop</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Escaping a tool call loop</span>
+
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">OrigamiExpert</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-keyword">let</span> state: <span class="syntax-type">OrigamiAppState</span>
+
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">LanguageModelSession</span>.<span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-type">Profile</span> {
+              <span class="syntax-type">Instructions</span>(<span class="syntax-string">&quot;Answer questions about how to fold origami&quot;</span>)
+              <span class="syntax-type">QueryOrigamiDatabaseTool</span>()
+          }
+          .toolCallingMode(state.queriedDatabase <span class="syntax-operator">?</span> .disallowed : .required)
+          .onToolCall { state.queriedDatabase <span class="syntax-operator">=</span> <span class="syntax-literal">true</span> }
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>16:57 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=1017" data-start-time="1017">Define a tool that throws an error</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Define a tool that throws an error</span>
+      <span class="syntax-keyword">var</span> output: <span class="syntax-type">String</span>?
+
+      <span class="syntax-meta">@Generable</span> <span class="syntax-keyword">struct</span> <span class="syntax-title class_">Arguments</span> {
+          <span class="syntax-keyword">var</span> answer: <span class="syntax-type">String</span>
+      }
+
+      <span class="syntax-keyword">func</span> <span class="syntax-title function_">call</span>(<span class="syntax-params">arguments</span>: <span class="syntax-type">Arguments</span>) <span class="syntax-keyword">async</span> <span class="syntax-keyword">throws</span> -&gt; <span class="syntax-type">Never</span> {
+          output <span class="syntax-operator">=</span> arguments.answer
+          <span class="syntax-keyword">throw</span> <span class="syntax-type">CancellationError</span>()
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:28 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=1048" data-start-time="1048">Set the transcript error handling policy</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Specify transcript behavior on a profile</span>
+  <span class="syntax-keyword">struct</span> <span class="syntax-title class_">OrigamiExpert</span>: <span class="syntax-title class_">LanguageModelSession</span>.<span class="syntax-title class_">DynamicProfile</span> {
+      <span class="syntax-keyword">let</span> state: <span class="syntax-type">OrigamiAppState</span>
+
+      <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">LanguageModelSession</span>.<span class="syntax-type">DynamicProfile</span> {
+          <span class="syntax-type">Profile</span> {
+              <span class="syntax-type">Instructions</span>(<span class="syntax-string">&quot;Answer questions about how to fold origami&quot;</span>)
+              <span class="syntax-type">QueryOrigamiDatabaseTool</span>()
+          }
+          .transcriptErrorHandlingPolicy(.preserveTranscript)
+      }
+  }
+
+  <span class="syntax-comment">// Or specify it on a session</span>
+  <span class="syntax-keyword">let</span> session <span class="syntax-operator">=</span> <span class="syntax-type">LanguageModelSession</span>()
+  session.transcriptErrorHandlingPolicy <span class="syntax-operator">=</span> .preserveTranscript
+
+  <span class="syntax-comment">// Policy options</span>
+  <span class="syntax-keyword">extension</span> <span class="syntax-title class_">LanguageModelSession</span> {
+      <span class="syntax-keyword">public</span> <span class="syntax-keyword">struct</span> <span class="syntax-title class_">TranscriptErrorHandlingPolicy</span>: <span class="syntax-title class_">Sendable</span> {
+          <span class="syntax-comment">// Roll the transcript back to its previous state</span>
+          <span class="syntax-keyword">public</span> <span class="syntax-keyword">static</span> <span class="syntax-keyword">let</span> revertTranscript: <span class="syntax-type">TranscriptErrorHandlingPolicy</span>
+          <span class="syntax-comment">// Keep the transcript in state following an error</span>
+          <span class="syntax-keyword">public</span> <span class="syntax-keyword">static</span> <span class="syntax-keyword">let</span> preserveTranscript: <span class="syntax-type">TranscriptErrorHandlingPolicy</span>
+      }
+  }</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:51 - <a class="jump-to-time-sample" href="/videos/play/wwdc2026/242/?time=1071" data-start-time="1071">Transcript mutation</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Transcript mutation</span>
+
+  <span class="syntax-keyword">public</span> <span class="syntax-keyword">final</span> <span class="syntax-keyword">class</span> <span class="syntax-title class_">LanguageModelSession</span>: <span class="syntax-title class_">Sendable</span> {
+      <span class="syntax-keyword">public</span> <span class="syntax-keyword">var</span> transcriptErrorHandlingPolicy: <span class="syntax-type">TranscriptErrorHandlingPolicy</span> { <span class="syntax-keyword">get</span> <span class="syntax-keyword">set</span> }
+
+      <span class="syntax-comment">// Transcript is now settable</span>
+      <span class="syntax-keyword">public</span> <span class="syntax-keyword">var</span> transcript: <span class="syntax-type">Transcript</span> { <span class="syntax-keyword">get</span> <span class="syntax-keyword">set</span> }
+
+      <span class="syntax-comment">// But you must not modify it during a response!</span>
+      <span class="syntax-keyword">public</span> <span class="syntax-keyword">var</span> isResponding: <span class="syntax-type">Bool</span> { <span class="syntax-keyword">get</span> }
+  }</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+												<!-- summary -->
+						<li class="supplement summary margin-top-small" data-supplement-id="summary">
+							<section>
+								<ul class="no-bullet">
+																		<li>0:00 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=0" data-start-time="0" data-chapter-end-time="167" data-chapter-lenght="167" data-chapter-index="1">Introduction</a></li>
+										<li class="chapter-summary"><p>Erik Hornberger and Oliver O'Neill introduce Dynamic Profiles and the problems they solve, context management and model boundaries, plus the new open-source Foundation Models framework utilities package. Agenda: dynamic profiles, orchestration patterns, performance and accuracy.</p></li>																		<li>2:47 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=167" data-start-time="167" data-chapter-end-time="227" data-chapter-lenght="60" data-chapter-index="2">The example app and agents</a></li>
+										<li class="chapter-summary"><p>Introduces the Origami craft app with three phases (brainstorming, planning, reviewing) that share context but have different priorities. Each phase becomes an agent: a configuration with its own model, instructions, and tools.</p></li>																		<li>3:47 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=227" data-start-time="227" data-chapter-end-time="285" data-chapter-lenght="58" data-chapter-index="3">Declaring a dynamic profile</a></li>
+										<li class="chapter-summary"><p>A DynamicProfile declares individual Profiles representing a configuration or agent. Build the brainstorming profile from an Observable orchestrator, instructions, and tools, conditionally adding capabilities for origami projects.</p></li>																		<li>4:45 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=285" data-start-time="285" data-chapter-end-time="336" data-chapter-lenght="51" data-chapter-index="4">Dynamic instructions</a></li>
+										<li class="chapter-summary"><p>DynamicInstructions groups related instructions and tools into a single reusable, composable component. Nesting one inside another concatenates their instructions and tools, such as an OrigamiExpert reused wherever needed.</p></li>																		<li>5:36 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=336" data-start-time="336" data-chapter-end-time="441" data-chapter-lenght="105" data-chapter-index="5">Configuring models per phase</a></li>
+										<li class="chapter-summary"><p>Assign different models and options per profile: Private Cloud Compute with temperature and deep reasoningLevel for brainstorming and planning, and SystemLanguageModel for reviewing. The profile body is re-evaluated on each prompt, swapping the session's persona by mode.</p></li>																		<li>7:21 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=441" data-start-time="441" data-chapter-end-time="530" data-chapter-lenght="89" data-chapter-index="6">Transcript management and history transforms</a></li>
+										<li class="chapter-summary"><p>Trim or redact the transcript to stay within context limits, keep the model focused, or protect privacy. historyTransform applies stateless, per-request transforms over the history window (such as dropping tool calls) without mutating the session.</p></li>																		<li>8:50 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=530" data-start-time="530" data-chapter-end-time="579" data-chapter-lenght="49" data-chapter-index="7">Custom modifiers</a></li>
+										<li class="chapter-summary"><p>Custom modifiers hide transform complexity — a type conforming to DynamicProfileModifier, exposed through a DynamicProfile extension for reuse across profiles, alongside the ready-made history-management modifiers in the utilities package.</p></li>																		<li>9:39 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=579" data-start-time="579" data-chapter-end-time="772" data-chapter-lenght="193" data-chapter-index="8">Lifecycle modifiers and session properties</a></li>
+										<li class="chapter-summary"><p>onResponse and other lifecycle modifiers run imperative code at session boundaries to update UI, profile state, or history. Session properties (the built-in history, plus custom @SessionPropertyEntry values) share state across tools and profiles, for example storing a conversation summary.</p></li>																		<li>12:52 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=772" data-start-time="772" data-chapter-end-time="846" data-chapter-lenght="74" data-chapter-index="9">Orchestration: baton-pass</a></li>
+										<li class="chapter-summary"><p>A collaboration pattern: multiple profiles share the full transcript, and a tool toggles which profile is active. The profile that receives the baton produces the final response.</p></li>																		<li>14:06 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=846" data-start-time="846" data-chapter-end-time="918" data-chapter-lenght="72" data-chapter-index="10">Orchestration: phone-a-friend and skills</a></li>
+										<li class="chapter-summary"><p>A consultation pattern: a tool spawns a short-lived child session with an isolated transcript, and the parent profile always gives the final answer. Also notes the Skills pattern in the utilities package for procedural context loading.</p></li>																		<li>15:18 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=918" data-start-time="918" data-chapter-end-time="1032" data-chapter-lenght="114" data-chapter-index="11">Tool calling mode</a></li>
+										<li class="chapter-summary"><p>Control when tools run via allowed, disallowed, or required (as a profile modifier or generation option). When required, the model loops, so ensure an exit condition by conditionalizing the mode or using a final-answer tool that throws to break out.</p></li>																		<li>17:12 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=1032" data-start-time="1032" data-chapter-end-time="1107" data-chapter-lenght="75" data-chapter-index="12">Transcript error handling</a></li>
+										<li class="chapter-summary"><p>By default a thrown tool error or cancellation reverts the transcript; the new transcriptErrorHandlingPolicy (.revertTranscript or .preserveTranscript) keeps it. With preserve, the now-mutable transcript is yours to fix, only when isResponding is false.</p></li>																		<li>18:27 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=1107" data-start-time="1107" data-chapter-end-time="1284" data-chapter-lenght="177" data-chapter-index="13">Performance, accuracy, and evaluations</a></li>
+										<li class="chapter-summary"><p>Transcript mutations can invalidate key-value caches and raise latency; appending preserves them. Rewriting history can also confuse the model, so measure with the Foundation Models Instrument and quantify changes with the Evaluations framework.</p></li>																		<li>21:24 - <a class="jump-to-time" href="/videos/play/wwdc2026/242/?time=1284" data-start-time="1284" data-chapter-end-time="1303" data-chapter-lenght="19" data-chapter-index="14">Next steps</a></li>
+										<li class="chapter-summary"><p>Where to go next — try the sample app, explore the Foundation Models framework utilities, and measure performance with Private Cloud Compute and the revamped Xcode instrument.</p></li>																</ul>
+							</section>
+						</li>
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC26" 
+		data-event-id="wwdc2026-242" 
+		data-session-id="242" 
+		data-video-name="Build agentic app experiences with the Foundation Models framework" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?34212621148">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+	<developer-breadcrumbs>
+		<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+		<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2026/">WWDC26</a></li>		<li class="footer-breadcrumbs-item">Build agentic app experiences with the Foundation Models framework</li>
+	</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?35212621148">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?35212621148"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?03042643159"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?18162640138"></script>
+	<script src="/videos/scripts/hls/hls.min.js?18162640138"></script>
+</body>
+</html>

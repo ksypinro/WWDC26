@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?34212621148" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?34212621148" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?34212621148" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?35212621148"></script>
+<script src="/assets/scripts/settings.js?35212621148"></script>
+<script src="/assets/scripts/language-locales.js?35212621148"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?35212621148"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?35212621148"></script>
+
+<script async src="/assets/scripts/retinate.js?35212621148"></script>
+<script src="/assets/scripts/global-logout.js?35212621148"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?15142641168"></script>
+
+
+
+<template id="account-menu-authenticated-template">
+  <div
+    class="account-menu-user-header"
+    role="banner"
+    aria-label="User information"
+    data-aria-label="userInformation"
+  >
+    <div
+      class="account-menu-avatar"
+      data-slot="initial"
+      aria-hidden="true"
+    ></div>
+    <div class="account-menu-user-info">
+      <div class="account-menu-user-name" data-slot="name"></div>
+      <div class="account-menu-user-email" data-slot="email"></div>
+    </div>
+  </div>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Account actions" data-aria-label="accountActions">
+    <a href="/account" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117.045 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.17045em; overflow: visible;">
+        <path fill="currentColor" d="M58.496 84.972C85.999 84.972 108.321 62.701 108.321 35.198C108.321 7.695 85.999-14.575 58.496-14.575C31.045-14.575 8.723 7.695 8.723 35.198C8.723 62.701 31.045 84.972 58.496 84.972ZM58.496 76.704C35.551 76.704 17.031 58.143 17.031 35.198C17.031 12.254 35.551-6.308 58.496-6.308C81.441-6.308 100.002 12.254 100.002 35.198C100.002 58.143 81.441 76.704 58.496 76.704ZM91.931 67.386L91.775 66.837C89.342 59.663 76.437 51.8 58.496 51.8C40.576 51.8 27.723 59.652 25.269 66.805L25.113 67.386C33.938 76.078 49.004 81.148 58.507 81.148C68.082 81.148 83.032 76.12 91.931 67.386ZM58.496 43.534C67.894 43.637 75.255 35.61 75.255 25.113C75.255 15.238 67.862 7.065 58.496 7.065C49.182 7.065 41.727 15.238 41.789 25.113C41.841 35.61 49.099 43.43 58.496 43.534Z"/>
+        </svg>
+      </span>
+      <span data-slot="accountOverview"><!-- Account --></span>
+    </a>
+    <a href="https://appstoreconnect.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114.927 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.14927em; overflow: visible;">
+        <defs>
+          <mask id="sf-app-badge-mask-0">
+            <rect x="-25" y="-25" width="164.927" height="120.459" fill="white"/>
+            <path d="M94.508 21.908C107.427 21.908 118.135 11.252 118.135-1.719C118.135-14.637 107.427-25.294 94.508-25.294C81.59-25.294 70.933-14.637 70.933-1.719C70.933 11.252 81.59 21.908 94.508 21.908Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-app-badge-mask-0)" d="M39.031 80.204L75.902 80.204C84.459 80.204 91.145 77.713 95.537 73.321C100.084 68.877 102.472 62.18 102.472 53.633L102.472 16.825C102.472 8.279 100.095 1.592 95.537-2.862C91.083-7.316 84.459-9.745 75.902-9.745L39.031-9.745C30.475-9.745 23.736-7.254 19.344-2.862C14.849 1.582 12.461 8.279 12.461 16.825L12.461 53.633C12.461 62.18 14.838 68.867 19.344 73.321C23.757 77.734 30.475 80.204 39.031 80.204ZM39.031 72.35C32.941 72.35 28.223 70.626 25.125 67.591C21.987 64.442 20.314 59.776 20.314 53.633L20.314 16.825C20.314 10.683 21.987 6.017 25.125 2.868C28.171-0.115 32.941-1.891 39.031-1.891L75.902-1.891C81.941-1.891 86.7-0.167 89.797 2.868C92.946 6.017 94.619 10.683 94.619 16.825L94.619 53.633C94.619 59.776 92.946 64.442 89.797 67.591C86.752 70.574 81.941 72.35 75.902 72.35Z"/>
+        <path fill="currentColor" d="M94.508 15.282C103.767 15.282 111.458 7.643 111.458-1.667C111.458-10.936 103.767-18.565 94.508-18.565C85.25-18.565 77.61-10.936 77.61-1.667C77.61 7.643 85.25 15.282 94.508 15.282Z"/>
+        </svg>
+      </span>
+      <span data-slot="appStoreConnect"><!-- App Store Connect --></span>
+    </a>
+    <a href="/account/resources/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.28282em; overflow: visible;">
+        <path fill="currentColor" d="M34.577 77.349L45.175 77.349C46.163 77.349 46.88 77.608 47.607 78.336L55.151 85.817C61.313 92.021 66.975 91.969 73.137 85.817L80.681 78.336C81.409 77.608 82.126 77.349 83.165 77.349L93.712 77.349C102.405 77.349 106.47 73.325 106.47 64.59L106.47 53.991C106.47 53.004 106.792 52.287 107.509 51.549L114.939 44.015C121.142 37.853 121.091 32.192 114.939 25.967L107.509 18.486C106.792 17.758 106.47 16.989 106.47 15.991L106.47 5.455C106.47-3.239 102.457-7.366 93.712-7.366L83.165-7.366C82.126-7.366 81.409-7.626 80.681-8.353L73.137-15.772C66.965-21.997 61.313-22.007 55.141-15.772L47.607-8.353C46.89-7.636 46.163-7.366 45.175-7.366L34.577-7.366C25.831-7.366 21.818-3.342 21.818 5.455L21.818 15.991C21.818 16.989 21.548 17.758 20.831 18.486L13.349 25.967C7.146 32.192 7.198 37.853 13.349 44.015L20.831 51.549C21.548 52.287 21.818 53.004 21.818 53.991L21.818 64.59C21.818 73.284 25.831 77.349 34.577 77.349ZM34.577 69.599C30.256 69.599 29.568 68.911 29.568 64.59L29.568 51.431C29.568 49.926 29.091 48.795 28.063 47.768L18.81 38.555C15.745 35.45 15.745 34.585 18.81 31.427L28.063 22.277C29.091 21.198 29.568 20.056 29.568 18.603L29.568 5.455C29.568 1.009 30.193 0.436 34.577 0.436L47.725 0.436C49.23 0.436 50.371 0.01 51.399-1.121L60.601-10.323C63.707-13.428 64.582-13.428 67.688-10.323L76.889-1.121C77.969 0.01 79.11 0.436 80.564 0.436L93.712 0.436C98.033 0.436 98.731 1.071 98.731 5.455L98.731 18.603C98.731 20.056 99.208 21.198 100.277 22.277L109.489 31.427C112.595 34.585 112.595 35.45 109.489 38.555L100.277 47.768C99.208 48.795 98.731 49.926 98.731 51.431L98.731 64.59C98.731 68.911 98.033 69.599 93.712 69.599L80.564 69.599C79.11 69.599 77.969 70.024 76.889 71.103L67.688 80.357C64.582 83.411 63.707 83.411 60.601 80.357L51.399 71.103C50.371 70.024 49.23 69.599 47.725 69.599Z"/>
+        <path fill="currentColor" d="M58.849 58.158C60.475 58.158 61.832 57.391 62.776 55.89L85.125 20.782C85.653 19.819 86.296 18.721 86.296 17.643C86.296 15.478 84.337 14.079 82.317 14.079C81.063 14.079 79.799 14.805 78.918 16.265L58.631 48.77L49.02 36.306C47.881 34.742 46.793 34.348 45.466 34.348C43.301 34.348 41.695 36.036 41.695 38.223C41.695 39.269 42.089 40.316 42.804 41.259L54.663 55.89C55.917 57.505 57.201 58.158 58.849 58.158Z"/>
+        </svg>
+      </span>
+      <span data-slot="certificatesIDsProfiles"
+        ><!-- Certificates, IDs & Profiles --></span
+      >
+    </a>
+    <a href="/events/view/my-events" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.046 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.07046em; overflow: visible;">
+        <path fill="currentColor" d="M27.572 87.552L79.423 87.552C89.479 87.552 94.586 82.415 94.586 72.234L94.586-1.796C94.586-12.028 89.51-17.113 79.423-17.113L64.916-17.113C63.29-17.113 62.15-15.963 62.15-14.171C62.15-9.111 58.679-5.566 53.523-5.566C48.327-5.566 44.793-9.111 44.793-14.171C44.793-15.963 43.705-17.113 42.027-17.113L27.572-17.113C17.495-17.113 12.461-12.028 12.461-1.796L12.461 72.234C12.461 82.415 17.516 87.552 27.572 87.552ZM28.007 79.699C22.924 79.699 20.314 76.944 20.314 72.11L20.314-1.671C20.314-6.547 22.924-9.26 28.007-9.26L41.902-9.26L37.353-12.068C38.234-3.494 44.566 2.08 53.523 2.08C62.439 2.08 68.813-3.494 69.693-12.068L65.093-9.26L79.04-9.26C84.071-9.26 86.691-6.547 86.691-1.671L86.691 72.11C86.691 76.944 84.071 79.699 79.04 79.699Z"/>
+        <path fill="currentColor" d="M35.043 19.226L72.065 19.226C73.786 19.226 75.061 17.91 75.061 16.179C75.061 14.5 73.786 13.225 72.065 13.225L35.043 13.225C33.271 13.225 31.986 14.5 31.986 16.179C31.986 17.91 33.271 19.226 35.043 19.226Z"/>
+        <path fill="currentColor" d="M35.043 36.582L52.571 36.582C54.302 36.582 55.587 35.245 55.587 33.587C55.587 31.866 54.302 30.54 52.571 30.54L35.043 30.54C33.271 30.54 31.986 31.866 31.986 33.587C31.986 35.245 33.271 36.582 35.043 36.582Z"/>
+        </svg>
+      </span>
+      <span data-slot="viewEvents"><!-- Events --></span>
+    </a>
+    <a href="https://feedbackassistant.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.507 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.32507em; overflow: visible;">
+        <path fill="currentColor" d="M42.493 88.831C44.907 88.831 46.565 87.566 49.465 84.946L66.353 69.961L97.694 69.961C112.219 69.961 120.056 61.896 120.056 47.599L120.056 10.188C120.056-4.109 112.219-12.174 97.694-12.174L34.823-12.174C20.298-12.174 12.461-4.13 12.461 10.188L12.461 47.599C12.461 61.917 20.298 69.961 34.823 69.961L37.126 69.961L37.126 82.645C37.126 86.427 39.064 88.831 42.493 88.831ZM44.492 79.91L44.492 65.776C44.492 63.103 43.497 62.108 40.824 62.108L34.844 62.108C24.95 62.108 20.314 57.099 20.314 47.578L20.314 10.209C20.314 0.729 24.95-4.269 34.844-4.269L97.673-4.269C107.524-4.269 112.202 0.729 112.202 10.209L112.202 47.578C112.202 57.099 107.524 62.108 97.673 62.108L66.034 62.108C63.349 62.108 61.95 62.512 60.104 64.43Z"/>
+        <path fill="currentColor" d="M66.232 37.704C68.595 37.704 69.943 36.398 69.994 33.827L70.709 8.082C70.709 5.615 68.792 3.739 66.181 3.739C63.558 3.739 61.693 5.563 61.745 8.03L62.419 33.827C62.47 36.346 63.808 37.704 66.232 37.704ZM66.232 53.574C69.053 53.574 71.511 51.365 71.511 48.503C71.511 45.641 69.105 43.432 66.232 43.432C63.401 43.432 60.995 45.693 60.995 48.503C60.995 51.313 63.453 53.574 66.232 53.574Z"/>
+        </svg>
+      </span>
+      <span data-slot="feedbackAssistant"><!-- Feedback Assistant --></span>
+    </a>
+    <a href="/forums/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.127 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.65127em; overflow: visible;">
+        <defs>
+          <mask id="sf-bubble-left-and-bubble-right-mask-0">
+            <rect x="-25" y="-25" width="215.127" height="120.459" fill="white"/>
+            <path d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-bubble-left-and-bubble-right-mask-0)" d="M34.823 61.571L37.126 61.571L37.126 74.317C37.126 78.036 39.064 80.451 42.493 80.451C44.907 80.451 46.565 79.176 49.465 76.556L66.353 61.571L97.694 61.571C112.219 61.571 120.056 53.506 120.056 39.209L120.056 1.86C120.056-12.448 112.219-20.502 97.694-20.502L34.823-20.502C20.298-20.502 12.461-12.521 12.461 1.86L12.461 39.209C12.461 53.579 20.298 61.571 34.823 61.571ZM34.844 53.717C24.95 53.717 20.314 48.719 20.314 39.188L20.314 1.881C20.314-7.651 24.95-12.659 34.844-12.659L97.673-12.659C107.524-12.659 112.202-7.651 112.202 1.881L112.202 39.188C112.202 48.719 107.524 53.717 97.673 53.717L66.034 53.717C63.349 53.717 61.95 54.122 60.104 56.05L44.492 71.52L44.492 57.385C44.492 54.712 43.497 53.717 40.824 53.717Z"/>
+        <path fill="currentColor" d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343ZM86.023 65.489C76.477 65.489 72.324 61.006 72.324 51.822L72.335 25.622C72.335 16.49 76.477 11.975 86.023 11.975L131.117 11.975C140.675 11.975 144.764 16.49 144.764 25.622L144.764 51.79C144.764 60.934 140.664 65.489 131.117 65.489L126.671 65.489C124.548 65.489 122.859 66.743 122.859 69.509L122.859 82.278L106.39 67.532C104.72 65.987 103.373 65.489 101.392 65.489Z"/>
+        </svg>
+      </span>
+      <span data-slot="forums"><!-- Forums --></span>
+    </a>
+  </nav>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Sign out" data-aria-label="signOut">
+    <a href="/logout/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.38282em; overflow: visible;">
+        <defs>
+          <mask id="sf-rectangle-portrait-and-arrow-right-mask-0">
+            <rect x="-25" y="-25" width="188.282" height="120.459" fill="white"/>
+            <path d="M58.186 48.243L120.556 48.243C127.658 48.243 133.497 42.353 133.497 35.198C133.497 28.043 127.658 22.154 120.556 22.154L58.186 22.154C51.083 22.154 45.193 28.043 45.193 35.198C45.193 42.353 51.083 48.243 58.186 48.243Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-rectangle-portrait-and-arrow-right-mask-0)" d="M32.893 87.552L74.164 87.552C87.266 87.552 94.586 80.285 94.586 67.12L94.586 3.318C94.586-9.794 87.266-17.113 74.164-17.113L32.893-17.113C19.791-17.113 12.461-9.794 12.461 3.318L12.461 67.12C12.461 80.285 19.791 87.552 32.893 87.552ZM32.882 79.699C24.847 79.699 20.314 75.156 20.314 67.12L20.314 3.308C20.314-4.717 24.847-9.26 32.882-9.26L74.175-9.26C82.2-9.26 86.691-4.717 86.691 3.308L86.691 67.12C86.691 75.156 82.2 79.699 74.175 79.699Z"/>
+        <path fill="currentColor" d="M54.363 35.198C54.363 37.271 56.103 39.073 58.186 39.073L107.808 39.073L120.98 38.494C122.783 38.39 124.275 37.001 124.275 35.198C124.275 33.396 122.783 32.007 120.98 31.903L107.808 31.323L58.186 31.323C56.103 31.323 54.363 33.126 54.363 35.198ZM102.999 18.645C102.999 19.578 103.393 20.614 104.159 21.329L112.206 28.858L118.971 35.198L112.206 41.528L104.159 49.057C103.393 49.772 102.999 50.756 102.999 51.689C102.999 53.74 104.439 55.284 106.46 55.284C107.485 55.284 108.252 54.849 109.019 54.082L124.515 38.027C125.489 37.053 125.821 36.183 125.821 35.198C125.821 34.214 125.489 33.344 124.515 32.37L109.019 16.304C108.252 15.537 107.485 15.102 106.46 15.102C104.439 15.102 102.999 16.584 102.999 18.645Z"/>
+        </svg>
+      </span>
+      <span data-slot="signOut"><!-- Sign out --></span>
+    </a>
+  </nav>
+</template>
+
+<link rel="stylesheet" href="/assets/includes/global-session-nav/session.css" type="text/css" />
+
+<script>
+  // Synchronously disables the account link before first paint so the user
+  // cannot navigate away before session.js registers its click listener.
+  (function () {
+    var accountLink = document.querySelector(".globalnav-link-account");
+
+    if (accountLink) {
+      var href = accountLink.getAttribute("href");
+
+      if (href) {
+        accountLink.dataset.pendingHref = href;
+        accountLink.removeAttribute("href");
+        accountLink.style.cursor = "default";
+      }
+    }
+  })();
+</script>
+
+<script type="module" src="/assets/includes/global-session-nav/session.js"></script>
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Build shared experiences for visionOS - Meet with Apple - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Build shared experiences for visionOS - Meet with Apple - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Learn how to build media apps, games, and experiences for visionOS that can be shared with others using SharePlay and FaceTime. Learn how...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/meet-with-apple/221/" />
+	<meta property="og:title" content="Build shared experiences for visionOS - Meet with Apple - Videos - Apple Developer" />
+	<meta property="og:description" content="Learn how to build media apps, games, and experiences for visionOS that can be shared with others using SharePlay and FaceTime. Learn how..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/221/2/1598d736-2906-4446-b80e-38c602d26c4e/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/221/2/1598d736-2906-4446-b80e-38c602d26c4e/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/10636/10636_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2025-12-02">
+	<meta itemprop="uploadDate" content="2025-12-02">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/meet-with-apple/221/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/meet-with-apple/221/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/meet-with-apple/221/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/meet-with-apple/221/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/meet-with-apple/221/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/meet-with-apple/221/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/meet-with-apple/221/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/meet-with-apple/221/" />
+
+</head>
+<body class="view-play"
+	>
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?34212621148" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?35212621148"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?34212621148" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;" data-aa-content-module="global-header">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?35212621148"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section class="padding-top-small">
+
+			<div class="section-content">
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/10636/10636_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/221/2/1598d736-2906-4446-b80e-38c602d26c4e/cmaf.m3u8" data-id="meet-with-apple-221" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/10636/10636_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/10636/10636_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																				<ul class="tabs">
+						
+						<li class="tab"
+							data-supplement-id="details"
+							data-language-code="en"
+							data-video-id="meet-with-apple-221"
+													>
+							<a href="#">
+								<span class="smaller">
+									About
+								</span>
+							</a>
+						</li>
+						
+						
+												<li class="tab"
+							data-supplement-id="transcript"
+							data-language-code="en"
+							data-video-id="meet-with-apple-221"
+						>
+							<a href="#">
+								<span class="smaller">
+									Transcript
+								</span>
+							</a>
+						</li>
+						
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+																<h1>Build shared experiences for visionOS</h1>
+							</div>
+
+							<p>Learn how to build media apps, games, and experiences for visionOS that can be shared with others using SharePlay and FaceTime. Learn how to work with spatial Personas, enable simultaneous playback, hand off virtual objects, place people in scenes, and help people connect with local and faraway participants. And find out how you can combine these APIs as we prototype an all-new shared experience for visionOS.<br />
+<br />
+This session was originally presented as part of the Meet with Apple activity “Create immersive media experiences for visionOS - Day 1.” Watch the full video for more insights and related sessions.</p>
+
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+								
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/221/2/1598d736-2906-4446-b80e-38c602d26c4e/downloads/meet-with-apple-221_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/221/2/1598d736-2906-4446-b80e-38c602d26c4e/downloads/meet-with-apple-221_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>Meet with Apple</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/meet-with-apple/209">Create immersive media experiences for visionOS - Day 1</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/meet-with-apple/210">Create immersive media experiences for visionOS - Day 2</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/meet-with-apple/221/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="6.0">Hello, my name is Ethan Custers </span></span><span class="sentence"><span data-start="9.0">and I'm an engineer on the visionOS FaceTime team. </span></span><span class="sentence"><span data-start="12.0">Today I'll be joined by my colleague Alex Rodriguez, </span></span><span class="sentence"><span data-start="15.0">and we are really excited to talk to you all about how </span></span><span class="sentence"><span data-start="18.0">to build compelling shared experiences for Apple Vision Pro.</p><p></span></span><span class="sentence"><span data-start="23.0">One of the most powerful features of visionOS is its deep integration </span></span><span class="sentence"><span data-start="28.0">with FaceTime and SharePlay, </span></span><span class="sentence"><span data-start="30.0">that allow apps to create a shared context among participants </span></span><span class="sentence"><span data-start="33.0">in a group activity. You can build experiences where people who are both nearby </span></span><span class="sentence"><span data-start="39.0">and remote see the same virtual content in the same place, </span></span><span class="sentence"><span data-start="43.0">and visionOS does all the heavy lifting of creating that shared space for you.</p><p></span></span><span class="sentence"><span data-start="50.0">I'll kick things off today with an intro to SharePlay. </span></span><span class="sentence"><span data-start="53.0">The underlying technology that enables shared experiences on visionOS.</p><p></span></span><span class="sentence"><span data-start="58.0">Next, we'll take a look at some existing SharePlay experiences available today </span></span><span class="sentence"><span data-start="63.0">and how they intersect with the API available to you </span></span><span class="sentence"><span data-start="66.0">to build similar functionality into your own apps.</p><p></span></span><span class="sentence"><span data-start="70.0">Finally, I'll hand things off to Alex, </span></span><span class="sentence"><span data-start="72.0">who will dive into a case study prototyping a shared escape room </span></span><span class="sentence"><span data-start="76.0">for Vision Pro.</p><p></span></span><span class="sentence"><span data-start="79.0">So what is SharePlay? </span></span><span class="sentence"><span data-start="82.0">Well, SharePlay is the core technology that enables real time collaboration </span></span><span class="sentence"><span data-start="86.0">with others on Apple platforms. </span></span><span class="sentence"><span data-start="88.0">If you've ever played Apple Music </span></span><span class="sentence"><span data-start="90.0">or watched Apple TV together with someone on a FaceTime call, </span></span><span class="sentence"><span data-start="94.0">you've used SharePlay. Typically, </span></span><span class="sentence"><span data-start="96.0">SharePlay sessions happen as part of a FaceTime call. </span></span><span class="sentence"><span data-start="100.0">For example, if you're in a FaceTime call </span></span><span class="sentence"><span data-start="102.0">and start to play a song in Apple Music, </span></span><span class="sentence"><span data-start="104.0">the app will prompt you </span></span><span class="sentence"><span data-start="105.0">and ask if you'd like to SharePlay that song with the group. </span></span><span class="sentence"><span data-start="108.0">If you decide to SharePlay it, the music app will be launched </span></span><span class="sentence"><span data-start="111.0">on everyone's devices </span></span><span class="sentence"><span data-start="113.0">and everyone will hear the selected song played </span></span><span class="sentence"><span data-start="115.0">in sync across the group together.</p><p></span></span><span class="sentence"><span data-start="120.0">visionOS takes SharePlay even further by allowing participants </span></span><span class="sentence"><span data-start="123.0">to experience these activities together in a shared coordinate system. </span></span><span class="sentence"><span data-start="128.0">So when you watch TV with someone on visionOS, </span></span><span class="sentence"><span data-start="130.0">the player window is in the same position for all participants.</p><p></span></span><span class="sentence"><span data-start="136.0">I think it will be helpful to take a high level look at how </span></span><span class="sentence"><span data-start="138.0">developers actually adopt SharePlay in their apps. </span></span><span class="sentence"><span data-start="142.0">Starting with the Non-spatial components of a SharePlay session.</p><p></span></span><span class="sentence"><span data-start="147.0">When adding SharePlay support to an app, you start with group activities. </span></span><span class="sentence"><span data-start="151.0">The core framework that powers SharePlay. </span></span><span class="sentence"><span data-start="154.0">Within group activities, you'll find a number of helpful APIs. </span></span><span class="sentence"><span data-start="157.0">But to start, you should be aware of at least two. </span></span><span class="sentence"><span data-start="160.0">That's group session and group session. </span></span><span class="sentence"><span data-start="162.0">Messenger A group session is provided to your app whenever SharePlay is active, </span></span><span class="sentence"><span data-start="167.0">and it provides information about the state of the activity. </span></span><span class="sentence"><span data-start="171.0">It's also where you'll access the session's group session messenger, </span></span><span class="sentence"><span data-start="174.0">which is used to send messages between participants </span></span><span class="sentence"><span data-start="177.0">to synchronize the app's state.</p><p></span></span><span class="sentence"><span data-start="180.0">An important thing to understand about SharePlay is that state </span></span><span class="sentence"><span data-start="183.0">synchronization is entirely up to your app, and it's done in a distributed way. </span></span><span class="sentence"><span data-start="189.0">Let's walk through an example of how a music SharePlay session might work.</p><p></span></span><span class="sentence"><span data-start="193.0">Here Alex is in a FaceTime call with Willem and Gabby.</p><p></span></span><span class="sentence"><span data-start="198.0">Gabby recently started playing music and when prompted, </span></span><span class="sentence"><span data-start="201.0">decided to share it with the group, starting a SharePlay session.</p><p></span></span><span class="sentence"><span data-start="206.0">Alex's device then receives a message about the new activity, </span></span><span class="sentence"><span data-start="210.0">causing FaceTime to launch the music app on his behalf </span></span><span class="sentence"><span data-start="212.0">and providing the app with a group session.</p><p></span></span><span class="sentence"><span data-start="216.0">At this point, Alex's music app is unaware of Willem and Gabby, </span></span><span class="sentence"><span data-start="220.0">but then it joins the group session </span></span><span class="sentence"><span data-start="223.0">and the system establishes a communication channel with the other devices.</p><p></span></span><span class="sentence"><span data-start="229.0">So this is now a representation of an active music SharePlay session </span></span><span class="sentence"><span data-start="232.0">with three participants. </span></span><span class="sentence"><span data-start="234.0">Notice that each participant is running their own independent copy </span></span><span class="sentence"><span data-start="238.0">of the music app, just as they would outside of SharePlay.</p><p></span></span><span class="sentence"><span data-start="242.0">So the only thing that makes this a SharePlay session from </span></span><span class="sentence"><span data-start="245.0">the music apps perspective is that it was given a group session </span></span><span class="sentence"><span data-start="248.0">and has access to a group session messenger.</p><p></span></span><span class="sentence"><span data-start="252.0">Next, let's say one participant, Alex, presses pause on his music player.</p><p></span></span><span class="sentence"><span data-start="257.0">His music app will pause the song locally, </span></span><span class="sentence"><span data-start="260.0">and then we'll send a message to the other participants </span></span><span class="sentence"><span data-start="263.0">informing them of the new state. </span></span><span class="sentence"><span data-start="265.0">They'll receive that message, process it, </span></span><span class="sentence"><span data-start="268.0">and each pause their own local players </span></span><span class="sentence"><span data-start="270.0">so that it feels like Alex has direct control of a single copy </span></span><span class="sentence"><span data-start="274.0">of the music app that is just shared among three participants.</p><p></span></span><span class="sentence"><span data-start="279.0">If Willem decides to press play, </span></span><span class="sentence"><span data-start="281.0">the same thing will happen from his perspective. </span></span><span class="sentence"><span data-start="284.0">His local player starts playing and a message is sent to Gabby and Alex </span></span><span class="sentence"><span data-start="287.0">so that they know to match his state.</p><p></span></span><span class="sentence"><span data-start="292.0">You can imagine. Then the music app implementing support for a number </span></span><span class="sentence"><span data-start="295.0">of messages for controlling play, pause state, track selection, </span></span><span class="sentence"><span data-start="299.0">shuffle mode, and more. </span></span><span class="sentence"><span data-start="301.0">There might also be state that the music app decides to not </span></span><span class="sentence"><span data-start="303.0">synchronize. Maybe the team decides it makes for a better user experience. </span></span><span class="sentence"><span data-start="307.0">If one person can be reading lyrics without activating lyric mode </span></span><span class="sentence"><span data-start="311.0">for all participants.</p><p></span></span><span class="sentence"><span data-start="313.0">A major benefit of this architecture versus something like screen mirroring, </span></span><span class="sentence"><span data-start="318.0">is that group activities allows the experience to scale </span></span><span class="sentence"><span data-start="321.0">across different platforms. </span></span><span class="sentence"><span data-start="323.0">I can be on FaceTime on my .Mac and SharePlay, </span></span><span class="sentence"><span data-start="325.0">the music app with my friend on an iOS device, </span></span><span class="sentence"><span data-start="328.0">and we'll both have a great app experience designed for the platform we're on.</p><p></span></span><span class="sentence"><span data-start="335.0">A huge reason to build for visionOS with the native SDK. </span></span><span class="sentence"><span data-start="339.0">Adopting technologies like SwiftUI </span></span><span class="sentence"><span data-start="341.0">and RealityKit directly is that SharePlay is integrated into many </span></span><span class="sentence"><span data-start="345.0">of the APIs you'll be using, </span></span><span class="sentence"><span data-start="348.0">and this is especially true for the media experiences that many </span></span><span class="sentence"><span data-start="351.0">of you are working on. So if you were building a music player experience, </span></span><span class="sentence"><span data-start="355.0">the platforms built in player API has SharePlay support that handles all </span></span><span class="sentence"><span data-start="359.0">of the synchronization I just talked about for you.</p><p></span></span><span class="sentence"><span data-start="363.0">I'm going to be covering many of these APIs in the next section. But first, </span></span><span class="sentence"><span data-start="367.0">let's take a closer look at the spatial component of SharePlay on visionOS.</p><p></span></span><span class="sentence"><span data-start="373.0">On visionOS, SharePlay apps are placed in a shared coordinate system, </span></span><span class="sentence"><span data-start="376.0">allowing you to make use of a shared context with both spatial </span></span><span class="sentence"><span data-start="380.0">and visual consistency.</p><p></span></span><span class="sentence"><span data-start="383.0">When you're in a FaceTime call on visionOS using your spatial Persona, </span></span><span class="sentence"><span data-start="387.0">you'll be able to point and gesture at content in the shared app, </span></span><span class="sentence"><span data-start="390.0">and all other participants will see that content in the exact same place. </span></span><span class="sentence"><span data-start="395.0">It really creates an incredible sense of presence with others.</p><p></span></span><span class="sentence"><span data-start="400.0">And with visionOS 26, those participants can be a mix of people who are nearby, </span></span><span class="sentence"><span data-start="406.0">appearing naturally via pass through and remote people </span></span><span class="sentence"><span data-start="409.0">who appear as their spatial Persona.</p><p></span></span><span class="sentence"><span data-start="413.0">Critically, your app doesn't need to do anything to get this. </span></span><span class="sentence"><span data-start="417.0">Windowed apps like Freeform in this video are automatically </span></span><span class="sentence"><span data-start="420.0">placed by the system in a single coordinate system </span></span><span class="sentence"><span data-start="423.0">that guarantees spatial consistency.</p><p></span></span><span class="sentence"><span data-start="426.0">So, as serenity points to an object on the board, </span></span><span class="sentence"><span data-start="428.0">a niche knows exactly what she's referencing, </span></span><span class="sentence"><span data-start="431.0">and you can also choose to support multiple platforms. </span></span><span class="sentence"><span data-start="434.0">Here I'm joining the call from macOS, </span></span><span class="sentence"><span data-start="436.0">and I'm able to seamlessly collaborate with Serenity and Anish.</p><p></span></span><span class="sentence"><span data-start="442.0">When building for visionOS. There are two additional API you should be aware of </span></span><span class="sentence"><span data-start="446.0">and group activities. </span></span><span class="sentence"><span data-start="447.0">The System Coordinator is an API unique to visionOS that enables apps </span></span><span class="sentence"><span data-start="451.0">to coordinate the spatial placement of elements in a SharePlay activity.</p><p></span></span><span class="sentence"><span data-start="457.0">A key thing you'll configure there is your spatial template </span></span><span class="sentence"><span data-start="459.0">preference, which is how you influence where spatial participants are placed </span></span><span class="sentence"><span data-start="463.0">relative to your app.</p><p></span></span><span class="sentence"><span data-start="466.0">So a typical visionOS FaceTime call with spatial personas begins </span></span><span class="sentence"><span data-start="470.0">with them arranged in a circle, </span></span><span class="sentence"><span data-start="472.0">allowing participants to easily interact with one another.</p><p></span></span><span class="sentence"><span data-start="476.0">But at any moment, a participant could start a SharePlay activity </span></span><span class="sentence"><span data-start="479.0">and the call will transition into a spatial template, </span></span><span class="sentence"><span data-start="482.0">rearranging each participant's spatial persona relative </span></span><span class="sentence"><span data-start="485.0">to that newly shared app.</p><p></span></span><span class="sentence"><span data-start="488.0">This placement is handled automatically by the system </span></span><span class="sentence"><span data-start="491.0">and is what establishes spatial consistency among participants.</p><p></span></span><span class="sentence"><span data-start="496.0">Importantly though, this template is just defining the starting point </span></span><span class="sentence"><span data-start="499.0">or seat of each participant.</p><p></span></span><span class="sentence"><span data-start="502.0">Participants can get up and walk around leaving their assigned </span></span><span class="sentence"><span data-start="505.0">seat, but maintaining the spatial consistency.</p><p></span></span><span class="sentence"><span data-start="509.0">If a participant recenters by holding down their Digital Crown, </span></span><span class="sentence"><span data-start="512.0">or if the app changes its spatial template preference, the participant </span></span><span class="sentence"><span data-start="515.0">will be placed back in their seat.</p><p></span></span><span class="sentence"><span data-start="519.0">There are a handful of templates provided to you by group </span></span><span class="sentence"><span data-start="521.0">activities that your app can use to influence the way spatial </span></span><span class="sentence"><span data-start="524.0">personas are arranged relative to your content during SharePlay. </span></span><span class="sentence"><span data-start="528.0">And if you're building something that doesn't fit into a system </span></span><span class="sentence"><span data-start="530.0">standard template, you can design your own custom template, </span></span><span class="sentence"><span data-start="533.0">deciding exactly where each persona in the session should be placed. </span></span><span class="sentence"><span data-start="537.0">Alex will cover this in more detail later on.</p><p></span></span><span class="sentence"><span data-start="541.0">This shared context doesn't just apply to windowed apps either. </span></span><span class="sentence"><span data-start="544.0">Immersive apps also benefit from the system's handling of shared </span></span><span class="sentence"><span data-start="547.0">placement and the use of spatial templates, </span></span><span class="sentence"><span data-start="550.0">allowing you to decide where participants should be placed in a shared </span></span><span class="sentence"><span data-start="553.0">immersive space with a shared coordinate system.</p><p></span></span><span class="sentence"><span data-start="558.0">So that SharePlay. And what makes SharePlay special on visionOS. </span></span><span class="sentence"><span data-start="562.0">I think it's time to dig into some more concrete examples. </span></span><span class="sentence"><span data-start="565.0">Let's start with media playback.</p><p></span></span><span class="sentence"><span data-start="568.0">The TV app is a great way to watch both immersive </span></span><span class="sentence"><span data-start="571.0">and non immersive media together. </span></span><span class="sentence"><span data-start="573.0">It really exemplifies how to build a cohesive end to end SharePlay experience.</p><p></span></span><span class="sentence"><span data-start="580.0">A critical piece of TV is synchronized real time media playback. </span></span><span class="sentence"><span data-start="585.0">It's so important that all participants are seeing the exact same frame </span></span><span class="sentence"><span data-start="589.0">of video and hearing the same audio at the same time. </span></span><span class="sentence"><span data-start="593.0">Fortunately, there's system standard API for this.</p><p></span></span><span class="sentence"><span data-start="597.0">AVPlayer is an API provided by the AVFoundation framework, </span></span><span class="sentence"><span data-start="601.0">and is the most common way to play media on Apple platforms. </span></span><span class="sentence"><span data-start="604.0">It's a powerful and flexible API, and in my opinion, </span></span><span class="sentence"><span data-start="608.0">one of its coolest features is SharePlay support.</p><p></span></span><span class="sentence"><span data-start="611.0">You're already familiar with group session. </span></span><span class="sentence"><span data-start="613.0">This is your link to group activities and SharePlay.</p><p></span></span><span class="sentence"><span data-start="617.0">So to synchronize media playback across your group, you just </span></span><span class="sentence"><span data-start="620.0">pass that group session to your AVPlayer via the coordinate </span></span><span class="sentence"><span data-start="623.0">with session method. With just this handful of APIs, </span></span><span class="sentence"><span data-start="627.0">you can create a really compelling shared media experience for visionOS. </span></span><span class="sentence"><span data-start="631.0">Your shared window will be placed in the same location for all </span></span><span class="sentence"><span data-start="634.0">participants. The correct spatial template will be applied </span></span><span class="sentence"><span data-start="637.0">to give every participant a good view of each other and the app </span></span><span class="sentence"><span data-start="640.0">and AVFoundation will synchronize playback as participants pause and play, </span></span><span class="sentence"><span data-start="643.0">creating the illusion that all participants are looking at the same </span></span><span class="sentence"><span data-start="647.0">video window together.</p><p></span></span><span class="sentence"><span data-start="649.0">I know many of you are especially interested in Apple Immersive video playback, </span></span><span class="sentence"><span data-start="653.0">while AVPlayer supports shared playback of immersive video as well. </span></span><span class="sentence"><span data-start="657.0">When playing content like AIV that has a single good viewpoint, </span></span><span class="sentence"><span data-start="660.0">it will automatically hide spatial personas </span></span><span class="sentence"><span data-start="663.0">so that all participants can be placed in the ideal viewing location. </span></span><span class="sentence"><span data-start="667.0">Playback of the video will still be in perfect sync, and participants </span></span><span class="sentence"><span data-start="670.0">will be able to hear each other as they view the content </span></span><span class="sentence"><span data-start="672.0">in their private, immersive space.</p><p></span></span><span class="sentence"><span data-start="676.0">If you're building a more custom, immersive experience and you'd </span></span><span class="sentence"><span data-start="678.0">like to include spatial personas, you'll likely want to use RealityKits. </span></span><span class="sentence"><span data-start="682.0">Video player component.</p><p></span></span><span class="sentence"><span data-start="685.0">You can use Video Player Component to embed an AVPlayer </span></span><span class="sentence"><span data-start="688.0">into a RealityKit entity </span></span><span class="sentence"><span data-start="689.0">and create fully custom video experiences like 180 degree wraparound video, </span></span><span class="sentence"><span data-start="694.0">or projecting video onto a 3D model </span></span><span class="sentence"><span data-start="697.0">and the placement of your immersive space will be synchronized </span></span><span class="sentence"><span data-start="700.0">across the SharePlay session, </span></span><span class="sentence"><span data-start="701.0">meaning all participants will see each other </span></span><span class="sentence"><span data-start="704.0">and the entities in the space in the same place.</p><p></span></span><span class="sentence"><span data-start="708.0">Now this is all great if your media is stored on a server or ships </span></span><span class="sentence"><span data-start="711.0">with your app. But what if you want to bring personal media </span></span><span class="sentence"><span data-start="714.0">into a SharePlay session? </span></span><span class="sentence"><span data-start="717.0">Experiences like photos that involve sharing your own media </span></span><span class="sentence"><span data-start="720.0">can be really powerful, </span></span><span class="sentence"><span data-start="722.0">especially when combined </span></span><span class="sentence"><span data-start="723.0">with the feeling of physical presence provided by spatial personas </span></span><span class="sentence"><span data-start="727.0">and nearby sharing </span></span><span class="sentence"><span data-start="730.0">group activities. </span></span><span class="sentence"><span data-start="731.0">Provides a dedicated API for use cases like photos, </span></span><span class="sentence"><span data-start="734.0">where participants can share larger files with each other. </span></span><span class="sentence"><span data-start="738.0">The Group session journal enables efficient file transfer between participants </span></span><span class="sentence"><span data-start="743.0">and solves common problems like providing files to participants </span></span><span class="sentence"><span data-start="745.0">who joined even after that file was initially shared. </span></span><span class="sentence"><span data-start="749.0">You can think of Group Session Journal as a companion </span></span><span class="sentence"><span data-start="752.0">to Group Session Messenger. </span></span><span class="sentence"><span data-start="753.0">You should use the messenger for small real time messages </span></span><span class="sentence"><span data-start="756.0">and the journal for larger experience establishing file transfer.</p><p></span></span><span class="sentence"><span data-start="762.0">I'd really encourage you to think of the types </span></span><span class="sentence"><span data-start="764.0">of experiences the journal unlocks. </span></span><span class="sentence"><span data-start="766.0">Participants can bring their own media to an experience, or even </span></span><span class="sentence"><span data-start="769.0">create media on the fly that is shared with others.</p><p></span></span><span class="sentence"><span data-start="774.0">Finally, for a bit of extra magic, </span></span><span class="sentence"><span data-start="776.0">I recommend checking out the image presentation component. </span></span><span class="sentence"><span data-start="779.0">You can use this component to generate a spatial scene from </span></span><span class="sentence"><span data-start="781.0">an existing 2D image, </span></span><span class="sentence"><span data-start="783.0">and these scenes can be even more amazing when viewed with others.</p><p></span></span><span class="sentence"><span data-start="788.0">Possibly my favorite new experience with visionOS, 26, </span></span><span class="sentence"><span data-start="792.0">is sharing a 3D model with someone nearby. </span></span><span class="sentence"><span data-start="796.0">Physically handing a virtual object to someone standing next </span></span><span class="sentence"><span data-start="799.0">to me is just truly mind bending.</p><p></span></span><span class="sentence"><span data-start="803.0">The gestures used by Quicklook to enable these kinds </span></span><span class="sentence"><span data-start="806.0">of interactions are available as APIs, </span></span><span class="sentence"><span data-start="808.0">so you can integrate them into your own apps.</p><p></span></span><span class="sentence"><span data-start="811.0">If you're building an experience that involves manipulating </span></span><span class="sentence"><span data-start="814.0">3D content, you should start by looking </span></span><span class="sentence"><span data-start="816.0">at the Manipulation Component API offered by RealityKit. </span></span><span class="sentence"><span data-start="820.0">Adarsh went in depth on this earlier today. You can use this API </span></span><span class="sentence"><span data-start="822.0">to enable rich gestures that will be familiar to your users.</p><p></span></span><span class="sentence"><span data-start="827.0">Manipulation component is designed for local interactions though, </span></span><span class="sentence"><span data-start="830.0">so you'll need to observe your entities transform as it's being manipulated, </span></span><span class="sentence"><span data-start="834.0">and use Group Session Messenger to synchronize those updates </span></span><span class="sentence"><span data-start="838.0">to remote participants. </span></span><span class="sentence"><span data-start="840.0">By default, any interactions done </span></span><span class="sentence"><span data-start="842.0">with the manipulation component will only be seen by the person </span></span><span class="sentence"><span data-start="845.0">actually performing the interactions.</p><p></span></span><span class="sentence"><span data-start="848.0">When you're using group session Messenger to synchronize real </span></span><span class="sentence"><span data-start="850.0">time interactions like this, </span></span><span class="sentence"><span data-start="852.0">I recommend taking a look at the unreliable delivery mode. </span></span><span class="sentence"><span data-start="856.0">This removes some of the network overhead involved in the Messenger's </span></span><span class="sentence"><span data-start="858.0">default mode. So for scenarios like this where you're sending a lot </span></span><span class="sentence"><span data-start="862.0">of transform updates in real time </span></span><span class="sentence"><span data-start="864.0">and none of the individual transforms are very important, it's perfect.</p><p></span></span><span class="sentence"><span data-start="869.0">Use of the unreliable mode is a place where your app can really </span></span><span class="sentence"><span data-start="872.0">differentiate itself. </span></span><span class="sentence"><span data-start="873.0">It will make your app more complicated, but when done correctly, </span></span><span class="sentence"><span data-start="876.0">the performance improvements can be the difference between </span></span><span class="sentence"><span data-start="878.0">an experience that feels lifelike and real time, </span></span><span class="sentence"><span data-start="881.0">and one that feels slow and immersion breaking.</p><p></span></span><span class="sentence"><span data-start="885.0">Game room is a standout SharePlay experience on the platform. </span></span><span class="sentence"><span data-start="889.0">I love getting together with friends who might be across the country </span></span><span class="sentence"><span data-start="893.0">and playing hearts or Battleship or chess while catching up </span></span><span class="sentence"><span data-start="896.0">and feeling like we're all actually together. </span></span><span class="sentence"><span data-start="899.0">This is an experience that works really well with a mix of people </span></span><span class="sentence"><span data-start="902.0">who are nearby and remote, </span></span><span class="sentence"><span data-start="904.0">and this is partly due to its use of a volume based virtual tabletop. </span></span><span class="sentence"><span data-start="909.0">This design pattern of placing interactive elements </span></span><span class="sentence"><span data-start="912.0">on a virtual tabletop is a great one to consider </span></span><span class="sentence"><span data-start="914.0">when building any kind of interactive experience for visionOS, </span></span><span class="sentence"><span data-start="917.0">whether it's a game or not.</p><p></span></span><span class="sentence"><span data-start="920.0">With visionOS two, we released a new purpose built framework </span></span><span class="sentence"><span data-start="923.0">to make it even easier to build experiences like this. </span></span><span class="sentence"><span data-start="926.0">It's called tabletop.</p><p></span></span><span class="sentence"><span data-start="930.0">TabletopKit automatically handles state synchronization </span></span><span class="sentence"><span data-start="933.0">during SharePlay by keeping items like player tokens </span></span><span class="sentence"><span data-start="936.0">and scenery in perfect sync during a multiplayer session, </span></span><span class="sentence"><span data-start="939.0">and it has great support for gestures as well.</p><p></span></span><span class="sentence"><span data-start="943.0">If you can think of a way to model your experience in the language </span></span><span class="sentence"><span data-start="946.0">of a tabletop game, TabletopKit can solve a lot of problems for you.</p><p></span></span><span class="sentence"><span data-start="954.0">Beat punch is one of my personal favorite SharePlay experiences. </span></span><span class="sentence"><span data-start="958.0">It's a great example of an app that really pushes the limits of what's possible </span></span><span class="sentence"><span data-start="962.0">with shared experiences on visionOS, </span></span><span class="sentence"><span data-start="965.0">and the result is something really special. </span></span><span class="sentence"><span data-start="968.0">It's thrilling to look over </span></span><span class="sentence"><span data-start="969.0">and see a friend struggling to keep up with the beat, in perfect sync with me </span></span><span class="sentence"><span data-start="973.0">and my experience, and it scales really well up to five spatial personas, </span></span><span class="sentence"><span data-start="978.0">making it great for group get togethers.</p><p></span></span><span class="sentence"><span data-start="982.0">I think this example is really relevant for this audience in particular, </span></span><span class="sentence"><span data-start="985.0">even if you're not thinking of building a game. The combination </span></span><span class="sentence"><span data-start="989.0">of a custom spatial template </span></span><span class="sentence"><span data-start="990.0">with a large virtual environment where the app is placing personas </span></span><span class="sentence"><span data-start="994.0">and custom locations around the space is really inspiring to me.</p><p></span></span><span class="sentence"><span data-start="999.0">Beat punch is the first app we've looked at today that uses a group </span></span><span class="sentence"><span data-start="1002.0">immersive space.</p><p></span></span><span class="sentence"><span data-start="1004.0">Group immersive spaces are really powerful on visionOS. </span></span><span class="sentence"><span data-start="1008.0">When your app has an active SharePlay session and opens an immersive </span></span><span class="sentence"><span data-start="1011.0">space, the system can automatically position your space </span></span><span class="sentence"><span data-start="1014.0">so that its origin is in the center of your spatial template, </span></span><span class="sentence"><span data-start="1017.0">and all participants have a shared context </span></span><span class="sentence"><span data-start="1021.0">to opt into this behavior. </span></span><span class="sentence"><span data-start="1022.0">You just set the supports group immersive space flag on the system coordinator, </span></span><span class="sentence"><span data-start="1027.0">and the system will move your immersive space to a shared origin. </span></span><span class="sentence"><span data-start="1031.0">This means that with no additional changes to your app, you </span></span><span class="sentence"><span data-start="1033.0">can go from an incredible solo environment to a shared one.</p><p></span></span><span class="sentence"><span data-start="1039.0">You can combine this with a custom spatial template </span></span><span class="sentence"><span data-start="1041.0">to place participant spatial personas in specific positions </span></span><span class="sentence"><span data-start="1044.0">of your immersive space. </span></span><span class="sentence"><span data-start="1046.0">So in and Beet Punch. </span></span><span class="sentence"><span data-start="1047.0">They are able to place each player on their own platform </span></span><span class="sentence"><span data-start="1049.0">while maintaining the immersion of a fully custom environment.</p><p></span></span><span class="sentence"><span data-start="1054.0">Finally, if you're considering building an immersive interactive experience, </span></span><span class="sentence"><span data-start="1058.0">I would definitely take a look at AV Delegating Playback coordinator. </span></span><span class="sentence"><span data-start="1062.0">This is maybe the API I'm most excited about for this audience.</p><p></span></span><span class="sentence"><span data-start="1066.0">It's an API from AVFoundation that gives you direct access </span></span><span class="sentence"><span data-start="1070.0">to the underlying system that powers AV players sync, </span></span><span class="sentence"><span data-start="1073.0">and allows you to apply it to any time based synchronization.</p><p></span></span><span class="sentence"><span data-start="1077.0">So, for example, if your immersive space contains some animations, </span></span><span class="sentence"><span data-start="1081.0">you can use AV Delegating Playback Coordinator to guarantee that everyone </span></span><span class="sentence"><span data-start="1084.0">in the session sees the same frame of that animation at the same time.</p><p></span></span><span class="sentence"><span data-start="1092.0">Okay, so that was a lot. </span></span><span class="sentence"><span data-start="1094.0">Before I hand things off to Alex to take us through the prototyping </span></span><span class="sentence"><span data-start="1097.0">process for designing a new SharePlay app, </span></span><span class="sentence"><span data-start="1099.0">I'd like to really encourage you to check out our SharePlay </span></span><span class="sentence"><span data-start="1102.0">sample code. If you go to the sample code section of Developer.apple.com </span></span><span class="sentence"><span data-start="1107.0">and look for a guessing game, you'll find the Guess Together sample app, </span></span><span class="sentence"><span data-start="1110.0">which is a really great end to end example of how </span></span><span class="sentence"><span data-start="1113.0">to build a SharePlay experience for visionOS.</p><p></span></span><span class="sentence"><span data-start="1117.0">I think it will help put a lot of the API I've been talking about in context, </span></span><span class="sentence"><span data-start="1121.0">and it's the way I recommend all developers get started with SharePlay </span></span><span class="sentence"><span data-start="1125.0">on the platform.</p><p></span></span><span class="sentence"><span data-start="1128.0">With that, let's see how we can put these APIs together in a new app. </span></span><span class="sentence"><span data-start="1132.0">My colleague Alex has been working on Alex.</p><p></span></span><span class="sentence"><span data-start="1141.0">Thanks, Ethan. So we just took a look </span></span><span class="sentence"><span data-start="1144.0">at several great SharePlay experiences already available on visionOS today. </span></span><span class="sentence"><span data-start="1149.0">Now I want to walk you through my process </span></span><span class="sentence"><span data-start="1151.0">for prototyping a new experience built from the ground up </span></span><span class="sentence"><span data-start="1155.0">for excellent SharePlay support and collaboration.</p><p></span></span><span class="sentence"><span data-start="1159.0">The first core principle of a great SharePlay experience </span></span><span class="sentence"><span data-start="1162.0">on visionOS is shared context. </span></span><span class="sentence"><span data-start="1165.0">Spatial personas have a unique ability to allow participants to interact </span></span><span class="sentence"><span data-start="1169.0">with virtual content as if it was really physically there. </span></span><span class="sentence"><span data-start="1173.0">I can point at features on a window or in an immersive space, </span></span><span class="sentence"><span data-start="1176.0">and everyone will see exactly what I'm gesturing at. </span></span><span class="sentence"><span data-start="1179.0">I can draw directly on a canvas in Freeform, </span></span><span class="sentence"><span data-start="1182.0">and everyone will see my strokes appear at the end of my personas fingertip. </span></span><span class="sentence"><span data-start="1186.0">I can even pick up a chess piece in game room, </span></span><span class="sentence"><span data-start="1189.0">and everyone will see exactly where I place it on the board.</p><p></span></span><span class="sentence"><span data-start="1193.0">SharePlay will handle positioning the shared app in the same place </span></span><span class="sentence"><span data-start="1196.0">for all participants, </span></span><span class="sentence"><span data-start="1198.0">but it's the developer's responsibility </span></span><span class="sentence"><span data-start="1200.0">to preserve shared context within your app. </span></span><span class="sentence"><span data-start="1203.0">Shared context consists of two key pieces.</p><p></span></span><span class="sentence"><span data-start="1206.0">First, visual consistency. </span></span><span class="sentence"><span data-start="1208.0">Visual consistency means that everyone will see the same UI at the same time. </span></span><span class="sentence"><span data-start="1213.0">Think back to the Freeform example. </span></span><span class="sentence"><span data-start="1215.0">Freeform handles placing each sourdough image in the same place for everyone. </span></span><span class="sentence"><span data-start="1219.0">So when one person resizes a drawing, </span></span><span class="sentence"><span data-start="1222.0">everyone will receive an update and Freeform will resize the image as well.</p><p></span></span><span class="sentence"><span data-start="1227.0">Second, spatial consistency. </span></span><span class="sentence"><span data-start="1230.0">Spatial consistency means all content will be placed in the same place </span></span><span class="sentence"><span data-start="1234.0">for all participants. </span></span><span class="sentence"><span data-start="1235.0">Think of the Quicklook example. When one participant picks </span></span><span class="sentence"><span data-start="1238.0">up the airplane model, the others see it in their hand directly. </span></span><span class="sentence"><span data-start="1242.0">The developer must preserve both of these types </span></span><span class="sentence"><span data-start="1244.0">of consistency by syncing transforms </span></span><span class="sentence"><span data-start="1247.0">and state updates to maintain shared context in their app.</p><p></span></span><span class="sentence"><span data-start="1252.0">The second core principle is to avoid surprises. </span></span><span class="sentence"><span data-start="1255.0">SharePlay and visionOS let developers control </span></span><span class="sentence"><span data-start="1258.0">so much all of the API we've explored today. </span></span><span class="sentence"><span data-start="1261.0">Enable amazing custom experiences, </span></span><span class="sentence"><span data-start="1264.0">but I can easily overwhelm a SharePlay participant by trying </span></span><span class="sentence"><span data-start="1267.0">to do too much all at once.</p><p></span></span><span class="sentence"><span data-start="1270.0">So here's a few good strategies for trying to avoid surprises </span></span><span class="sentence"><span data-start="1274.0">in your experience.</p><p></span></span><span class="sentence"><span data-start="1276.0">First, it's always best to minimize transitions. </span></span><span class="sentence"><span data-start="1280.0">For example, let participants initiate big transitions like </span></span><span class="sentence"><span data-start="1283.0">switching their template seed beat punch does a great job </span></span><span class="sentence"><span data-start="1286.0">of this by offering a dedicated button to allow players </span></span><span class="sentence"><span data-start="1289.0">to enter their custom spatial template.</p><p></span></span><span class="sentence"><span data-start="1293.0">Second, consider placements of all content in your experience. </span></span><span class="sentence"><span data-start="1297.0">Don't assume anything about a player's physical space. </span></span><span class="sentence"><span data-start="1300.0">They might be in a small bedroom or in a giant conference room. </span></span><span class="sentence"><span data-start="1303.0">When you place your content, </span></span><span class="sentence"><span data-start="1305.0">don't require the players to have to physically move to interact </span></span><span class="sentence"><span data-start="1308.0">with your UI, either present your UI close enough to read and to touch, </span></span><span class="sentence"><span data-start="1312.0">or offer ways to virtually move throughout your space.</p><p></span></span><span class="sentence"><span data-start="1317.0">And finally, if your app is immersive, it's always best to start out simple. </span></span><span class="sentence"><span data-start="1321.0">Try starting with a window </span></span><span class="sentence"><span data-start="1323.0">or a volume before you transition into your immersive space. </span></span><span class="sentence"><span data-start="1326.0">Beat punch starts at SharePlay activity with a window, </span></span><span class="sentence"><span data-start="1329.0">which gives players a great chance to get set up in their physical </span></span><span class="sentence"><span data-start="1332.0">space before diving into some pretty intense punching.</p><p></span></span><span class="sentence"><span data-start="1336.0">And the final principle is to simplify whenever you can. </span></span><span class="sentence"><span data-start="1339.0">We have talked a ton about all of the excellent API available </span></span><span class="sentence"><span data-start="1343.0">to build exactly the experience you're imagining, but that doesn't </span></span><span class="sentence"><span data-start="1346.0">mean you have to customize everything all the time. </span></span><span class="sentence"><span data-start="1349.0">APIs like AVPlayer give you great SharePlay experiences out of the box, </span></span><span class="sentence"><span data-start="1353.0">and system templates like Side by Side often are a great fit for the type </span></span><span class="sentence"><span data-start="1357.0">of window you're trying to share.</p><p></span></span><span class="sentence"><span data-start="1360.0">So where do I start? Maybe you have a great single player experience you want </span></span><span class="sentence"><span data-start="1364.0">to bring personas into. </span></span><span class="sentence"><span data-start="1366.0">Or maybe you're starting from scratch with a new multiplayer story, </span></span><span class="sentence"><span data-start="1370.0">or maybe you're just excited about a type of interaction </span></span><span class="sentence"><span data-start="1372.0">you've imagined based off of some new visionOS API. </span></span><span class="sentence"><span data-start="1375.0">Let me show you how I prototype my SharePlay experiences by </span></span><span class="sentence"><span data-start="1379.0">bringing together storytelling </span></span><span class="sentence"><span data-start="1380.0">and the unique capabilities of visionOS as a platform.</p><p></span></span><span class="sentence"><span data-start="1385.0">Today I'm going to go into a design, </span></span><span class="sentence"><span data-start="1387.0">a sci fi themed escape room that uses all of the API we've talked about today </span></span><span class="sentence"><span data-start="1392.0">to tell an exciting story with three great interactive puzzles. </span></span><span class="sentence"><span data-start="1396.0">My players are a ragtag crew of astronauts adrift in space. </span></span><span class="sentence"><span data-start="1400.0">Their warp drive is broken when all of a sudden an alien craft appears.</p><p></span></span><span class="sentence"><span data-start="1405.0">Players will first work together </span></span><span class="sentence"><span data-start="1407.0">to decode a secret message the aliens are broadcasting. </span></span><span class="sentence"><span data-start="1410.0">Then they will work together to use the transmitter to respond to the aliens. </span></span><span class="sentence"><span data-start="1415.0">And finally, if the aliens are satisfied with their response, </span></span><span class="sentence"><span data-start="1418.0">they will lend them a battery so that they can repair the warp drive </span></span><span class="sentence"><span data-start="1421.0">and return to their home planet.</p><p></span></span><span class="sentence"><span data-start="1424.0">So, to give an overview of the prototype I'm designing, </span></span><span class="sentence"><span data-start="1427.0">I'm going to start out with a waiting room where players can get </span></span><span class="sentence"><span data-start="1430.0">set up before they enter their immersive space. </span></span><span class="sentence"><span data-start="1432.0">Next, I'm going to design the space itself </span></span><span class="sentence"><span data-start="1435.0">and all of the mechanics necessary for the players to move </span></span><span class="sentence"><span data-start="1438.0">between puzzles and start solving the escape room </span></span><span class="sentence"><span data-start="1442.0">for the puzzles. I'm going to work with our AVKit APIs </span></span><span class="sentence"><span data-start="1444.0">to play the decoded message. </span></span><span class="sentence"><span data-start="1446.0">Then I'll work with the players local content to transmit the message. </span></span><span class="sentence"><span data-start="1450.0">And finally, I'll make each piece of the engine manipulable </span></span><span class="sentence"><span data-start="1454.0">so players can interactively work together to repair it. </span></span><span class="sentence"><span data-start="1457.0">But before we throw players into the deep end, </span></span><span class="sentence"><span data-start="1460.0">I want to make sure that I give them a good, simple experience to start. </span></span><span class="sentence"><span data-start="1463.0">I'll start my app with a window where players can get started, </span></span><span class="sentence"><span data-start="1467.0">talk about the game, and hear about the background story of the escape room. </span></span><span class="sentence"><span data-start="1470.0">So first, I'll start out </span></span><span class="sentence"><span data-start="1471.0">with a simple text field where players can enter their username. </span></span><span class="sentence"><span data-start="1475.0">I'll also add a start button so that players can start sharing </span></span><span class="sentence"><span data-start="1477.0">their game, and when they do, </span></span><span class="sentence"><span data-start="1479.0">I can call activate on the group activity to start SharePlay. </span></span><span class="sentence"><span data-start="1483.0">As players join the SharePlay activity, I'll be able to display </span></span><span class="sentence"><span data-start="1486.0">their username on the window, just like a waiting room in any other game.</p><p></span></span><span class="sentence"><span data-start="1490.0">Then, since I now have an active group session, </span></span><span class="sentence"><span data-start="1492.0">I can use AVPlayer and AVPlaybackCoordinator to coordinate with the session </span></span><span class="sentence"><span data-start="1497.0">to play synced playback. </span></span><span class="sentence"><span data-start="1498.0">Here I can now play a video from Ground Control, </span></span><span class="sentence"><span data-start="1501.0">where they tell the astronauts about their mission and the broken warp drive. </span></span><span class="sentence"><span data-start="1505.0">This way, if players arrive late, </span></span><span class="sentence"><span data-start="1507.0">the team can pause and rewind </span></span><span class="sentence"><span data-start="1509.0">and make sure that everyone's seen anything they might have missed? </span></span><span class="sentence"><span data-start="1513.0">And then finally, I'll let a liftoff button so that everyone </span></span><span class="sentence"><span data-start="1516.0">can mark themselves as ready before they jump into the escape room. </span></span><span class="sentence"><span data-start="1519.0">Once everyone presses it, </span></span><span class="sentence"><span data-start="1520.0">I'll get a final countdown and we'll jump into the immersive space.</p><p></span></span><span class="sentence"><span data-start="1525.0">So that's the waiting room. </span></span><span class="sentence"><span data-start="1526.0">Now I have to build the ships actual immersive space.</p><p></span></span><span class="sentence"><span data-start="1531.0">I'm going to start out with a little bit of brainstorming, </span></span><span class="sentence"><span data-start="1532.0">using Image Playground </span></span><span class="sentence"><span data-start="1534.0">to get a futuristic spaceship that I have in mind for my escape room. </span></span><span class="sentence"><span data-start="1537.0">So now that I have it, </span></span><span class="sentence"><span data-start="1538.0">I can jump into Reality Composer Pro </span></span><span class="sentence"><span data-start="1540.0">to construct a reality scene just like you just heard about. </span></span><span class="sentence"><span data-start="1542.0">And Reality Composer Pro will give me all the amazing abilities </span></span><span class="sentence"><span data-start="1546.0">like scene editing and timelines and animations, </span></span><span class="sentence"><span data-start="1549.0">but it will also let me place excellent assets for each one </span></span><span class="sentence"><span data-start="1552.0">of my puzzles throughout my scene. </span></span><span class="sentence"><span data-start="1554.0">First, I can place a futuristic monitor in one corner where players can go </span></span><span class="sentence"><span data-start="1558.0">to decode the secret message. </span></span><span class="sentence"><span data-start="1560.0">Then I can place a radio </span></span><span class="sentence"><span data-start="1562.0">in another corner where players can transmit the response to the aliens. </span></span><span class="sentence"><span data-start="1566.0">And then finally, I'll have an engine model where players </span></span><span class="sentence"><span data-start="1568.0">can come together to reassemble the engine before they return home. </span></span><span class="sentence"><span data-start="1572.0">So with my spaceship complete, </span></span><span class="sentence"><span data-start="1574.0">I now need to configure my group session to support an immersive </span></span><span class="sentence"><span data-start="1577.0">space. This way, players will be able to see the ship's immersive space </span></span><span class="sentence"><span data-start="1581.0">with shared context. When one player starts and enters the ship, </span></span><span class="sentence"><span data-start="1586.0">all the rest will automatically follow so that everyone </span></span><span class="sentence"><span data-start="1588.0">preserves their shared context, whether that's the window or the ship itself. </span></span><span class="sentence"><span data-start="1593.0">And then inside the spaceship, they'll see each puzzle in the same place, </span></span><span class="sentence"><span data-start="1596.0">and if one points to a puzzle, </span></span><span class="sentence"><span data-start="1598.0">everyone else will see exactly what they're pointing at.</p><p></span></span><span class="sentence"><span data-start="1602.0">Now I have the immersive space itself, </span></span><span class="sentence"><span data-start="1604.0">and I need to design the mechanics </span></span><span class="sentence"><span data-start="1606.0">for players to be able to solve the escape room. </span></span><span class="sentence"><span data-start="1608.0">So I'm starting out with three puzzles spread out throughout </span></span><span class="sentence"><span data-start="1611.0">my immersive space the Secret Message, the transmitter, and the Warp drive. </span></span><span class="sentence"><span data-start="1615.0">Now I can leverage custom spatial templates via spatial </span></span><span class="sentence"><span data-start="1618.0">template Preference custom to allow players to move throughout the room. </span></span><span class="sentence"><span data-start="1623.0">I first need a place for players to arrive when they enter </span></span><span class="sentence"><span data-start="1625.0">the space, so I'll set up a row of seats facing all three of the puzzles.</p><p></span></span><span class="sentence"><span data-start="1630.0">I'll preconfigure five seats so that no matter how many players or spatial </span></span><span class="sentence"><span data-start="1634.0">and FaceTime, there is always enough seats for everyone </span></span><span class="sentence"><span data-start="1637.0">to enter the immersive space.</p><p></span></span><span class="sentence"><span data-start="1640.0">Next, I want to be able to let players move from the starting area </span></span><span class="sentence"><span data-start="1643.0">to any puzzle they want to work on. </span></span><span class="sentence"><span data-start="1645.0">So to do this, I can set up specific seats next to each puzzle </span></span><span class="sentence"><span data-start="1649.0">with spatial template roles </span></span><span class="sentence"><span data-start="1651.0">in visionOS, participants </span></span><span class="sentence"><span data-start="1653.0">with spatial personas can have spatial template roles. </span></span><span class="sentence"><span data-start="1656.0">These roles assign a purpose to a participant, </span></span><span class="sentence"><span data-start="1658.0">whether that's a specific team on a board game </span></span><span class="sentence"><span data-start="1661.0">or a presenter in a slideshow app. </span></span><span class="sentence"><span data-start="1663.0">I can then specify seats with these roles in my custom spatial template, </span></span><span class="sentence"><span data-start="1667.0">and allow participants to move into the correct position </span></span><span class="sentence"><span data-start="1670.0">for their role in the shared experience. </span></span><span class="sentence"><span data-start="1672.0">In the context of my escape room, </span></span><span class="sentence"><span data-start="1674.0">participants will have roles corresponding to the puzzle </span></span><span class="sentence"><span data-start="1677.0">they're trying to solve. Then I can add seats next to each puzzle </span></span><span class="sentence"><span data-start="1681.0">for those corresponding roles.</p><p></span></span><span class="sentence"><span data-start="1683.0">So let's take a closer look at my custom spatial template. </span></span><span class="sentence"><span data-start="1686.0">I'll start out by putting five seats next to the message monitor. This way, </span></span><span class="sentence"><span data-start="1690.0">if everyone wants to come work on the monitor at the same </span></span><span class="sentence"><span data-start="1692.0">time, there's enough space for everyone. From there, </span></span><span class="sentence"><span data-start="1695.0">I can add five seats by the transmitter </span></span><span class="sentence"><span data-start="1697.0">and then another five seats by the engine.</p><p></span></span><span class="sentence"><span data-start="1700.0">So for my escape room, players are going to come together to solve </span></span><span class="sentence"><span data-start="1703.0">these puzzles one at a time. But all </span></span><span class="sentence"><span data-start="1705.0">of these seats let each player explore the entire immersive </span></span><span class="sentence"><span data-start="1708.0">space however they want. </span></span><span class="sentence"><span data-start="1710.0">This way, they can discover which puzzle comes first and the order </span></span><span class="sentence"><span data-start="1713.0">that they need to solve them to truly make it feel like a real escape room.</p><p></span></span><span class="sentence"><span data-start="1718.0">So now if we zoom back out a little bit, </span></span><span class="sentence"><span data-start="1720.0">all players will start without an assigned role. </span></span><span class="sentence"><span data-start="1723.0">This means that they will start in the seats that I set up at the beginning.</p><p></span></span><span class="sentence"><span data-start="1727.0">And if a player wants to work </span></span><span class="sentence"><span data-start="1729.0">on a specific puzzle, </span></span><span class="sentence"><span data-start="1730.0">for example, maybe the secret message puzzle, my app just </span></span><span class="sentence"><span data-start="1732.0">needs to assign the correct role to the player, </span></span><span class="sentence"><span data-start="1735.0">and SharePlay will handle automatically moving that player </span></span><span class="sentence"><span data-start="1738.0">into an open seat next to the puzzle. </span></span><span class="sentence"><span data-start="1740.0">But how will players choose which puzzle they want to work on. </span></span><span class="sentence"><span data-start="1745.0">This is where I can utilize private UI for choosing your position in the room. </span></span><span class="sentence"><span data-start="1749.0">I can make a custom control panel with buttons for each puzzle in the room, </span></span><span class="sentence"><span data-start="1753.0">and then I can present my panel with the utility panel window placement.</p><p></span></span><span class="sentence"><span data-start="1758.0">This way, visionOS will automatically handle presenting my controls close </span></span><span class="sentence"><span data-start="1762.0">to the player in a convenient place for them to quickly switch </span></span><span class="sentence"><span data-start="1764.0">between whichever puzzle they want to work on. Here, </span></span><span class="sentence"><span data-start="1768.0">I can also abstract away the concept of custom spatial roles </span></span><span class="sentence"><span data-start="1771.0">to just allow players to pick exactly </span></span><span class="sentence"><span data-start="1773.0">which puzzle they want to work on, or if they want to be in the audience.</p><p></span></span><span class="sentence"><span data-start="1777.0">So, for example, if one player wants to work on the secret message monitor, </span></span><span class="sentence"><span data-start="1781.0">they collect the monitor button and my app will assign the role to them. </span></span><span class="sentence"><span data-start="1786.0">From there, SharePlay will automatically move them into the seats </span></span><span class="sentence"><span data-start="1789.0">corresponding to the puzzle for the monitor.</p><p></span></span><span class="sentence"><span data-start="1792.0">Great. So now we have a rich, </span></span><span class="sentence"><span data-start="1794.0">immersive space and a great set of mechanics for player </span></span><span class="sentence"><span data-start="1797.0">to easily move between puzzles and explore the spaceship. </span></span><span class="sentence"><span data-start="1800.0">Let's jump into building some of the actual puzzles themselves. </span></span><span class="sentence"><span data-start="1803.0">We're going to start out with the secret message puzzle </span></span><span class="sentence"><span data-start="1806.0">for the first puzzle. </span></span><span class="sentence"><span data-start="1807.0">Players will receive a cryptic transmission from an alien craft, </span></span><span class="sentence"><span data-start="1810.0">and just like I did in the waiting room, </span></span><span class="sentence"><span data-start="1813.0">I can use the AVPlayer coordinator to coordinate with the session </span></span><span class="sentence"><span data-start="1816.0">to sync the video across all the players as the aliens play it.</p><p></span></span><span class="sentence"><span data-start="1821.0">This time though, we're inside of an immersive space and I </span></span><span class="sentence"><span data-start="1824.0">already have an excellent 3D asset for my monitor. </span></span><span class="sentence"><span data-start="1827.0">So here I can use the video player components </span></span><span class="sentence"><span data-start="1830.0">to actually render the video itself inside of my monitor model. </span></span><span class="sentence"><span data-start="1833.0">This way, the secret message puzzle will truly feel like part </span></span><span class="sentence"><span data-start="1837.0">of the immersive space that players are in, but it's a trick. </span></span><span class="sentence"><span data-start="1841.0">Aliens don't speak English, </span></span><span class="sentence"><span data-start="1842.0">so the players can't possibly understand what they're saying </span></span><span class="sentence"><span data-start="1845.0">in the recording. So I'm actually going </span></span><span class="sentence"><span data-start="1847.0">to encode the secret message via morse code </span></span><span class="sentence"><span data-start="1850.0">in the monitor's power button. I'll make a monitor light </span></span><span class="sentence"><span data-start="1853.0">blink the code of the message. </span></span><span class="sentence"><span data-start="1854.0">But then how will I sync the message for all of the players? </span></span><span class="sentence"><span data-start="1857.0">I can't just use AVPlayer here because it's not a video.</p><p></span></span><span class="sentence"><span data-start="1861.0">This is where Avi delegating playback coordinator comes in. By coordinating </span></span><span class="sentence"><span data-start="1866.0">with the session, I can sync any time series content between players </span></span><span class="sentence"><span data-start="1869.0">in the group session. </span></span><span class="sentence"><span data-start="1871.0">That way I can play the power light blinking for all players in sync </span></span><span class="sentence"><span data-start="1875.0">so that they can work on decoding it together.</p><p></span></span><span class="sentence"><span data-start="1879.0">So now if the player successfully decode the message, </span></span><span class="sentence"><span data-start="1881.0">they'll discover that the question is does your planet have water? </span></span><span class="sentence"><span data-start="1886.0">And now we have one puzzle complete we can jump into the next. </span></span><span class="sentence"><span data-start="1889.0">How do the players respond to this message? </span></span><span class="sentence"><span data-start="1892.0">When players decode the message, they now need to provide </span></span><span class="sentence"><span data-start="1894.0">proof that their planet has water. </span></span><span class="sentence"><span data-start="1897.0">So to do this, if a player interacts with my transmitter model, </span></span><span class="sentence"><span data-start="1900.0">I'll open the photos picker to allow them to transmit a photo </span></span><span class="sentence"><span data-start="1902.0">from their own private library as proof that their planet contains water.</p><p></span></span><span class="sentence"><span data-start="1908.0">But I want to give the whole team say in </span></span><span class="sentence"><span data-start="1910.0">which photo they choose to respond to the aliens with. So </span></span><span class="sentence"><span data-start="1913.0">this is where I can use the group session journal to share </span></span><span class="sentence"><span data-start="1915.0">locally generated content like photos with other players. </span></span><span class="sentence"><span data-start="1919.0">In the SharePlay session, </span></span><span class="sentence"><span data-start="1921.0">one player can upload a photo of them swimming, for example, </span></span><span class="sentence"><span data-start="1924.0">and then my app can distribute that shared photo via the group </span></span><span class="sentence"><span data-start="1927.0">session journal and display it in everyone's immersive space.</p><p></span></span><span class="sentence"><span data-start="1931.0">So even though we're building an experience for a great, </span></span><span class="sentence"><span data-start="1934.0">great SharePlay interaction, we can also utilize all </span></span><span class="sentence"><span data-start="1937.0">of the other frameworks available on visionOS. </span></span><span class="sentence"><span data-start="1939.0">So when the team agrees to transmit their image, </span></span><span class="sentence"><span data-start="1942.0">my app can use the Vision framework to classify the image. </span></span><span class="sentence"><span data-start="1945.0">I can make a classify image request </span></span><span class="sentence"><span data-start="1947.0">and check for classified keywords for containing water. </span></span><span class="sentence"><span data-start="1950.0">I'll look for keywords like harbor or swimming pool </span></span><span class="sentence"><span data-start="1953.0">or river to see if the photo has the correct information. </span></span><span class="sentence"><span data-start="1957.0">Then, if the player succeed in choosing the correct photo, </span></span><span class="sentence"><span data-start="1961.0">I'll apply the image presentation component to convert their picture </span></span><span class="sentence"><span data-start="1964.0">into a spatial scene. </span></span><span class="sentence"><span data-start="1965.0">This will give a satisfying conclusion to the puzzle and really </span></span><span class="sentence"><span data-start="1968.0">make the photo feel like part of the immersive space.</p><p></span></span><span class="sentence"><span data-start="1972.0">So now we only have one puzzle left. </span></span><span class="sentence"><span data-start="1975.0">The engine itself.</p><p></span></span><span class="sentence"><span data-start="1978.0">So, thanks to the player's smart decoding, the aliens have been kind </span></span><span class="sentence"><span data-start="1981.0">enough to donate a charged battery to return to Earth. </span></span><span class="sentence"><span data-start="1984.0">And so my first step for this puzzle is to make sure that each piece </span></span><span class="sentence"><span data-start="1988.0">of the engine becomes interactive.</p><p></span></span><span class="sentence"><span data-start="1991.0">To do this, I can apply the manipulation component to each engine entity </span></span><span class="sentence"><span data-start="1995.0">to let a player directly grab </span></span><span class="sentence"><span data-start="1996.0">and reposition pieces into the right configuration. </span></span><span class="sentence"><span data-start="2000.0">But there's a problem. </span></span><span class="sentence"><span data-start="2001.0">The manipulation component is designed for local interactions, </span></span><span class="sentence"><span data-start="2005.0">so if one player comes to visit another </span></span><span class="sentence"><span data-start="2007.0">while they're working on the warp drive puzzle, they won't </span></span><span class="sentence"><span data-start="2009.0">see each other's movements if one is holding and moving </span></span><span class="sentence"><span data-start="2011.0">around the engine pieces. </span></span><span class="sentence"><span data-start="2014.0">This is where shared context gets broken, </span></span><span class="sentence"><span data-start="2016.0">and it's so critical to SharePlay to preserve shared context </span></span><span class="sentence"><span data-start="2019.0">and visionOS that we must make sure that we sync this context. </span></span><span class="sentence"><span data-start="2023.0">Players will end up very confused if they come see, </span></span><span class="sentence"><span data-start="2026.0">and one player is moving a piece that they can't see. </span></span><span class="sentence"><span data-start="2029.0">So here we need to make sure that we have collaboration. </span></span><span class="sentence"><span data-start="2032.0">So I need to sync each piece of the engine as it's being manipulated. </span></span><span class="sentence"><span data-start="2036.0">So the group session messenger is actually a perfect use case for this, </span></span><span class="sentence"><span data-start="2040.0">since it's easy to send quick updates of the positions of each piece. </span></span><span class="sentence"><span data-start="2044.0">It even has the unreliable delivery mode </span></span><span class="sentence"><span data-start="2046.0">so that I can get the best network performance and the smoothest </span></span><span class="sentence"><span data-start="2049.0">movements as players move the pieces.</p><p></span></span><span class="sentence"><span data-start="2052.0">This way, as one player moves an engine piece, </span></span><span class="sentence"><span data-start="2055.0">they can quickly send the position to other players who can then </span></span><span class="sentence"><span data-start="2058.0">have their apps update the parts in real time. </span></span><span class="sentence"><span data-start="2061.0">It'll really feel like players are working with the same exact pieces. </span></span><span class="sentence"><span data-start="2065.0">So now players can finally come together to complete the warp drive </span></span><span class="sentence"><span data-start="2069.0">and finish the escape room.</p><p></span></span><span class="sentence"><span data-start="2072.0">So as they finish the escape room, </span></span><span class="sentence"><span data-start="2074.0">they can return back to Earth </span></span><span class="sentence"><span data-start="2076.0">and hopefully they make sure the aliens don't follow them, </span></span><span class="sentence"><span data-start="2078.0">because that would make for a pretty interesting sequel to my escape room.</p><p></span></span><span class="sentence"><span data-start="2083.0">So earlier, Ethan showed you some of the amazing visionOS apps available today </span></span><span class="sentence"><span data-start="2088.0">and some of the powerful API that backed those similar experiences. </span></span><span class="sentence"><span data-start="2092.0">And now I've taken you through a prototype process to conceptualize </span></span><span class="sentence"><span data-start="2095.0">a similar SharePlay experience.</p><p></span></span><span class="sentence"><span data-start="2098.0">We started out our prototype using AVPlayer </span></span><span class="sentence"><span data-start="2100.0">and coordinating with the session to play our tutorial video. </span></span><span class="sentence"><span data-start="2104.0">Then I drew out the custom spatial template for our ship, </span></span><span class="sentence"><span data-start="2107.0">and I talked about the role API I'd use to enable movement around the ship.</p><p></span></span><span class="sentence"><span data-start="2114.0">And then we used AVPlayer again, </span></span><span class="sentence"><span data-start="2117.0">but with Avi delegating playback coordinator to not just sync video, </span></span><span class="sentence"><span data-start="2120.0">but my own custom secret message.</p><p></span></span><span class="sentence"><span data-start="2123.0">And then we incorporated the group session journal </span></span><span class="sentence"><span data-start="2125.0">so that players could transmit their own private photos as part </span></span><span class="sentence"><span data-start="2128.0">of the aliens response.</p><p></span></span><span class="sentence"><span data-start="2131.0">And then finally, I used the group session messenger </span></span><span class="sentence"><span data-start="2133.0">and the manipulation component together to allow players </span></span><span class="sentence"><span data-start="2136.0">to repair their warp drive in a truly hands on way.</p><p></span></span><span class="sentence"><span data-start="2141.0">In just one escape room, we touched on almost all of the API. </span></span><span class="sentence"><span data-start="2145.0">Ethan showcased earlier. It really goes to show that some of the richest </span></span><span class="sentence"><span data-start="2149.0">and most exciting experiences on visionOS. </span></span><span class="sentence"><span data-start="2151.0">Bring together many of these tools to build entirely new stories. </span></span><span class="sentence"><span data-start="2156.0">So what's next for you? </span></span><span class="sentence"><span data-start="2158.0">I really hope this talk got you excited to go bring your assets </span></span><span class="sentence"><span data-start="2161.0">and your media into visionOS. </span></span><span class="sentence"><span data-start="2163.0">For a great overview of SharePlay, </span></span><span class="sentence"><span data-start="2165.0">go check out our session from 2023. </span></span><span class="sentence"><span data-start="2167.0">And for custom spatial template information, go check out 2024. And finally, </span></span><span class="sentence"><span data-start="2174.0">to come up with creative ways to incorporate others nearby with you. </span></span><span class="sentence"><span data-start="2177.0">Take a look at our most recent talk from 2025.</p><p></span></span><span class="sentence"><span data-start="2182.0">There are so many countless ways to combine all of the API available </span></span><span class="sentence"><span data-start="2186.0">on visionOS and spatial personas </span></span><span class="sentence"><span data-start="2189.0">and others nearby truly bring another level of presence to your experience. </span></span><span class="sentence"><span data-start="2194.0">So think back on old stories, or maybe look forward to new ones, because truly, </span></span><span class="sentence"><span data-start="2199.0">the best experiences are the ones that are worth sharing with others. </span></span><span class="sentence"><span data-start="2202.0">Thank you.</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+									
+								</ul>
+							</section>
+						</li>
+
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="Meet with Apple" 
+		data-event-id="meet-with-apple-221" 
+		data-session-id="221" 
+		data-video-name="Build shared experiences for visionOS" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?34212621148">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+	<developer-breadcrumbs>
+		<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+		<li class="footer-breadcrumbs-item"><a href="/videos/meet-with-apple/">Meet with Apple</a></li>		<li class="footer-breadcrumbs-item">Build shared experiences for visionOS</li>
+	</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?35212621148">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?35212621148"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?03042643159"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?18162640138"></script>
+	<script src="/videos/scripts/hls/hls.min.js?18162640138"></script>
+</body>
+</html>

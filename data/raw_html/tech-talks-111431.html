@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?34212621148" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?34212621148" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?34212621148" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?35212621148"></script>
+<script src="/assets/scripts/settings.js?35212621148"></script>
+<script src="/assets/scripts/language-locales.js?35212621148"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?35212621148"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?35212621148"></script>
+
+<script async src="/assets/scripts/retinate.js?35212621148"></script>
+<script src="/assets/scripts/global-logout.js?35212621148"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?51142634168"></script>
+
+
+
+<template id="account-menu-authenticated-template">
+  <div
+    class="account-menu-user-header"
+    role="banner"
+    aria-label="User information"
+    data-aria-label="userInformation"
+  >
+    <div
+      class="account-menu-avatar"
+      data-slot="initial"
+      aria-hidden="true"
+    ></div>
+    <div class="account-menu-user-info">
+      <div class="account-menu-user-name" data-slot="name"></div>
+      <div class="account-menu-user-email" data-slot="email"></div>
+    </div>
+  </div>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Account actions" data-aria-label="accountActions">
+    <a href="/account" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117.045 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.17045em; overflow: visible;">
+        <path fill="currentColor" d="M58.496 84.972C85.999 84.972 108.321 62.701 108.321 35.198C108.321 7.695 85.999-14.575 58.496-14.575C31.045-14.575 8.723 7.695 8.723 35.198C8.723 62.701 31.045 84.972 58.496 84.972ZM58.496 76.704C35.551 76.704 17.031 58.143 17.031 35.198C17.031 12.254 35.551-6.308 58.496-6.308C81.441-6.308 100.002 12.254 100.002 35.198C100.002 58.143 81.441 76.704 58.496 76.704ZM91.931 67.386L91.775 66.837C89.342 59.663 76.437 51.8 58.496 51.8C40.576 51.8 27.723 59.652 25.269 66.805L25.113 67.386C33.938 76.078 49.004 81.148 58.507 81.148C68.082 81.148 83.032 76.12 91.931 67.386ZM58.496 43.534C67.894 43.637 75.255 35.61 75.255 25.113C75.255 15.238 67.862 7.065 58.496 7.065C49.182 7.065 41.727 15.238 41.789 25.113C41.841 35.61 49.099 43.43 58.496 43.534Z"/>
+        </svg>
+      </span>
+      <span data-slot="accountOverview"><!-- Account --></span>
+    </a>
+    <a href="https://appstoreconnect.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114.927 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.14927em; overflow: visible;">
+        <defs>
+          <mask id="sf-app-badge-mask-0">
+            <rect x="-25" y="-25" width="164.927" height="120.459" fill="white"/>
+            <path d="M94.508 21.908C107.427 21.908 118.135 11.252 118.135-1.719C118.135-14.637 107.427-25.294 94.508-25.294C81.59-25.294 70.933-14.637 70.933-1.719C70.933 11.252 81.59 21.908 94.508 21.908Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-app-badge-mask-0)" d="M39.031 80.204L75.902 80.204C84.459 80.204 91.145 77.713 95.537 73.321C100.084 68.877 102.472 62.18 102.472 53.633L102.472 16.825C102.472 8.279 100.095 1.592 95.537-2.862C91.083-7.316 84.459-9.745 75.902-9.745L39.031-9.745C30.475-9.745 23.736-7.254 19.344-2.862C14.849 1.582 12.461 8.279 12.461 16.825L12.461 53.633C12.461 62.18 14.838 68.867 19.344 73.321C23.757 77.734 30.475 80.204 39.031 80.204ZM39.031 72.35C32.941 72.35 28.223 70.626 25.125 67.591C21.987 64.442 20.314 59.776 20.314 53.633L20.314 16.825C20.314 10.683 21.987 6.017 25.125 2.868C28.171-0.115 32.941-1.891 39.031-1.891L75.902-1.891C81.941-1.891 86.7-0.167 89.797 2.868C92.946 6.017 94.619 10.683 94.619 16.825L94.619 53.633C94.619 59.776 92.946 64.442 89.797 67.591C86.752 70.574 81.941 72.35 75.902 72.35Z"/>
+        <path fill="currentColor" d="M94.508 15.282C103.767 15.282 111.458 7.643 111.458-1.667C111.458-10.936 103.767-18.565 94.508-18.565C85.25-18.565 77.61-10.936 77.61-1.667C77.61 7.643 85.25 15.282 94.508 15.282Z"/>
+        </svg>
+      </span>
+      <span data-slot="appStoreConnect"><!-- App Store Connect --></span>
+    </a>
+    <a href="/account/resources/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.28282em; overflow: visible;">
+        <path fill="currentColor" d="M34.577 77.349L45.175 77.349C46.163 77.349 46.88 77.608 47.607 78.336L55.151 85.817C61.313 92.021 66.975 91.969 73.137 85.817L80.681 78.336C81.409 77.608 82.126 77.349 83.165 77.349L93.712 77.349C102.405 77.349 106.47 73.325 106.47 64.59L106.47 53.991C106.47 53.004 106.792 52.287 107.509 51.549L114.939 44.015C121.142 37.853 121.091 32.192 114.939 25.967L107.509 18.486C106.792 17.758 106.47 16.989 106.47 15.991L106.47 5.455C106.47-3.239 102.457-7.366 93.712-7.366L83.165-7.366C82.126-7.366 81.409-7.626 80.681-8.353L73.137-15.772C66.965-21.997 61.313-22.007 55.141-15.772L47.607-8.353C46.89-7.636 46.163-7.366 45.175-7.366L34.577-7.366C25.831-7.366 21.818-3.342 21.818 5.455L21.818 15.991C21.818 16.989 21.548 17.758 20.831 18.486L13.349 25.967C7.146 32.192 7.198 37.853 13.349 44.015L20.831 51.549C21.548 52.287 21.818 53.004 21.818 53.991L21.818 64.59C21.818 73.284 25.831 77.349 34.577 77.349ZM34.577 69.599C30.256 69.599 29.568 68.911 29.568 64.59L29.568 51.431C29.568 49.926 29.091 48.795 28.063 47.768L18.81 38.555C15.745 35.45 15.745 34.585 18.81 31.427L28.063 22.277C29.091 21.198 29.568 20.056 29.568 18.603L29.568 5.455C29.568 1.009 30.193 0.436 34.577 0.436L47.725 0.436C49.23 0.436 50.371 0.01 51.399-1.121L60.601-10.323C63.707-13.428 64.582-13.428 67.688-10.323L76.889-1.121C77.969 0.01 79.11 0.436 80.564 0.436L93.712 0.436C98.033 0.436 98.731 1.071 98.731 5.455L98.731 18.603C98.731 20.056 99.208 21.198 100.277 22.277L109.489 31.427C112.595 34.585 112.595 35.45 109.489 38.555L100.277 47.768C99.208 48.795 98.731 49.926 98.731 51.431L98.731 64.59C98.731 68.911 98.033 69.599 93.712 69.599L80.564 69.599C79.11 69.599 77.969 70.024 76.889 71.103L67.688 80.357C64.582 83.411 63.707 83.411 60.601 80.357L51.399 71.103C50.371 70.024 49.23 69.599 47.725 69.599Z"/>
+        <path fill="currentColor" d="M58.849 58.158C60.475 58.158 61.832 57.391 62.776 55.89L85.125 20.782C85.653 19.819 86.296 18.721 86.296 17.643C86.296 15.478 84.337 14.079 82.317 14.079C81.063 14.079 79.799 14.805 78.918 16.265L58.631 48.77L49.02 36.306C47.881 34.742 46.793 34.348 45.466 34.348C43.301 34.348 41.695 36.036 41.695 38.223C41.695 39.269 42.089 40.316 42.804 41.259L54.663 55.89C55.917 57.505 57.201 58.158 58.849 58.158Z"/>
+        </svg>
+      </span>
+      <span data-slot="certificatesIDsProfiles"
+        ><!-- Certificates, IDs & Profiles --></span
+      >
+    </a>
+    <a href="/events/view/my-events" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.046 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.07046em; overflow: visible;">
+        <path fill="currentColor" d="M27.572 87.552L79.423 87.552C89.479 87.552 94.586 82.415 94.586 72.234L94.586-1.796C94.586-12.028 89.51-17.113 79.423-17.113L64.916-17.113C63.29-17.113 62.15-15.963 62.15-14.171C62.15-9.111 58.679-5.566 53.523-5.566C48.327-5.566 44.793-9.111 44.793-14.171C44.793-15.963 43.705-17.113 42.027-17.113L27.572-17.113C17.495-17.113 12.461-12.028 12.461-1.796L12.461 72.234C12.461 82.415 17.516 87.552 27.572 87.552ZM28.007 79.699C22.924 79.699 20.314 76.944 20.314 72.11L20.314-1.671C20.314-6.547 22.924-9.26 28.007-9.26L41.902-9.26L37.353-12.068C38.234-3.494 44.566 2.08 53.523 2.08C62.439 2.08 68.813-3.494 69.693-12.068L65.093-9.26L79.04-9.26C84.071-9.26 86.691-6.547 86.691-1.671L86.691 72.11C86.691 76.944 84.071 79.699 79.04 79.699Z"/>
+        <path fill="currentColor" d="M35.043 19.226L72.065 19.226C73.786 19.226 75.061 17.91 75.061 16.179C75.061 14.5 73.786 13.225 72.065 13.225L35.043 13.225C33.271 13.225 31.986 14.5 31.986 16.179C31.986 17.91 33.271 19.226 35.043 19.226Z"/>
+        <path fill="currentColor" d="M35.043 36.582L52.571 36.582C54.302 36.582 55.587 35.245 55.587 33.587C55.587 31.866 54.302 30.54 52.571 30.54L35.043 30.54C33.271 30.54 31.986 31.866 31.986 33.587C31.986 35.245 33.271 36.582 35.043 36.582Z"/>
+        </svg>
+      </span>
+      <span data-slot="viewEvents"><!-- Events --></span>
+    </a>
+    <a href="https://feedbackassistant.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.507 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.32507em; overflow: visible;">
+        <path fill="currentColor" d="M42.493 88.831C44.907 88.831 46.565 87.566 49.465 84.946L66.353 69.961L97.694 69.961C112.219 69.961 120.056 61.896 120.056 47.599L120.056 10.188C120.056-4.109 112.219-12.174 97.694-12.174L34.823-12.174C20.298-12.174 12.461-4.13 12.461 10.188L12.461 47.599C12.461 61.917 20.298 69.961 34.823 69.961L37.126 69.961L37.126 82.645C37.126 86.427 39.064 88.831 42.493 88.831ZM44.492 79.91L44.492 65.776C44.492 63.103 43.497 62.108 40.824 62.108L34.844 62.108C24.95 62.108 20.314 57.099 20.314 47.578L20.314 10.209C20.314 0.729 24.95-4.269 34.844-4.269L97.673-4.269C107.524-4.269 112.202 0.729 112.202 10.209L112.202 47.578C112.202 57.099 107.524 62.108 97.673 62.108L66.034 62.108C63.349 62.108 61.95 62.512 60.104 64.43Z"/>
+        <path fill="currentColor" d="M66.232 37.704C68.595 37.704 69.943 36.398 69.994 33.827L70.709 8.082C70.709 5.615 68.792 3.739 66.181 3.739C63.558 3.739 61.693 5.563 61.745 8.03L62.419 33.827C62.47 36.346 63.808 37.704 66.232 37.704ZM66.232 53.574C69.053 53.574 71.511 51.365 71.511 48.503C71.511 45.641 69.105 43.432 66.232 43.432C63.401 43.432 60.995 45.693 60.995 48.503C60.995 51.313 63.453 53.574 66.232 53.574Z"/>
+        </svg>
+      </span>
+      <span data-slot="feedbackAssistant"><!-- Feedback Assistant --></span>
+    </a>
+    <a href="/forums/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.127 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.65127em; overflow: visible;">
+        <defs>
+          <mask id="sf-bubble-left-and-bubble-right-mask-0">
+            <rect x="-25" y="-25" width="215.127" height="120.459" fill="white"/>
+            <path d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-bubble-left-and-bubble-right-mask-0)" d="M34.823 61.571L37.126 61.571L37.126 74.317C37.126 78.036 39.064 80.451 42.493 80.451C44.907 80.451 46.565 79.176 49.465 76.556L66.353 61.571L97.694 61.571C112.219 61.571 120.056 53.506 120.056 39.209L120.056 1.86C120.056-12.448 112.219-20.502 97.694-20.502L34.823-20.502C20.298-20.502 12.461-12.521 12.461 1.86L12.461 39.209C12.461 53.579 20.298 61.571 34.823 61.571ZM34.844 53.717C24.95 53.717 20.314 48.719 20.314 39.188L20.314 1.881C20.314-7.651 24.95-12.659 34.844-12.659L97.673-12.659C107.524-12.659 112.202-7.651 112.202 1.881L112.202 39.188C112.202 48.719 107.524 53.717 97.673 53.717L66.034 53.717C63.349 53.717 61.95 54.122 60.104 56.05L44.492 71.52L44.492 57.385C44.492 54.712 43.497 53.717 40.824 53.717Z"/>
+        <path fill="currentColor" d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343ZM86.023 65.489C76.477 65.489 72.324 61.006 72.324 51.822L72.335 25.622C72.335 16.49 76.477 11.975 86.023 11.975L131.117 11.975C140.675 11.975 144.764 16.49 144.764 25.622L144.764 51.79C144.764 60.934 140.664 65.489 131.117 65.489L126.671 65.489C124.548 65.489 122.859 66.743 122.859 69.509L122.859 82.278L106.39 67.532C104.72 65.987 103.373 65.489 101.392 65.489Z"/>
+        </svg>
+      </span>
+      <span data-slot="forums"><!-- Forums --></span>
+    </a>
+  </nav>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Sign out" data-aria-label="signOut">
+    <a href="/logout/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.38282em; overflow: visible;">
+        <defs>
+          <mask id="sf-rectangle-portrait-and-arrow-right-mask-0">
+            <rect x="-25" y="-25" width="188.282" height="120.459" fill="white"/>
+            <path d="M58.186 48.243L120.556 48.243C127.658 48.243 133.497 42.353 133.497 35.198C133.497 28.043 127.658 22.154 120.556 22.154L58.186 22.154C51.083 22.154 45.193 28.043 45.193 35.198C45.193 42.353 51.083 48.243 58.186 48.243Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-rectangle-portrait-and-arrow-right-mask-0)" d="M32.893 87.552L74.164 87.552C87.266 87.552 94.586 80.285 94.586 67.12L94.586 3.318C94.586-9.794 87.266-17.113 74.164-17.113L32.893-17.113C19.791-17.113 12.461-9.794 12.461 3.318L12.461 67.12C12.461 80.285 19.791 87.552 32.893 87.552ZM32.882 79.699C24.847 79.699 20.314 75.156 20.314 67.12L20.314 3.308C20.314-4.717 24.847-9.26 32.882-9.26L74.175-9.26C82.2-9.26 86.691-4.717 86.691 3.308L86.691 67.12C86.691 75.156 82.2 79.699 74.175 79.699Z"/>
+        <path fill="currentColor" d="M54.363 35.198C54.363 37.271 56.103 39.073 58.186 39.073L107.808 39.073L120.98 38.494C122.783 38.39 124.275 37.001 124.275 35.198C124.275 33.396 122.783 32.007 120.98 31.903L107.808 31.323L58.186 31.323C56.103 31.323 54.363 33.126 54.363 35.198ZM102.999 18.645C102.999 19.578 103.393 20.614 104.159 21.329L112.206 28.858L118.971 35.198L112.206 41.528L104.159 49.057C103.393 49.772 102.999 50.756 102.999 51.689C102.999 53.74 104.439 55.284 106.46 55.284C107.485 55.284 108.252 54.849 109.019 54.082L124.515 38.027C125.489 37.053 125.821 36.183 125.821 35.198C125.821 34.214 125.489 33.344 124.515 32.37L109.019 16.304C108.252 15.537 107.485 15.102 106.46 15.102C104.439 15.102 102.999 16.584 102.999 18.645Z"/>
+        </svg>
+      </span>
+      <span data-slot="signOut"><!-- Sign out --></span>
+    </a>
+  </nav>
+</template>
+
+<link rel="stylesheet" href="/assets/includes/global-session-nav/session.css" type="text/css" />
+
+<script>
+  // Synchronously disables the account link before first paint so the user
+  // cannot navigate away before session.js registers its click listener.
+  (function () {
+    var accountLink = document.querySelector(".globalnav-link-account");
+
+    if (accountLink) {
+      var href = accountLink.getAttribute("href");
+
+      if (href) {
+        accountLink.dataset.pendingHref = href;
+        accountLink.removeAttribute("href");
+        accountLink.style.cursor = "default";
+      }
+    }
+  })();
+</script>
+
+<script type="module" src="/assets/includes/global-session-nav/session.js"></script>
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Boost your graphics performance with the M5 and A19 GPUs - Tech Talks - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Boost your graphics performance with the M5 and A19 GPUs - Tech Talks - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Take a deep dive into the advanced graphics features of the M5 and A19 GPUs. Learn how to greatly accelerate graphics workloads for games...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/tech-talks/111431/" />
+	<meta property="og:title" content="Boost your graphics performance with the M5 and A19 GPUs - Tech Talks - Videos - Apple Developer" />
+	<meta property="og:description" content="Take a deep dive into the advanced graphics features of the M5 and A19 GPUs. Learn how to greatly accelerate graphics workloads for games..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/tech-talks/111431/4/27118c43-4a0e-4a12-a7f0-f87e9eab405f/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/tech-talks/111431/4/27118c43-4a0e-4a12-a7f0-f87e9eab405f/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/8/10695/10695_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2026-03-20">
+	<meta itemprop="uploadDate" content="2026-03-20">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/tech-talks/111431/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/tech-talks/111431/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/tech-talks/111431/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/tech-talks/111431/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/tech-talks/111431/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/tech-talks/111431/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/tech-talks/111431/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/tech-talks/111431/" />
+
+</head>
+<body class="view-play"
+	>
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?34212621148" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?35212621148"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?34212621148" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;" data-aa-content-module="global-header">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?35212621148"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/8/10695/10695_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/tech-talks/111431/4/27118c43-4a0e-4a12-a7f0-f87e9eab405f/cmaf.m3u8" data-id="tech-talks-111431" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/8/10695/10695_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/8/10695/10695_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																				<ul class="tabs">
+						
+						<li class="tab"
+							data-supplement-id="details"
+							data-language-code="en"
+							data-video-id="tech-talks-111431"
+													>
+							<a href="#">
+								<span class="smaller">
+									About
+								</span>
+							</a>
+						</li>
+						
+						
+												<li class="tab"
+							data-supplement-id="transcript"
+							data-language-code="en"
+							data-video-id="tech-talks-111431"
+						>
+							<a href="#">
+								<span class="smaller">
+									Transcript
+								</span>
+							</a>
+						</li>
+						
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+																<h1>Boost your graphics performance with the M5 and A19 GPUs</h1>
+							</div>
+
+							<p>Take a deep dive into the advanced graphics features of the M5 and A19 GPUs. Learn how to greatly accelerate graphics workloads for games and improve pro workflows for apps. Plus, find out how to get the best performance possible by using brand-new profiling tools to tune your apps for M5 GPUs.</p>
+
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+								
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/tech-talks/111431/4/27118c43-4a0e-4a12-a7f0-f87e9eab405f/downloads/tech-talks-111431_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/tech-talks/111431/4/27118c43-4a0e-4a12-a7f0-f87e9eab405f/downloads/tech-talks-111431_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>Tech Talks</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/tech-talks/111432">Accelerate your machine learning workloads with the M5 and A19 GPUs</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/tech-talks/111374">Discover new Metal profiling tools for M3 and A17 Pro</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/tech-talks/111375">Explore GPU advancements in M3 and A17 Pro</a>
+										</li>
+																	</ul>
+														<h4>WWDC25</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2025/211">Go further with Metal 4 games</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/tech-talks/111431/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="4.0">Hi, I’m Irfan from Apple’s Graphics, Games, and Machine Learning software group.</p><p></span></span><span class="sentence"><span data-start="9.0">This year, Apple's new product line has made a significant leap </span></span><span class="sentence"><span data-start="13.0">in graphics performance.</p><p></span></span><span class="sentence"><span data-start="15.0">At the heart of these products is the new Apple Family ten GPU architecture. </span></span><span class="sentence"><span data-start="20.0">In the A19, A19 Pro and M5 family of chips. </span></span><span class="sentence"><span data-start="24.0">Today, I'll show you how to leverage the new features. </span></span><span class="sentence"><span data-start="28.0">Whether you're shipping a Triple-A game, developing a professional app, </span></span><span class="sentence"><span data-start="31.0">or pushing the limits of real time rendering. </span></span><span class="sentence"><span data-start="34.0">I'll start with the architectural improvements </span></span><span class="sentence"><span data-start="36.0">in M5 GPUs that automatically improve the performance </span></span><span class="sentence"><span data-start="40.0">and power efficiency of your existing apps, </span></span><span class="sentence"><span data-start="42.0">giving players a better experience right out of the gate </span></span><span class="sentence"><span data-start="46.0">while setting you up for the next generation of apps.</p><p></span></span><span class="sentence"><span data-start="50.0">Next M5 GPUs are built for games and graphics. </span></span><span class="sentence"><span data-start="54.0">They bring the most complete GPU driven pipeline yet. </span></span><span class="sentence"><span data-start="57.0">Extended indirect command buffers give the GPU full control over </span></span><span class="sentence"><span data-start="61.0">the entire rendering process. </span></span><span class="sentence"><span data-start="63.0">The new graphic features unlock visuals </span></span><span class="sentence"><span data-start="65.0">and workflows that simply weren't possible before. </span></span><span class="sentence"><span data-start="69.0">And finally, getting the most out of M5 starts </span></span><span class="sentence"><span data-start="72.0">with understanding how your app is performing. </span></span><span class="sentence"><span data-start="75.0">In this section, I'll cover new profiling tools that give you deeper visibility </span></span><span class="sentence"><span data-start="79.0">into GPU occupancy, along with the best practices for maximum performance. </span></span><span class="sentence"><span data-start="84.0">Let's now look at each of these sections in more detail, </span></span><span class="sentence"><span data-start="88.0">starting with updated architecture in the M5 GPU family of chips, </span></span><span class="sentence"><span data-start="92.0">that makes it all possible.</p><p></span></span><span class="sentence"><span data-start="95.0">M5 GPUs are the result of years of innovation.</p><p></span></span><span class="sentence"><span data-start="99.0">M1 brought Apple's GPUs to the Mac for the first time, </span></span><span class="sentence"><span data-start="103.0">delivering unified memory architecture </span></span><span class="sentence"><span data-start="105.0">with a power efficiency that made A-series chips so successful on mobile.</p><p></span></span><span class="sentence"><span data-start="110.0">M2 scaled with 25% more shader cores, larger caches, and higher memory bandwidth, </span></span><span class="sentence"><span data-start="116.0">delivering the headroom for more demanding math and memory workloads.</p><p></span></span><span class="sentence"><span data-start="121.0">M3 introduce a new shader core with dynamic caching hardware, </span></span><span class="sentence"><span data-start="125.0">accelerated ray tracing, and mesh shading. </span></span><span class="sentence"><span data-start="128.0">It was a major leap in both performance and efficiency.</p><p></span></span><span class="sentence"><span data-start="132.0">M4 had faster cores, a 2X faster ray tracing engine, and a higher memory bandwidth, </span></span><span class="sentence"><span data-start="138.0">helping developers deliver high quality visuals in real time. </span></span><span class="sentence"><span data-start="143.0">M5 continues this momentum </span></span><span class="sentence"><span data-start="145.0">with some significant advancements across multiple categories.</p><p></span></span><span class="sentence"><span data-start="149.0">GPU neural accelerators bring AI and ML acceleration directly onto the GPU. </span></span><span class="sentence"><span data-start="156.0">If you're working with ML workloads, </span></span><span class="sentence"><span data-start="158.0">check out Accelerate Your Machine learning Workloads with M5 </span></span><span class="sentence"><span data-start="161.0">and A19 GPUs for details.</p><p></span></span><span class="sentence"><span data-start="164.0">M5 also brings major graphics performance improvements across the board. </span></span><span class="sentence"><span data-start="169.0">Let’s take a look. M5 doubles FP16 and complex ALU execution speed. </span></span><span class="sentence"><span data-start="175.0">That means math heavy shaders run significantly faster. </span></span><span class="sentence"><span data-start="179.0">Geometry throughput is also doubled, </span></span><span class="sentence"><span data-start="182.0">which will provide immediate performance gains for scenes with complex geometry </span></span><span class="sentence"><span data-start="187.0">and with up to 30% more memory bandwidth, </span></span><span class="sentence"><span data-start="190.0">memory bound workloads will see an immediate performance boost </span></span><span class="sentence"><span data-start="194.0">without any changes to your code.</p><p></span></span><span class="sentence"><span data-start="197.0">M5 GPUs feature second generation dynamic caching, </span></span><span class="sentence"><span data-start="200.0">providing faster on chip register memory access. </span></span><span class="sentence"><span data-start="203.0">The occupancy management unit now monitors a broader set of signals </span></span><span class="sentence"><span data-start="207.0">to keep your shaders running efficiently. </span></span><span class="sentence"><span data-start="210.0">Compute shader texture writes are now compressed automatically. </span></span><span class="sentence"><span data-start="214.0">Your advanced post-processing effects get bandwidth savings </span></span><span class="sentence"><span data-start="218.0">without any changes to your code.</p><p></span></span><span class="sentence"><span data-start="221.0">Third generation hardware raytracing brings faster instance, </span></span><span class="sentence"><span data-start="224.0">transforms fully hardware, accelerated intersection function, buffer indexing, </span></span><span class="sentence"><span data-start="228.0">and reduce memory alignment requirements.</p><p></span></span><span class="sentence"><span data-start="231.0">I'll walk you through each of these, starting with second generation dynamic caching. </span></span><span class="sentence"><span data-start="236.0">Building on M3's dynamic caching for efficient memory allocation, </span></span><span class="sentence"><span data-start="241.0">M5 delivers lower register access latency and higher cache access energy efficiency.</p><p></span></span><span class="sentence"><span data-start="247.0">Alongside this, our redesigned Smarter Occupancy Management Unit </span></span><span class="sentence"><span data-start="252.0">maximizes shader core utilization while keeping data on chip. </span></span><span class="sentence"><span data-start="256.0">To understand these improvements, let me briefly recap how dynamic caching works. </span></span><span class="sentence"><span data-start="262.0">For more details, refer to the explore GPU advancements in M3 and A17 Pro.</p><p></span></span><span class="sentence"><span data-start="268.0">Without dynamic memory allocation, </span></span><span class="sentence"><span data-start="270.0">the maximum register usage in SIMD group dictates the occupancy. </span></span><span class="sentence"><span data-start="275.0">That is how many SIMD groups can run concurrently in the shader core.</p><p></span></span><span class="sentence"><span data-start="281.0">With dynamic caching on chip registers and other shader, </span></span><span class="sentence"><span data-start="284.0">private memories are allocated dynamically from L1 cache, </span></span><span class="sentence"><span data-start="288.0">backed by the entire memory hierarchy.</p><p></span></span><span class="sentence"><span data-start="291.0">This happens over the lifetime of the shader based on live register usage. </span></span><span class="sentence"><span data-start="297.0">As the register count goes down, resources are freed up for other work.</p><p></span></span><span class="sentence"><span data-start="302.0">This allows many more SIMD groups to run concurrently, </span></span><span class="sentence"><span data-start="306.0">thereby increasing occupancy and ultimately its performance.</p><p></span></span><span class="sentence"><span data-start="310.0">SIMD group may use a large amount of various on chip memories. </span></span><span class="sentence"><span data-start="314.0">With the increase in number of SIMD groups, </span></span><span class="sentence"><span data-start="316.0">there may come a point when your workload uses more memory than the available </span></span><span class="sentence"><span data-start="321.0">on chip storage. This causes spills to the next cache levels, </span></span><span class="sentence"><span data-start="325.0">increasing cache evictions and memory stalls.</p><p></span></span><span class="sentence"><span data-start="329.0">Occupancy management boosts performance by adjusting occupancy </span></span><span class="sentence"><span data-start="333.0">to keep shader resources on the on chip memory, </span></span><span class="sentence"><span data-start="336.0">thereby reducing memory stalls and increasing GPU utilization. </span></span><span class="sentence"><span data-start="340.0">The redesigned occupancy management unit in M5 incorporates a much broader set </span></span><span class="sentence"><span data-start="345.0">of real time metrics stalls, cache residency and evictions, </span></span><span class="sentence"><span data-start="350.0">allowing the hardware to maximize GPU utilization </span></span><span class="sentence"><span data-start="353.0">while minimizing resource conflicts more intelligently than ever.</p><p></span></span><span class="sentence"><span data-start="358.0">It throttles occupancy for these reasons. </span></span><span class="sentence"><span data-start="360.0">If your shares have too many live registers staying resident for too long, </span></span><span class="sentence"><span data-start="365.0">you will get cache thrashing at high SIMD Group counts.</p><p></span></span><span class="sentence"><span data-start="369.0">The GPU lowers occupancy to keep registers on chip. When your shaders. </span></span><span class="sentence"><span data-start="374.0">Private memory, whether Threadgroup style </span></span><span class="sentence"><span data-start="376.0">or stack, exceeds the available on chip storage, </span></span><span class="sentence"><span data-start="380.0">you get excessive eviction and data thrashing.</p><p></span></span><span class="sentence"><span data-start="383.0">The GPU lowers occupancy to reduce resource conflicts.</p><p></span></span><span class="sentence"><span data-start="388.0">When memory request starts backing up in the last level cache MMU or main memory, </span></span><span class="sentence"><span data-start="394.0">the GPU lowers occupancy to reduce the pressure. </span></span><span class="sentence"><span data-start="397.0">When you're sampling textures faster than the GPU can decompress them. </span></span><span class="sentence"><span data-start="401.0">A common case with scattered access pattern GPU lowers occupancy </span></span><span class="sentence"><span data-start="406.0">to keep the stalls under control.</p><p></span></span><span class="sentence"><span data-start="409.0">The new GPU profiling tools give you deeper insight </span></span><span class="sentence"><span data-start="412.0">into what's influencing occupancy that will be covered in detail </span></span><span class="sentence"><span data-start="417.0">in the tune your app section later. </span></span><span class="sentence"><span data-start="419.0">So that's dynamic caching, working smartly behind the scenes. </span></span><span class="sentence"><span data-start="423.0">Let me show you another feature that saves you memory bandwidth without any changes </span></span><span class="sentence"><span data-start="428.0">in your app. With universal texture compression on M5, </span></span><span class="sentence"><span data-start="432.0">you get automatic bandwidth savings on texture reads </span></span><span class="sentence"><span data-start="435.0">and writes in render and blit encoders.</p><p></span></span><span class="sentence"><span data-start="439.0">And for the first time, </span></span><span class="sentence"><span data-start="440.0">it works for compute so that you can have both the flexibility of compute </span></span><span class="sentence"><span data-start="444.0">and the power and performance benefits of texture compression. </span></span><span class="sentence"><span data-start="448.0">This builds on Apple silicon's existing texture compression. </span></span><span class="sentence"><span data-start="452.0">Here's how it worked before M5. For years, </span></span><span class="sentence"><span data-start="456.0">Apple GPUs have supported lossless block based texture compression. </span></span><span class="sentence"><span data-start="461.0">Completely transparent to your app. </span></span><span class="sentence"><span data-start="463.0">Compression is enabled for render targets. </span></span><span class="sentence"><span data-start="465.0">Texture sampling and blit operations reducing memory bandwidth during rendering. </span></span><span class="sentence"><span data-start="471.0">However, compression was disabled for textures with MTLTextureUsageShaderWrite. </span></span><span class="sentence"><span data-start="477.0">The hardware could not compress single pixel writes. </span></span><span class="sentence"><span data-start="480.0">This meant compute shares were limited to uncompressed textures, </span></span><span class="sentence"><span data-start="484.0">with modern engines relying heavily on compute for post-processing. </span></span><span class="sentence"><span data-start="489.0">This became a significant limitation.</p><p></span></span><span class="sentence"><span data-start="492.0">M5 changes that compression now works with MTLTextureUsageShaderWrite. </span></span><span class="sentence"><span data-start="498.0">New hardware tracks, pixel level reads, writes, and block writes across the GPU, </span></span><span class="sentence"><span data-start="503.0">ensuring memory coherence.</p><p></span></span><span class="sentence"><span data-start="506.0">Every read sees the correct data, </span></span><span class="sentence"><span data-start="508.0">even when multiple shader invocations write to the same texture. </span></span><span class="sentence"><span data-start="512.0">Modern engines using compute </span></span><span class="sentence"><span data-start="515.0">for advanced post-processing now get automatic bandwidth savings. </span></span><span class="sentence"><span data-start="519.0">And the best part is no code changes are required.</p><p></span></span><span class="sentence"><span data-start="523.0">Now let's talk about ray tracing where M5 delivers significant improvements.</p><p></span></span><span class="sentence"><span data-start="529.0">M5 represents the third generation of hardware ray tracing, </span></span><span class="sentence"><span data-start="533.0">bringing meaningful improvements across performance, </span></span><span class="sentence"><span data-start="536.0">power efficiency and developer flexibility.</p><p></span></span><span class="sentence"><span data-start="540.0">The key advancements made for ray tracing include faster hardware, </span></span><span class="sentence"><span data-start="544.0">accelerated instance transforms that delivers faster ray tracing </span></span><span class="sentence"><span data-start="548.0">while reducing power consumption.</p><p></span></span><span class="sentence"><span data-start="550.0">Fully hardware accelerated intersection function, buffer indexing, </span></span><span class="sentence"><span data-start="554.0">and reduced memory alignment requirements for acceleration structures. </span></span><span class="sentence"><span data-start="559.0">Here's a closer look at each of these.</p><p></span></span><span class="sentence"><span data-start="562.0">Instance Geometry is fundamental to modern 3D scenes. </span></span><span class="sentence"><span data-start="566.0">Think of a forest with hundreds of trees </span></span><span class="sentence"><span data-start="569.0">or a city block with repeating architectural elements. </span></span><span class="sentence"><span data-start="573.0">In previous generations, </span></span><span class="sentence"><span data-start="574.0">processing these instances required substantial data movement </span></span><span class="sentence"><span data-start="578.0">between the ray tracing unit and the shader core, </span></span><span class="sentence"><span data-start="581.0">creating bottlenecks that affected both performance </span></span><span class="sentence"><span data-start="584.0">and power consumption with M5 instance transforms are accelerated </span></span><span class="sentence"><span data-start="590.0">with dedicated hardware that delivers faster ray tracing while reducing power </span></span><span class="sentence"><span data-start="594.0">and freeing up shader resources for your rendering work.</p><p></span></span><span class="sentence"><span data-start="598.0">To take full advantage of faster instance transforms, </span></span><span class="sentence"><span data-start="601.0">be intentional with your acceleration structure flags. </span></span><span class="sentence"><span data-start="604.0">For example, only specify extended limits for your acceleration structures </span></span><span class="sentence"><span data-start="609.0">when your content actually requires the increased capacity. </span></span><span class="sentence"><span data-start="613.0">Similarly, choosing the appropriate instance type static versus Motion based </span></span><span class="sentence"><span data-start="619.0">on your actual content behavior will help you get the best results.</p><p></span></span><span class="sentence"><span data-start="624.0">Intersection function buffers already provide a flexible indexing mechanism </span></span><span class="sentence"><span data-start="628.0">for custom intersection functions, and this aligns with direct and Vulkan, </span></span><span class="sentence"><span data-start="633.0">making cross-platform development easier.</p><p></span></span><span class="sentence"><span data-start="636.0">While IFBs are supported across all the hardware ray tracing GPUs. </span></span><span class="sentence"><span data-start="641.0">M5 takes this further by making the indexing scheme fully. </span></span><span class="sentence"><span data-start="645.0">Hardware accelerated in various games. </span></span><span class="sentence"><span data-start="648.0">GPU time spent in intersection function buffer indexing dropped up to 70% compared </span></span><span class="sentence"><span data-start="653.0">to emulation. It gives you the performance you need for complex procedural geometry </span></span><span class="sentence"><span data-start="659.0">and custom intersection tests in your scenes. </span></span><span class="sentence"><span data-start="662.0">Watch “Go further with Metal 4 games” for more details.</p><p></span></span><span class="sentence"><span data-start="666.0">Next is alignment requirements for acceleration structures.</p><p></span></span><span class="sentence"><span data-start="671.0">Memory alignment requirements for acceleration structures drops from 16kB </span></span><span class="sentence"><span data-start="675.0">to just one kilobyte. That eliminates hundreds of megabytes of padding overhead </span></span><span class="sentence"><span data-start="680.0">in scenes with many small objects. </span></span><span class="sentence"><span data-start="683.0">Previously, you'd often merge small structures by transforming geometry. </span></span><span class="sentence"><span data-start="688.0">That still works for static scenes, but for dynamic scenes, M5 offers a better path. </span></span><span class="sentence"><span data-start="694.0">One kilobyte alignment plus hardware. </span></span><span class="sentence"><span data-start="697.0">Accelerated instance transforms lets you keep objects separate </span></span><span class="sentence"><span data-start="700.0">without sacrificing performance.</p><p></span></span><span class="sentence"><span data-start="703.0">To recap, M5 delivers significant performance gains faster math, </span></span><span class="sentence"><span data-start="708.0">doubled geometry throughput, increased bandwidth, second generation dynamic caching, </span></span><span class="sentence"><span data-start="713.0">third generation ray tracing, and universal texture compression. </span></span><span class="sentence"><span data-start="717.0">Together, these enable more realistic visuals, faster rendering, </span></span><span class="sentence"><span data-start="721.0">and smoother gameplay in titles like cyberpunk 2077, all without changing your code.</p><p></span></span><span class="sentence"><span data-start="728.0">The hardware does more for you automatically so you can focus on your content.</p><p></span></span><span class="sentence"><span data-start="733.0">Now let's look at how to put that performance to work. </span></span><span class="sentence"><span data-start="737.0">Everything I've covered so far works automatically, </span></span><span class="sentence"><span data-start="740.0">but M5 also brings new features you can adopt. </span></span><span class="sentence"><span data-start="743.0">Let me show you how it's designed for games and graphics.</p><p></span></span><span class="sentence"><span data-start="748.0">GPU driven pipelines represent a fundamental shift </span></span><span class="sentence"><span data-start="751.0">in how you structure your rendering. </span></span><span class="sentence"><span data-start="753.0">That is, moving work from the CPU to the GPU for better scalability and performance.</p><p></span></span><span class="sentence"><span data-start="759.0">M5 enables new advanced rendering techniques that can greatly improve your pipelines. </span></span><span class="sentence"><span data-start="764.0">Efficiency and games are not the only workloads that benefit from M5, </span></span><span class="sentence"><span data-start="769.0">as M5 accelerates many Pro app workflows. </span></span><span class="sentence"><span data-start="773.0">If you want better scalability and performance, </span></span><span class="sentence"><span data-start="775.0">GPU driven pipelines are the way to go. </span></span><span class="sentence"><span data-start="778.0">Let me show you how. Let's start with a quick recap </span></span><span class="sentence"><span data-start="782.0">on how rendering traditionally worked in a traditional CPU driven pipeline, </span></span><span class="sentence"><span data-start="787.0">the CPU does most of the heavy lifting. </span></span><span class="sentence"><span data-start="790.0">It traverses the scene graph, performs visibility analysis binary sources, </span></span><span class="sentence"><span data-start="795.0">and encodes draw commands for each visible object.</p><p></span></span><span class="sentence"><span data-start="798.0">The GPU has to wait until the command buffer is submitted. </span></span><span class="sentence"><span data-start="802.0">And if the CPU needs that rendered data, you'll have to synchronize. </span></span><span class="sentence"><span data-start="807.0">This is why moving rendering decisions from the CPU to the GPU increases performance </span></span><span class="sentence"><span data-start="812.0">and efficiency. The first step in that direction is indirect command buffers.</p><p></span></span><span class="sentence"><span data-start="818.0">MetalFX indirect command buffers can be encoded from the GPU as well as CPU.</p><p></span></span><span class="sentence"><span data-start="823.0">This allows the GPU to handle visibility analysis </span></span><span class="sentence"><span data-start="826.0">and render encoding entirely in compute. </span></span><span class="sentence"><span data-start="830.0">This reduces CPU load, improving frame rate and responsiveness in CPU bound apps, </span></span><span class="sentence"><span data-start="836.0">and less synchronization allows more efficient GPU usage. </span></span><span class="sentence"><span data-start="840.0">Metal four makes this easy with GPU driven pipelines in metal four. </span></span><span class="sentence"><span data-start="845.0">You aren't giving up any flexibility using argument buffers. </span></span><span class="sentence"><span data-start="850.0">The GPU can access all your resources and use them directly </span></span><span class="sentence"><span data-start="854.0">while encoding indirect command buffers. </span></span><span class="sentence"><span data-start="857.0">Using argument buffers, GPU kernels can encode textures, material, data, </span></span><span class="sentence"><span data-start="861.0">acceleration structures, and even set pipeline states per draw. </span></span><span class="sentence"><span data-start="866.0">Metal four makes this extremely easy to use in your shaders, </span></span><span class="sentence"><span data-start="870.0">and now M5 completes that story. </span></span><span class="sentence"><span data-start="873.0">You can now set device states depth and stencil depth, bias clip and color modes, </span></span><span class="sentence"><span data-start="879.0">winding and fill mode all through the ICB encoding API. </span></span><span class="sentence"><span data-start="883.0">In MSL. Setting these states on the GPU is a natural extension </span></span><span class="sentence"><span data-start="888.0">of your existing encoding code.</p><p></span></span><span class="sentence"><span data-start="890.0">Here we see some MSL that shows a very simple argument buffer </span></span><span class="sentence"><span data-start="894.0">definition containing textures, buffers, and even pipeline states, </span></span><span class="sentence"><span data-start="899.0">all written as simple c-style structures. </span></span><span class="sentence"><span data-start="902.0">And below it is a very short encoding function that shows how easy it is </span></span><span class="sentence"><span data-start="908.0">to encode a draw command.</p><p></span></span><span class="sentence"><span data-start="911.0">It uses the new color mode state to allow for double sided materials to be encoded. </span></span><span class="sentence"><span data-start="916.0">Let's see how these new ICB encoded states can be used </span></span><span class="sentence"><span data-start="919.0">to optimize a shadow rendering path using metal icbs and argument buffers, </span></span><span class="sentence"><span data-start="924.0">as shadow paths can be completely GPU driven.</p><p></span></span><span class="sentence"><span data-start="928.0">The CPU just encodes a single kernel dispatch and an ICB execution.</p><p></span></span><span class="sentence"><span data-start="933.0">Because we can encode render state changes. </span></span><span class="sentence"><span data-start="936.0">We can even mix and match different materials within a single </span></span><span class="sentence"><span data-start="939.0">ICD without device state support. </span></span><span class="sentence"><span data-start="942.0">You'd have to split the ICD </span></span><span class="sentence"><span data-start="944.0">and insert CPU state changes between executions using the new extended ICB API. </span></span><span class="sentence"><span data-start="950.0">Death bias and culling mode can be set per draw, </span></span><span class="sentence"><span data-start="953.0">allowing for high quality shadows without compromising on flexibility or efficiency.</p><p></span></span><span class="sentence"><span data-start="960.0">This is all possible with the new M5 GPUs.</p><p></span></span><span class="sentence"><span data-start="963.0">In summary, you dramatically reduce CPU overhead for large and dynamic scene graphs. </span></span><span class="sentence"><span data-start="969.0">The CPU isn't iterating over thousands of objects anymore, </span></span><span class="sentence"><span data-start="973.0">as the GPU handles that in parallel. </span></span><span class="sentence"><span data-start="975.0">Argument buffers enable full screen encoding in GPU space. </span></span><span class="sentence"><span data-start="980.0">With an extended ICB API, complex work can be encoded more efficiently than ever.</p><p></span></span><span class="sentence"><span data-start="986.0">You get increased frame overlap, improved performance, and greater efficiency. </span></span><span class="sentence"><span data-start="991.0">Let's move on to advanced graphics features. </span></span><span class="sentence"><span data-start="994.0">M5 enables new rendering techniques that can significantly improve </span></span><span class="sentence"><span data-start="998.0">your pipelines efficiency. </span></span><span class="sentence"><span data-start="1000.0">Let's take a look. M5 enables efficient visibility buffer rendering </span></span><span class="sentence"><span data-start="1005.0">for complex geometry. First pass is lightweight, </span></span><span class="sentence"><span data-start="1009.0">just primitive IDs and barycentric coordinates.</p><p></span></span><span class="sentence"><span data-start="1013.0">This reduces parameter buffer usage </span></span><span class="sentence"><span data-start="1015.0">and saves bandwidth compared to a gbuffer approach.</p><p></span></span><span class="sentence"><span data-start="1019.0">Second pass fetches vertex attributes and interpolates manually.</p><p></span></span><span class="sentence"><span data-start="1023.0">M5 exposes non interpolated vertex values directly to fragment shaders.</p><p></span></span><span class="sentence"><span data-start="1029.0">This lets you decouple visibility from shading </span></span><span class="sentence"><span data-start="1031.0">and evaluate materials only where needed.</p><p></span></span><span class="sentence"><span data-start="1035.0">M5 introduces depth bound testing for efficient fragment culling.</p><p></span></span><span class="sentence"><span data-start="1040.0">You specify a min and max depth range. </span></span><span class="sentence"><span data-start="1043.0">Any fragment outside that range is discarded before shading.</p><p></span></span><span class="sentence"><span data-start="1048.0">This benefits many rendering techniques. </span></span><span class="sentence"><span data-start="1050.0">With deferred lighting, </span></span><span class="sentence"><span data-start="1052.0">you shared only pixel within a light's volume that billing </span></span><span class="sentence"><span data-start="1057.0">and volumetric effects like fog. </span></span><span class="sentence"><span data-start="1059.0">Also use depth bounds to limit work to relevant depth ranges. </span></span><span class="sentence"><span data-start="1063.0">That's GPU driven pipelines and the new graphics features.</p><p></span></span><span class="sentence"><span data-start="1068.0">But games aren't the only workloads that benefit from M5 Pro apps. </span></span><span class="sentence"><span data-start="1072.0">See. Major improvements to Pro apps are about working with massive data </span></span><span class="sentence"><span data-start="1078.0">while staying in the creative flow. </span></span><span class="sentence"><span data-start="1080.0">M5 makes demanding tasks feel responsive.</p><p></span></span><span class="sentence"><span data-start="1084.0">Neural accelerators run ML models in the same command buffer </span></span><span class="sentence"><span data-start="1087.0">as your mental workloads, making ML feel responsive in your apps.</p><p></span></span><span class="sentence"><span data-start="1092.0">Universal texture compression now works for compute, </span></span><span class="sentence"><span data-start="1095.0">providing full bandwidth savings for your heaviest assets.</p><p></span></span><span class="sentence"><span data-start="1099.0">Second generation dynamic caching optimizes occupancy on the fly for faster renders </span></span><span class="sentence"><span data-start="1105.0">and better GPU utilization.</p><p></span></span><span class="sentence"><span data-start="1108.0">Third generation ray tracing accelerates instance transforms thousands </span></span><span class="sentence"><span data-start="1112.0">of animated instances update in real time without CPU bottlenecks.</p><p></span></span><span class="sentence"><span data-start="1118.0">Beyond performance, M5 also improves rendering quality.</p><p></span></span><span class="sentence"><span data-start="1122.0">M5 enables eight x Multi-sampling for even smoother edge anti-aliasing.</p><p></span></span><span class="sentence"><span data-start="1128.0">By leveraging Apple GPUs, </span></span><span class="sentence"><span data-start="1130.0">Tbdr architecture and memoryless textures at MSaa is resolved entirely on chip.</p><p></span></span><span class="sentence"><span data-start="1138.0">Combined with universal texture compression, </span></span><span class="sentence"><span data-start="1140.0">you get the spatial accuracy of eight samples per pixel with the bandwidth profile </span></span><span class="sentence"><span data-start="1145.0">of a single sample renderer. </span></span><span class="sentence"><span data-start="1148.0">Massive savings that would be prohibitively expensive on other platforms.</p><p></span></span><span class="sentence"><span data-start="1154.0">M5 increases maximum texture dimensions to 32 K, </span></span><span class="sentence"><span data-start="1158.0">supporting gigapixel textures and render targets.</p><p></span></span><span class="sentence"><span data-start="1161.0">Modern productions are already pushing past 16K – LED volumes, </span></span><span class="sentence"><span data-start="1166.0">projection domes, 17K cinema cameras are here today.</p><p></span></span><span class="sentence"><span data-start="1171.0">It helps future proof content for tomorrow's displays and with sparse textures </span></span><span class="sentence"><span data-start="1175.0">and universal texture compression, </span></span><span class="sentence"><span data-start="1177.0">M5 handles these massive assets efficiently without blowing </span></span><span class="sentence"><span data-start="1181.0">through your memory budget.</p><p></span></span><span class="sentence"><span data-start="1184.0">To recap, M5 moves the heavy lifting from the CPU </span></span><span class="sentence"><span data-start="1188.0">to GPU MetalFX extended ICB APIs let the GPU handle everything from visibility </span></span><span class="sentence"><span data-start="1195.0">to state encoding, so your CPU isn't the bottleneck anymore.</p><p></span></span><span class="sentence"><span data-start="1200.0">Visibility buffers and depth bound testing mean you only shade what actually matters, </span></span><span class="sentence"><span data-start="1206.0">saving bandwidth and GPU cycles. </span></span><span class="sentence"><span data-start="1209.0">Pro apps benefit from faster execution, second gen dynamic caching, GPU, </span></span><span class="sentence"><span data-start="1214.0">accelerated ML compute, friendly texture compression, and 32 texture support, </span></span><span class="sentence"><span data-start="1219.0">enabling DaVinci resolve to accelerate a wide variety </span></span><span class="sentence"><span data-start="1222.0">of workloads like AI video masking. </span></span><span class="sentence"><span data-start="1225.0">With the performance it demands. </span></span><span class="sentence"><span data-start="1228.0">To get the full benefit You need to see what's happening on the GPU. </span></span><span class="sentence"><span data-start="1232.0">That's where tuning comes in. In this final section, </span></span><span class="sentence"><span data-start="1236.0">I'll show you how to tune your app using our updated profiling tools </span></span><span class="sentence"><span data-start="1240.0">and best practices for universal texture compression.</p><p></span></span><span class="sentence"><span data-start="1245.0">M5 has a redesigned occupancy management unit with new performance counters </span></span><span class="sentence"><span data-start="1250.0">for occupancy profiling. </span></span><span class="sentence"><span data-start="1252.0">I'll show you an updated workflow to identify </span></span><span class="sentence"><span data-start="1254.0">and fix low occupancy issues using Xcode's new tooling.</p><p></span></span><span class="sentence"><span data-start="1259.0">As we discussed earlier, </span></span><span class="sentence"><span data-start="1261.0">compute shaders can now benefit from texture compression on M5, </span></span><span class="sentence"><span data-start="1265.0">but there are cases where you might want to disable it. </span></span><span class="sentence"><span data-start="1268.0">I'll show you how to identify those scenarios </span></span><span class="sentence"><span data-start="1271.0">and make decisions based on performance data. </span></span><span class="sentence"><span data-start="1274.0">For a deeper dive into occupancy profiling fundamentals, </span></span><span class="sentence"><span data-start="1277.0">check out Discover New Metal Profiling tools for M3 and A17 Pro. </span></span><span class="sentence"><span data-start="1282.0">Let me show you what's new for M5. Xcode 26.4 has new set of performance counters </span></span><span class="sentence"><span data-start="1289.0">and tools that can help you to easily identify </span></span><span class="sentence"><span data-start="1292.0">and address the cause of low occupancy in your workload </span></span><span class="sentence"><span data-start="1295.0">and achieve great performance.</p><p></span></span><span class="sentence"><span data-start="1297.0">Next, I'll show you an updated workflow </span></span><span class="sentence"><span data-start="1300.0">to help you meet your performance targets by increasing occupancy </span></span><span class="sentence"><span data-start="1304.0">using the new performance counters on M5. But before I show you the workflow, </span></span><span class="sentence"><span data-start="1309.0">here's a quick overview of the key counters and what their values mean.</p><p></span></span><span class="sentence"><span data-start="1314.0">The occupancy target counter shows the upper bound </span></span><span class="sentence"><span data-start="1317.0">on occupancy set by the occupancy management unit at 100%. </span></span><span class="sentence"><span data-start="1322.0">There is no throttling. </span></span><span class="sentence"><span data-start="1323.0">The GPU isn't limiting occupancy, </span></span><span class="sentence"><span data-start="1325.0">and your workload can use all available SIMD groups below 100%. </span></span><span class="sentence"><span data-start="1330.0">The GPU is actively throttling capping SIMD groups to keep shader data on chip </span></span><span class="sentence"><span data-start="1335.0">and reduce cache thrashing.</p><p></span></span><span class="sentence"><span data-start="1337.0">Lower values indicate stronger throttling. </span></span><span class="sentence"><span data-start="1340.0">If both occupancy target and ALU utilization are low, that's a clear signal. </span></span><span class="sentence"><span data-start="1346.0">Increasing occupancy will boost performance.</p><p></span></span><span class="sentence"><span data-start="1349.0">The next step is identifying the cause, </span></span><span class="sentence"><span data-start="1351.0">and that's exactly what the new occupancy target influence counters reveal.</p><p></span></span><span class="sentence"><span data-start="1356.0">You have seen the reasons why the M5 Occupancy Management Unit throttles occupancy.</p><p></span></span><span class="sentence"><span data-start="1362.0">Now you can measure their influence </span></span><span class="sentence"><span data-start="1364.0">on occupancy directly using the new occupancy target influence counters.</p><p></span></span><span class="sentence"><span data-start="1369.0">For register pressure influence counter non-zero values indicate </span></span><span class="sentence"><span data-start="1373.0">the GPU is throttling occupancy because register caches are thrashing.</p><p></span></span><span class="sentence"><span data-start="1379.0">If this is high and driving your occupancy low, </span></span><span class="sentence"><span data-start="1382.0">reduce register usage in your active shaders using GPU tools in Xcode. </span></span><span class="sentence"><span data-start="1387.0">You can now see Live Register count at each shader line. </span></span><span class="sentence"><span data-start="1392.0">Use this to focus your optimization for the L1 cache pressure. </span></span><span class="sentence"><span data-start="1396.0">Influence counter non-zero values. </span></span><span class="sentence"><span data-start="1398.0">Show that working set is too large to fit in L1 and is thrashing the cache.</p><p></span></span><span class="sentence"><span data-start="1404.0">If this counter is driving your occupancy low, </span></span><span class="sentence"><span data-start="1407.0">analyze your workloads L1 memory bandwidth, </span></span><span class="sentence"><span data-start="1409.0">and residency counters to identify the cause. </span></span><span class="sentence"><span data-start="1413.0">Look for which L1 backed on chip memory type is accessing L1 most frequently </span></span><span class="sentence"><span data-start="1419.0">and has allocated the largest percentage of cache lines for the memory request. </span></span><span class="sentence"><span data-start="1425.0">Stalls influence counter non-zero values. </span></span><span class="sentence"><span data-start="1428.0">Show memory requests are stalling in the memory hierarchy, </span></span><span class="sentence"><span data-start="1432.0">including the last level cache, MMU and main memory.</p><p></span></span><span class="sentence"><span data-start="1436.0">If this counter is driving your occupancy, target low, </span></span><span class="sentence"><span data-start="1439.0">reduce random access patterns to large buffers.</p><p></span></span><span class="sentence"><span data-start="1442.0">Use texture compression and MIP mapping to reduce memory traffic.</p><p></span></span><span class="sentence"><span data-start="1447.0">For the texture decompression stalls, </span></span><span class="sentence"><span data-start="1449.0">influence counter non-zero values indicate texture </span></span><span class="sentence"><span data-start="1452.0">sampling is outpacing decompression. </span></span><span class="sentence"><span data-start="1455.0">The GPU can't keep up with the number of sample requests.</p><p></span></span><span class="sentence"><span data-start="1459.0">If this count is driving your occupancy low, </span></span><span class="sentence"><span data-start="1461.0">try interleaving ALU aliwork between texture samples.</p><p></span></span><span class="sentence"><span data-start="1465.0">You may also want to turn off compression for expensive textures. </span></span><span class="sentence"><span data-start="1470.0">I'll show you a workflow to confirm whether compression is helping or hurting. </span></span><span class="sentence"><span data-start="1474.0">Later in this session. Now let's see how to use these counters in practice </span></span><span class="sentence"><span data-start="1478.0">to investigate a low occupancy issue in Xcode Metal Debugger.</p><p></span></span><span class="sentence"><span data-start="1483.0">Let me show you how to use these counters in practice with a pre profiled GPU trace.</p><p></span></span><span class="sentence"><span data-start="1489.0">Looking at the timeline tab at the top is the encoder </span></span><span class="sentence"><span data-start="1492.0">and shader track showing the fragment shader taking a long time. </span></span><span class="sentence"><span data-start="1497.0">Let me investigate why in the bottom section our performance counter tracks looking </span></span><span class="sentence"><span data-start="1503.0">at the occupancy track. </span></span><span class="sentence"><span data-start="1504.0">I can see it's low throughout the duration of the shader.</p><p></span></span><span class="sentence"><span data-start="1509.0">The occupancy measure target is also low. </span></span><span class="sentence"><span data-start="1511.0">So the GPU is actively throttling SIMD groups. </span></span><span class="sentence"><span data-start="1514.0">I can also see that ALU utilization is low </span></span><span class="sentence"><span data-start="1518.0">so increasing occupancy should boost performance. </span></span><span class="sentence"><span data-start="1521.0">To investigate. I want to see when occupancy started dropping </span></span><span class="sentence"><span data-start="1525.0">and what influenced it most at that moment.</p><p></span></span><span class="sentence"><span data-start="1529.0">Using the top occupancy target influences track, I can see it's L1 cache pressure.</p><p></span></span><span class="sentence"><span data-start="1537.0">Let me check the L1 bandwidth and residency counters. </span></span><span class="sentence"><span data-start="1541.0">High stack bandwidth with high residency indicates the shader is spilling registers </span></span><span class="sentence"><span data-start="1546.0">to stack. Let me quickly check the shaders tab for highest register count </span></span><span class="sentence"><span data-start="1551.0">and stack spills for this shader.</p><p></span></span><span class="sentence"><span data-start="1555.0">I will now check shader cost graph with live register count enabled. </span></span><span class="sentence"><span data-start="1560.0">I can see register counts in the left column.</p><p></span></span><span class="sentence"><span data-start="1564.0">I can see the total count of stack instructions </span></span><span class="sentence"><span data-start="1566.0">for the entire fragment shader by hovering over the small pie chart in front </span></span><span class="sentence"><span data-start="1571.0">of the fragment function definition at the bottom of the pop up menu. </span></span><span class="sentence"><span data-start="1577.0">If I look under instruction memory types, </span></span><span class="sentence"><span data-start="1579.0">I can see that it exceeds 2300 stack instructions per thread, </span></span><span class="sentence"><span data-start="1584.0">indicating a lot of spills.</p><p></span></span><span class="sentence"><span data-start="1587.0">The calls to computation block ten have a high register count. </span></span><span class="sentence"><span data-start="1591.0">Each call needs its own set of registers, </span></span><span class="sentence"><span data-start="1595.0">and the compiler is keeping all of them alive at the same time.</p><p></span></span><span class="sentence"><span data-start="1599.0">So the register count adds up.</p><p></span></span><span class="sentence"><span data-start="1602.0">If the shader consistently require more live registers than the GPU's </span></span><span class="sentence"><span data-start="1606.0">maximum per thread limit, </span></span><span class="sentence"><span data-start="1608.0">the compiler runs out of registers and must spill to stack </span></span><span class="sentence"><span data-start="1612.0">when those values are needed again.</p><p></span></span><span class="sentence"><span data-start="1615.0">They must be filled back from the stack.</p><p></span></span><span class="sentence"><span data-start="1618.0">The instruction pop up shows stack instructions for spills and fails, </span></span><span class="sentence"><span data-start="1622.0">confirming the source of L1 cache pressure. </span></span><span class="sentence"><span data-start="1625.0">The fix is straightforward reduce live registers </span></span><span class="sentence"><span data-start="1629.0">so the compiler doesn't need to spill.</p><p></span></span><span class="sentence"><span data-start="1632.0">I've written an optimized version that puts these calls in a loop. </span></span><span class="sentence"><span data-start="1636.0">This lets the compiler release registers after each iteration </span></span><span class="sentence"><span data-start="1640.0">and reuse them for the next one. </span></span><span class="sentence"><span data-start="1642.0">Keeping live register count low.</p><p></span></span><span class="sentence"><span data-start="1645.0">The result a huge drop in live register usage and with fewer registers. </span></span><span class="sentence"><span data-start="1651.0">No stack spills, which I can now confirm by clicking on the shader tab </span></span><span class="sentence"><span data-start="1656.0">and can see the register count per thread is much lower compared </span></span><span class="sentence"><span data-start="1660.0">to the unoptimized version. </span></span><span class="sentence"><span data-start="1662.0">And there are no stack spills.</p><p></span></span><span class="sentence"><span data-start="1664.0">Checking the timeline tab, </span></span><span class="sentence"><span data-start="1666.0">I can see the optimized fragment shader is running much faster compared </span></span><span class="sentence"><span data-start="1671.0">to the unoptimized version.</p><p></span></span><span class="sentence"><span data-start="1673.0">Occupancy Manager target and occupancy are back up, </span></span><span class="sentence"><span data-start="1677.0">and ale utilization is much higher and overall results in a higher performance.</p><p></span></span><span class="sentence"><span data-start="1683.0">To recap, first I spotted low occupancy and checked the Occupancy Manager target. </span></span><span class="sentence"><span data-start="1689.0">It confirmed the GPU was throttling.</p><p></span></span><span class="sentence"><span data-start="1692.0">The influence count has pointed me to the core's L1 cache pressure, </span></span><span class="sentence"><span data-start="1697.0">One bandwidth and residency counters identified stack as an issue </span></span><span class="sentence"><span data-start="1702.0">and the shader stats confirmed it. </span></span><span class="sentence"><span data-start="1704.0">High register count and stack spills.</p><p></span></span><span class="sentence"><span data-start="1707.0">I fixed the source by reducing live registers and the results were immediate. </span></span><span class="sentence"><span data-start="1712.0">No spills, no throttling, and much higher utilization and performance.</p><p></span></span><span class="sentence"><span data-start="1719.0">Now let's move to best practices for universal texture compression.</p><p></span></span><span class="sentence"><span data-start="1723.0">Universal texture compression works by default on M5. That said, </span></span><span class="sentence"><span data-start="1728.0">there are a few things to keep in mind to maximize performance.</p><p></span></span><span class="sentence"><span data-start="1732.0">As you saw earlier, universal texture compression brings automatic bandwidth savings </span></span><span class="sentence"><span data-start="1737.0">and performance improvements to compute shaders, even when writing to textures.</p><p></span></span><span class="sentence"><span data-start="1743.0">If compute fits your algorithm better than render, use it with compute. </span></span><span class="sentence"><span data-start="1747.0">You have access to threadgroup memory </span></span><span class="sentence"><span data-start="1749.0">and finer control over your dispatch dimensions.</p><p></span></span><span class="sentence"><span data-start="1753.0">When you call replace region, </span></span><span class="sentence"><span data-start="1755.0">you're using a CPU side function that copies data directly into texture memory. </span></span><span class="sentence"><span data-start="1760.0">It bypasses the GPU entirely so the data never gets compressed. </span></span><span class="sentence"><span data-start="1765.0">It just sits in memory uncompressed. </span></span><span class="sentence"><span data-start="1768.0">And you miss out on bandwidth savings. </span></span><span class="sentence"><span data-start="1770.0">Instead, use blit commands to populate your textures.</p><p></span></span><span class="sentence"><span data-start="1775.0">The GPU handles the transfer and compresses the data as it writes.</p><p></span></span><span class="sentence"><span data-start="1779.0">From that point forward, </span></span><span class="sentence"><span data-start="1781.0">every read from that texture benefits from reduced bandwidth.</p><p></span></span><span class="sentence"><span data-start="1786.0">Using blit has always been good practice on Apple silicon, </span></span><span class="sentence"><span data-start="1790.0">but on M5 it's especially important with universal texture compression. </span></span><span class="sentence"><span data-start="1796.0">More stages of your pipeline can benefit, but only if the data starts out compressed.</p><p></span></span><span class="sentence"><span data-start="1802.0">Now, there's one scenario where you might want </span></span><span class="sentence"><span data-start="1805.0">to disable compression scattered access patterns. </span></span><span class="sentence"><span data-start="1808.0">Remember, compression works well when access is spatially coherent.</p><p></span></span><span class="sentence"><span data-start="1814.0">The opposite is scattered excess pixels spread randomly across </span></span><span class="sentence"><span data-start="1818.0">the texture with scattered excess. </span></span><span class="sentence"><span data-start="1821.0">You run into block over fetch. </span></span><span class="sentence"><span data-start="1823.0">The GPU needs one pixel, but has to fetch and decompress the entire block. </span></span><span class="sentence"><span data-start="1828.0">You end up fetching many blocks, but only using a fraction of pixels in each. </span></span><span class="sentence"><span data-start="1833.0">You're paying the decompression cost without getting the benefit.</p><p></span></span><span class="sentence"><span data-start="1837.0">This applies to both reads and writes.</p><p></span></span><span class="sentence"><span data-start="1840.0">Scattered reads cause over fetch scattered writes are even more expensive. </span></span><span class="sentence"><span data-start="1845.0">The GPU has to read the block, decompress it, </span></span><span class="sentence"><span data-start="1848.0">modify your pixels recompress and write it back.</p><p></span></span><span class="sentence"><span data-start="1853.0">If you have a texture with inherently scattered access, maybe a lookup table, </span></span><span class="sentence"><span data-start="1857.0">a noise texture, or certain specialized compute effects, </span></span><span class="sentence"><span data-start="1861.0">you can disable compression by setting. </span></span><span class="sentence"><span data-start="1864.0">Allow GPU optimized contents to false on your texture descriptor.</p><p></span></span><span class="sentence"><span data-start="1869.0">This tells us GPU to skip compression and optimize for random access instead. </span></span><span class="sentence"><span data-start="1874.0">But don't guess. Don't disable compression </span></span><span class="sentence"><span data-start="1877.0">because you think access might be scattered.</p><p></span></span><span class="sentence"><span data-start="1880.0">Next, I'll show you how to identify exactly when this is happening </span></span><span class="sentence"><span data-start="1886.0">so you can make a data driven decision.</p><p></span></span><span class="sentence"><span data-start="1890.0">This counter measures the ratio of original uncompressed data </span></span><span class="sentence"><span data-start="1893.0">to actual compressed data read from memory.</p><p></span></span><span class="sentence"><span data-start="1896.0">When this counter is higher than 1.0, you're saving bandwidth. </span></span><span class="sentence"><span data-start="1901.0">Compression is doing its job. </span></span><span class="sentence"><span data-start="1903.0">A ratio of 2.0 means you're cutting memory traffic in half.</p><p></span></span><span class="sentence"><span data-start="1907.0">This is where you want to be.</p><p></span></span><span class="sentence"><span data-start="1909.0">When it's less than 1.0, the GPU is over fetching and wasting bandwidth.</p><p></span></span><span class="sentence"><span data-start="1915.0">The upcoming workflow will show you how to diagnose performance issues due </span></span><span class="sentence"><span data-start="1918.0">to scattered reads.</p><p></span></span><span class="sentence"><span data-start="1922.0">This workload has high degree of scattered reads </span></span><span class="sentence"><span data-start="1924.0">when sampling high resolution textures. </span></span><span class="sentence"><span data-start="1927.0">A common pattern in volumetric fog techniques.</p><p></span></span><span class="sentence"><span data-start="1932.0">Notice the occupancy target is much lower than 100%.</p><p></span></span><span class="sentence"><span data-start="1936.0">That means Occupancy Manager is actively throttling occupancy.</p><p></span></span><span class="sentence"><span data-start="1942.0">The new occupancy influence counters reveal the cause. </span></span><span class="sentence"><span data-start="1945.0">Texture decompression stalls.</p><p></span></span><span class="sentence"><span data-start="1949.0">The compression ratio of texture memory red track confirms this. </span></span><span class="sentence"><span data-start="1953.0">The ratio is well below 1.0, </span></span><span class="sentence"><span data-start="1956.0">meaning the GPU is fetching entire compressed blocks </span></span><span class="sentence"><span data-start="1959.0">but only using a fraction of the pixels. </span></span><span class="sentence"><span data-start="1962.0">That's wasted bandwidth. </span></span><span class="sentence"><span data-start="1964.0">The fix is to disable compression for these textures by setting. </span></span><span class="sentence"><span data-start="1968.0">Allow GPU optimized contents to false.</p><p></span></span><span class="sentence"><span data-start="1971.0">Now let's look at the performance counter for diagnosing scattered writes.</p><p></span></span><span class="sentence"><span data-start="1977.0">This counter measures the inefficiency of block writes to compress textures at 0%. </span></span><span class="sentence"><span data-start="1983.0">Every write covers a full block. </span></span><span class="sentence"><span data-start="1986.0">The GPU just compresses and writes the block back to memory at 100%. </span></span><span class="sentence"><span data-start="1991.0">No block is full. Every write triggers a read, modify, write cycle. </span></span><span class="sentence"><span data-start="1996.0">Typically, the value will fall somewhere on this spectrum. </span></span><span class="sentence"><span data-start="2000.0">The higher it is, the lower the performance. </span></span><span class="sentence"><span data-start="2003.0">If it is high, restructure writes to cover full blocks </span></span><span class="sentence"><span data-start="2007.0">or disable compression for those textures.</p><p></span></span><span class="sentence"><span data-start="2010.0">The upcoming workflow will show you how to diagnose performance issues due </span></span><span class="sentence"><span data-start="2014.0">to scattered writes.</p><p></span></span><span class="sentence"><span data-start="2016.0">This compute workloads writes are scattered pixels to a compressed texture. </span></span><span class="sentence"><span data-start="2021.0">Instead of writing in contiguous blocks, </span></span><span class="sentence"><span data-start="2024.0">you will see this pattern in techniques like sparse particle updates, decals, </span></span><span class="sentence"><span data-start="2028.0">splatting, or incremental texture painting.</p><p></span></span><span class="sentence"><span data-start="2033.0">The Compressed Texture Write Inefficiency Counter reveals the problem. </span></span><span class="sentence"><span data-start="2036.0">A value near 100% shows writes are highly scattered, </span></span><span class="sentence"><span data-start="2040.0">and most of the blocks written are not full.</p><p></span></span><span class="sentence"><span data-start="2043.0">Here the inefficiency is high and compression is counterproductive. </span></span><span class="sentence"><span data-start="2048.0">The fix is to restructure your writes to cover complete blocks </span></span><span class="sentence"><span data-start="2052.0">or disable compression for these textures.</p><p></span></span><span class="sentence"><span data-start="2055.0">All right, let's recap. </span></span><span class="sentence"><span data-start="2057.0">M5 delivers two x faster math, </span></span><span class="sentence"><span data-start="2060.0">two x geometry throughput and 30% more bandwidth out of the box. </span></span><span class="sentence"><span data-start="2065.0">Add second gen dynamic caching, </span></span><span class="sentence"><span data-start="2067.0">universal texture compression for compute and third gen ray tracing, </span></span><span class="sentence"><span data-start="2071.0">and you are getting major gains without changing code.</p><p></span></span><span class="sentence"><span data-start="2075.0">M5 is built for games and graphics, GPU driven pipelines for scalability, </span></span><span class="sentence"><span data-start="2080.0">visibility buffers, and depth bound testing for efficiency, plus 8x MSAA </span></span><span class="sentence"><span data-start="2085.0">and 32K textures for pro-grade quality.</p><p></span></span><span class="sentence"><span data-start="2089.0">And with new occupancy profiling tools and best practices, </span></span><span class="sentence"><span data-start="2093.0">you can see exactly what's limiting performance and optimize with precision. </span></span><span class="sentence"><span data-start="2098.0">Thank you for watching.</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+									
+								</ul>
+							</section>
+						</li>
+
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="Tech Talks" 
+		data-event-id="tech-talks-111431" 
+		data-session-id="111431" 
+		data-video-name="Boost your graphics performance with the M5 and A19 GPUs" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?34212621148">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+	<developer-breadcrumbs>
+		<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+		<li class="footer-breadcrumbs-item"><a href="/videos/tech-talks/">Tech Talks</a></li>		<li class="footer-breadcrumbs-item">Boost your graphics performance with the M5 and A19 GPUs</li>
+	</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?35212621148">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?35212621148"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?03042643159"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?18162640138"></script>
+	<script src="/videos/scripts/hls/hls.min.js?18162640138"></script>
+</body>
+</html>

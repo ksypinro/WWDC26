@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+
+	<meta charset="utf-8" />
+<meta name="Author" content="Apple Inc." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="mask-icon" href="/apple-logo.svg" color="#333333">
+
+<link rel="stylesheet" href="/assets/styles/global.dist.css?34212621148" type="text/css" />
+<link rel="stylesheet" href="/assets/styles/dark-mode.css?34212621148" type="text/css" media="(prefers-color-scheme: dark)" data-color-scheme="dark" />
+<link rel="stylesheet" href="/assets/styles/localization.css?34212621148" type="text/css" />
+
+<script src="/assets/scripts/lib/jquery/jquery-3.6.0.min.js?35212621148"></script>
+<script src="/assets/scripts/settings.js?35212621148"></script>
+<script src="/assets/scripts/language-locales.js?35212621148"></script>
+<script src="/assets/scripts/DeveloperBreadcrumbs.js?35212621148"></script>
+<script src="/assets/metrics/scripts/analytics-module.js?35212621148"></script>
+
+<script async src="/assets/scripts/retinate.js?35212621148"></script>
+<script src="/assets/scripts/global-logout.js?35212621148"></script>
+
+<script async crossorigin src="https://sfss.cdn-apple.com/2.0.0-beta.2/sf-symbol.js?52142642168"></script>
+
+
+
+<template id="account-menu-authenticated-template">
+  <div
+    class="account-menu-user-header"
+    role="banner"
+    aria-label="User information"
+    data-aria-label="userInformation"
+  >
+    <div
+      class="account-menu-avatar"
+      data-slot="initial"
+      aria-hidden="true"
+    ></div>
+    <div class="account-menu-user-info">
+      <div class="account-menu-user-name" data-slot="name"></div>
+      <div class="account-menu-user-email" data-slot="email"></div>
+    </div>
+  </div>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Account actions" data-aria-label="accountActions">
+    <a href="/account" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117.045 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.17045em; overflow: visible;">
+        <path fill="currentColor" d="M58.496 84.972C85.999 84.972 108.321 62.701 108.321 35.198C108.321 7.695 85.999-14.575 58.496-14.575C31.045-14.575 8.723 7.695 8.723 35.198C8.723 62.701 31.045 84.972 58.496 84.972ZM58.496 76.704C35.551 76.704 17.031 58.143 17.031 35.198C17.031 12.254 35.551-6.308 58.496-6.308C81.441-6.308 100.002 12.254 100.002 35.198C100.002 58.143 81.441 76.704 58.496 76.704ZM91.931 67.386L91.775 66.837C89.342 59.663 76.437 51.8 58.496 51.8C40.576 51.8 27.723 59.652 25.269 66.805L25.113 67.386C33.938 76.078 49.004 81.148 58.507 81.148C68.082 81.148 83.032 76.12 91.931 67.386ZM58.496 43.534C67.894 43.637 75.255 35.61 75.255 25.113C75.255 15.238 67.862 7.065 58.496 7.065C49.182 7.065 41.727 15.238 41.789 25.113C41.841 35.61 49.099 43.43 58.496 43.534Z"/>
+        </svg>
+      </span>
+      <span data-slot="accountOverview"><!-- Account --></span>
+    </a>
+    <a href="https://appstoreconnect.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114.927 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.14927em; overflow: visible;">
+        <defs>
+          <mask id="sf-app-badge-mask-0">
+            <rect x="-25" y="-25" width="164.927" height="120.459" fill="white"/>
+            <path d="M94.508 21.908C107.427 21.908 118.135 11.252 118.135-1.719C118.135-14.637 107.427-25.294 94.508-25.294C81.59-25.294 70.933-14.637 70.933-1.719C70.933 11.252 81.59 21.908 94.508 21.908Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-app-badge-mask-0)" d="M39.031 80.204L75.902 80.204C84.459 80.204 91.145 77.713 95.537 73.321C100.084 68.877 102.472 62.18 102.472 53.633L102.472 16.825C102.472 8.279 100.095 1.592 95.537-2.862C91.083-7.316 84.459-9.745 75.902-9.745L39.031-9.745C30.475-9.745 23.736-7.254 19.344-2.862C14.849 1.582 12.461 8.279 12.461 16.825L12.461 53.633C12.461 62.18 14.838 68.867 19.344 73.321C23.757 77.734 30.475 80.204 39.031 80.204ZM39.031 72.35C32.941 72.35 28.223 70.626 25.125 67.591C21.987 64.442 20.314 59.776 20.314 53.633L20.314 16.825C20.314 10.683 21.987 6.017 25.125 2.868C28.171-0.115 32.941-1.891 39.031-1.891L75.902-1.891C81.941-1.891 86.7-0.167 89.797 2.868C92.946 6.017 94.619 10.683 94.619 16.825L94.619 53.633C94.619 59.776 92.946 64.442 89.797 67.591C86.752 70.574 81.941 72.35 75.902 72.35Z"/>
+        <path fill="currentColor" d="M94.508 15.282C103.767 15.282 111.458 7.643 111.458-1.667C111.458-10.936 103.767-18.565 94.508-18.565C85.25-18.565 77.61-10.936 77.61-1.667C77.61 7.643 85.25 15.282 94.508 15.282Z"/>
+        </svg>
+      </span>
+      <span data-slot="appStoreConnect"><!-- App Store Connect --></span>
+    </a>
+    <a href="/account/resources/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.28282em; overflow: visible;">
+        <path fill="currentColor" d="M34.577 77.349L45.175 77.349C46.163 77.349 46.88 77.608 47.607 78.336L55.151 85.817C61.313 92.021 66.975 91.969 73.137 85.817L80.681 78.336C81.409 77.608 82.126 77.349 83.165 77.349L93.712 77.349C102.405 77.349 106.47 73.325 106.47 64.59L106.47 53.991C106.47 53.004 106.792 52.287 107.509 51.549L114.939 44.015C121.142 37.853 121.091 32.192 114.939 25.967L107.509 18.486C106.792 17.758 106.47 16.989 106.47 15.991L106.47 5.455C106.47-3.239 102.457-7.366 93.712-7.366L83.165-7.366C82.126-7.366 81.409-7.626 80.681-8.353L73.137-15.772C66.965-21.997 61.313-22.007 55.141-15.772L47.607-8.353C46.89-7.636 46.163-7.366 45.175-7.366L34.577-7.366C25.831-7.366 21.818-3.342 21.818 5.455L21.818 15.991C21.818 16.989 21.548 17.758 20.831 18.486L13.349 25.967C7.146 32.192 7.198 37.853 13.349 44.015L20.831 51.549C21.548 52.287 21.818 53.004 21.818 53.991L21.818 64.59C21.818 73.284 25.831 77.349 34.577 77.349ZM34.577 69.599C30.256 69.599 29.568 68.911 29.568 64.59L29.568 51.431C29.568 49.926 29.091 48.795 28.063 47.768L18.81 38.555C15.745 35.45 15.745 34.585 18.81 31.427L28.063 22.277C29.091 21.198 29.568 20.056 29.568 18.603L29.568 5.455C29.568 1.009 30.193 0.436 34.577 0.436L47.725 0.436C49.23 0.436 50.371 0.01 51.399-1.121L60.601-10.323C63.707-13.428 64.582-13.428 67.688-10.323L76.889-1.121C77.969 0.01 79.11 0.436 80.564 0.436L93.712 0.436C98.033 0.436 98.731 1.071 98.731 5.455L98.731 18.603C98.731 20.056 99.208 21.198 100.277 22.277L109.489 31.427C112.595 34.585 112.595 35.45 109.489 38.555L100.277 47.768C99.208 48.795 98.731 49.926 98.731 51.431L98.731 64.59C98.731 68.911 98.033 69.599 93.712 69.599L80.564 69.599C79.11 69.599 77.969 70.024 76.889 71.103L67.688 80.357C64.582 83.411 63.707 83.411 60.601 80.357L51.399 71.103C50.371 70.024 49.23 69.599 47.725 69.599Z"/>
+        <path fill="currentColor" d="M58.849 58.158C60.475 58.158 61.832 57.391 62.776 55.89L85.125 20.782C85.653 19.819 86.296 18.721 86.296 17.643C86.296 15.478 84.337 14.079 82.317 14.079C81.063 14.079 79.799 14.805 78.918 16.265L58.631 48.77L49.02 36.306C47.881 34.742 46.793 34.348 45.466 34.348C43.301 34.348 41.695 36.036 41.695 38.223C41.695 39.269 42.089 40.316 42.804 41.259L54.663 55.89C55.917 57.505 57.201 58.158 58.849 58.158Z"/>
+        </svg>
+      </span>
+      <span data-slot="certificatesIDsProfiles"
+        ><!-- Certificates, IDs & Profiles --></span
+      >
+    </a>
+    <a href="/events/view/my-events" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.046 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.07046em; overflow: visible;">
+        <path fill="currentColor" d="M27.572 87.552L79.423 87.552C89.479 87.552 94.586 82.415 94.586 72.234L94.586-1.796C94.586-12.028 89.51-17.113 79.423-17.113L64.916-17.113C63.29-17.113 62.15-15.963 62.15-14.171C62.15-9.111 58.679-5.566 53.523-5.566C48.327-5.566 44.793-9.111 44.793-14.171C44.793-15.963 43.705-17.113 42.027-17.113L27.572-17.113C17.495-17.113 12.461-12.028 12.461-1.796L12.461 72.234C12.461 82.415 17.516 87.552 27.572 87.552ZM28.007 79.699C22.924 79.699 20.314 76.944 20.314 72.11L20.314-1.671C20.314-6.547 22.924-9.26 28.007-9.26L41.902-9.26L37.353-12.068C38.234-3.494 44.566 2.08 53.523 2.08C62.439 2.08 68.813-3.494 69.693-12.068L65.093-9.26L79.04-9.26C84.071-9.26 86.691-6.547 86.691-1.671L86.691 72.11C86.691 76.944 84.071 79.699 79.04 79.699Z"/>
+        <path fill="currentColor" d="M35.043 19.226L72.065 19.226C73.786 19.226 75.061 17.91 75.061 16.179C75.061 14.5 73.786 13.225 72.065 13.225L35.043 13.225C33.271 13.225 31.986 14.5 31.986 16.179C31.986 17.91 33.271 19.226 35.043 19.226Z"/>
+        <path fill="currentColor" d="M35.043 36.582L52.571 36.582C54.302 36.582 55.587 35.245 55.587 33.587C55.587 31.866 54.302 30.54 52.571 30.54L35.043 30.54C33.271 30.54 31.986 31.866 31.986 33.587C31.986 35.245 33.271 36.582 35.043 36.582Z"/>
+        </svg>
+      </span>
+      <span data-slot="viewEvents"><!-- Events --></span>
+    </a>
+    <a href="https://feedbackassistant.apple.com" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.507 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.32507em; overflow: visible;">
+        <path fill="currentColor" d="M42.493 88.831C44.907 88.831 46.565 87.566 49.465 84.946L66.353 69.961L97.694 69.961C112.219 69.961 120.056 61.896 120.056 47.599L120.056 10.188C120.056-4.109 112.219-12.174 97.694-12.174L34.823-12.174C20.298-12.174 12.461-4.13 12.461 10.188L12.461 47.599C12.461 61.917 20.298 69.961 34.823 69.961L37.126 69.961L37.126 82.645C37.126 86.427 39.064 88.831 42.493 88.831ZM44.492 79.91L44.492 65.776C44.492 63.103 43.497 62.108 40.824 62.108L34.844 62.108C24.95 62.108 20.314 57.099 20.314 47.578L20.314 10.209C20.314 0.729 24.95-4.269 34.844-4.269L97.673-4.269C107.524-4.269 112.202 0.729 112.202 10.209L112.202 47.578C112.202 57.099 107.524 62.108 97.673 62.108L66.034 62.108C63.349 62.108 61.95 62.512 60.104 64.43Z"/>
+        <path fill="currentColor" d="M66.232 37.704C68.595 37.704 69.943 36.398 69.994 33.827L70.709 8.082C70.709 5.615 68.792 3.739 66.181 3.739C63.558 3.739 61.693 5.563 61.745 8.03L62.419 33.827C62.47 36.346 63.808 37.704 66.232 37.704ZM66.232 53.574C69.053 53.574 71.511 51.365 71.511 48.503C71.511 45.641 69.105 43.432 66.232 43.432C63.401 43.432 60.995 45.693 60.995 48.503C60.995 51.313 63.453 53.574 66.232 53.574Z"/>
+        </svg>
+      </span>
+      <span data-slot="feedbackAssistant"><!-- Feedback Assistant --></span>
+    </a>
+    <a href="/forums/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.127 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.65127em; overflow: visible;">
+        <defs>
+          <mask id="sf-bubble-left-and-bubble-right-mask-0">
+            <rect x="-25" y="-25" width="215.127" height="120.459" fill="white"/>
+            <path d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-bubble-left-and-bubble-right-mask-0)" d="M34.823 61.571L37.126 61.571L37.126 74.317C37.126 78.036 39.064 80.451 42.493 80.451C44.907 80.451 46.565 79.176 49.465 76.556L66.353 61.571L97.694 61.571C112.219 61.571 120.056 53.506 120.056 39.209L120.056 1.86C120.056-12.448 112.219-20.502 97.694-20.502L34.823-20.502C20.298-20.502 12.461-12.521 12.461 1.86L12.461 39.209C12.461 53.579 20.298 61.571 34.823 61.571ZM34.844 53.717C24.95 53.717 20.314 48.719 20.314 39.188L20.314 1.881C20.314-7.651 24.95-12.659 34.844-12.659L97.673-12.659C107.524-12.659 112.202-7.651 112.202 1.881L112.202 39.188C112.202 48.719 107.524 53.717 97.673 53.717L66.034 53.717C63.349 53.717 61.95 54.122 60.104 56.05L44.492 71.52L44.492 57.385C44.492 54.712 43.497 53.717 40.824 53.717Z"/>
+        <path fill="currentColor" d="M85.887 73.343L101.693 73.343L117.981 87.274C120.963 89.832 122.58 91.127 124.952 91.127C128.308 91.127 130.225 88.734 130.225 85.046L130.225 73.343L131.212 73.343C145.253 73.343 152.669 65.782 152.669 51.948L152.669 25.538C152.669 11.693 145.253 4.122 131.212 4.122L85.887 4.122C71.835 4.122 64.471 11.693 64.471 25.538L64.471 51.969C64.471 65.803 71.835 73.343 85.887 73.343ZM86.023 65.489C76.477 65.489 72.324 61.006 72.324 51.822L72.335 25.622C72.335 16.49 76.477 11.975 86.023 11.975L131.117 11.975C140.675 11.975 144.764 16.49 144.764 25.622L144.764 51.79C144.764 60.934 140.664 65.489 131.117 65.489L126.671 65.489C124.548 65.489 122.859 66.743 122.859 69.509L122.859 82.278L106.39 67.532C104.72 65.987 103.373 65.489 101.392 65.489Z"/>
+        </svg>
+      </span>
+      <span data-slot="forums"><!-- Forums --></span>
+    </a>
+  </nav>
+  <hr class="account-menu-divider" role="separator" />
+  <nav aria-label="Sign out" data-aria-label="signOut">
+    <a href="/logout/" class="account-menu-link">
+      <span class="account-menu-link-icon-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138.282 70.459" focusable="false" class="account-menu-link-icon" aria-hidden="true" style="width: 1.38282em; overflow: visible;">
+        <defs>
+          <mask id="sf-rectangle-portrait-and-arrow-right-mask-0">
+            <rect x="-25" y="-25" width="188.282" height="120.459" fill="white"/>
+            <path d="M58.186 48.243L120.556 48.243C127.658 48.243 133.497 42.353 133.497 35.198C133.497 28.043 127.658 22.154 120.556 22.154L58.186 22.154C51.083 22.154 45.193 28.043 45.193 35.198C45.193 42.353 51.083 48.243 58.186 48.243Z" fill="black"/>
+          </mask>
+        </defs>
+        <path fill="currentColor" mask="url(#sf-rectangle-portrait-and-arrow-right-mask-0)" d="M32.893 87.552L74.164 87.552C87.266 87.552 94.586 80.285 94.586 67.12L94.586 3.318C94.586-9.794 87.266-17.113 74.164-17.113L32.893-17.113C19.791-17.113 12.461-9.794 12.461 3.318L12.461 67.12C12.461 80.285 19.791 87.552 32.893 87.552ZM32.882 79.699C24.847 79.699 20.314 75.156 20.314 67.12L20.314 3.308C20.314-4.717 24.847-9.26 32.882-9.26L74.175-9.26C82.2-9.26 86.691-4.717 86.691 3.308L86.691 67.12C86.691 75.156 82.2 79.699 74.175 79.699Z"/>
+        <path fill="currentColor" d="M54.363 35.198C54.363 37.271 56.103 39.073 58.186 39.073L107.808 39.073L120.98 38.494C122.783 38.39 124.275 37.001 124.275 35.198C124.275 33.396 122.783 32.007 120.98 31.903L107.808 31.323L58.186 31.323C56.103 31.323 54.363 33.126 54.363 35.198ZM102.999 18.645C102.999 19.578 103.393 20.614 104.159 21.329L112.206 28.858L118.971 35.198L112.206 41.528L104.159 49.057C103.393 49.772 102.999 50.756 102.999 51.689C102.999 53.74 104.439 55.284 106.46 55.284C107.485 55.284 108.252 54.849 109.019 54.082L124.515 38.027C125.489 37.053 125.821 36.183 125.821 35.198C125.821 34.214 125.489 33.344 124.515 32.37L109.019 16.304C108.252 15.537 107.485 15.102 106.46 15.102C104.439 15.102 102.999 16.584 102.999 18.645Z"/>
+        </svg>
+      </span>
+      <span data-slot="signOut"><!-- Sign out --></span>
+    </a>
+  </nav>
+</template>
+
+<link rel="stylesheet" href="/assets/includes/global-session-nav/session.css" type="text/css" />
+
+<script>
+  // Synchronously disables the account link before first paint so the user
+  // cannot navigate away before session.js registers its click listener.
+  (function () {
+    var accountLink = document.querySelector(".globalnav-link-account");
+
+    if (accountLink) {
+      var href = accountLink.getAttribute("href");
+
+      if (href) {
+        accountLink.dataset.pendingHref = href;
+        accountLink.removeAttribute("href");
+        accountLink.style.cursor = "default";
+      }
+    }
+  })();
+</script>
+
+<script type="module" src="/assets/includes/global-session-nav/session.js"></script>
+
+
+	<link rel="stylesheet" href="https://www.apple.com/wss/fonts?families=SF+Pro,v3|SF+Pro+Icons,v3">
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=SF+Mono&v=2" type="text/css" />
+<link rel="stylesheet" href="https://www.apple.com/wss/fonts?family=Apple+Icons&v=1" type="text/css" />
+
+	<title>Record, replay, and review: UI automation with Xcode - WWDC25 - Videos - Apple Developer</title>
+	<meta name="omni_page" content="Record, replay, and review: UI automation with Xcode - WWDC25 - Videos" />
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/videos.css?3">
+	<link type="text/css" rel="stylesheet" href="/videos/styles/video-overlay.css?3">
+	<meta name="description" content="Learn to record, run, and maintain XCUIAutomation tests in Xcode. Replay your XCTest UI tests in dozens of locales, device types, and...">
+
+	<meta property="og:url" content="https://developer.apple.com/videos/play/wwdc2025/344/" />
+	<meta property="og:title" content="Record, replay, and review: UI automation with Xcode - WWDC25 - Videos - Apple Developer" />
+	<meta property="og:description" content="Learn to record, run, and maintain XCUIAutomation tests in Xcode. Replay your XCTest UI tests in dozens of locales, device types, and..." />
+	<meta property="og:site_name" content="Apple Developer" />
+	<meta property="og:type" content="website" />
+	<meta property="og:video" content="https://devstreaming-cdn.apple.com/videos/wwdc/2025/344/6/d83ce906-0fb6-484b-a0f2-4f678161d5b8/cmaf.m3u8" /> 
+	<meta property="og:video_secure_url" content="https://devstreaming-cdn.apple.com/videos/wwdc/2025/344/6/d83ce906-0fb6-484b-a0f2-4f678161d5b8/cmaf.m3u8" /> 
+	<meta property="og:video:type" content="vnd.apple.mpegURL" /> 
+	<meta property="og:video:width" content="1280" />
+	<meta property="og:video:height" content="720" />
+		<meta property="og:image" content="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/10029/10029_wide_250x141_2x.jpg" />
+		<meta property="og:locale" content="en_US" />
+	<meta itemprop="datePublished" content="2025-06-09">
+	<meta itemprop="uploadDate" content="2025-06-09">	
+
+	<link rel="alternate" href="https://developer.apple.com/videos/play/wwdc2025/344/" hreflang="en">
+	<link rel="alternate" href="https://developer.apple.com/kr/videos/play/wwdc2025/344/" hreflang="ko-KR">
+	<link rel="alternate" href="https://developer.apple.com/cn/videos/play/wwdc2025/344/" hreflang="zh-CN">
+    <link rel="alternate" href="https://developer.apple.com/jp/videos/play/wwdc2025/344/" hreflang="ja-JP">
+	<link rel="alternate" href="https://developer.apple.com/la/videos/play/wwdc2025/344/" hreflang="es-lamr">
+	<link rel="alternate" href="https://developer.apple.com/fr/videos/play/wwdc2025/344/" hreflang="fr-FR">
+	<link rel="alternate" href="https://developer.apple.com/br/videos/play/wwdc2025/344/" hreflang="pt-BR">		
+    <link rel="canonical" href="https://developer.apple.com/videos/play/wwdc2025/344/" />
+
+</head>
+<body class="view-play"
+	>
+	
+	<script>
+	// Execute immediately to avoid UI flash
+	(function () {
+		// Prevent React dev mode from running this multiple times
+		if (window.__didRunColorThemeScript) {
+			return;
+		}
+		window.__didRunColorThemeScript = true;
+
+		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		const body = document.body;
+
+		// If theme-dark or theme-light is already applied, do nothing and lock it
+		if (body.classList.contains("theme-dark") || body.classList.contains("theme-light")) {
+
+			// Set the data-color-scheme attribute based on the existing theme
+			body.setAttribute('data-color-scheme', body.classList.contains("theme-dark") ? "dark" : "light");
+
+			// Prevent future modifications
+			window.__disableColorScheme = true;
+
+			// Hide the color picker immediately
+			const style = document.createElement('style');
+			style.textContent = '.color-scheme-toggle { display: none !important; }';
+			document.head.appendChild(style);
+
+			return;
+		}
+
+		// Otherwise, set theme normally based on user settings or system preference
+		if (window.Settings && window.Settings.preferredColorScheme) {
+			const colorTheme = (window.Settings.preferredColorScheme === 'auto') && !prefersDark ? 'light'
+				: (window.Settings.preferredColorScheme === 'light') ? 'light' : 'dark';
+			body.setAttribute('data-color-scheme', colorTheme);
+			colorTheme === "dark" ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		} else {
+			const colorTheme = prefersDark ? 'dark' : 'light';
+			body.setAttribute('data-color-scheme', colorTheme);
+			prefersDark ? body.classList.add("theme-dark") : body.classList.add("theme-light");
+		}
+	})();
+</script>
+
+
+<link rel="stylesheet" href="/assets/styles/suggest-lang.css?34212621148" type="text/css" />
+<div id="suggest-lang" class="ribbon hide" lang="en">
+	<div class="ribbon-content-wrapper">
+		<div class="ribbon-content row">
+			<div class="column large-12 large-centered">
+				<p><a href="#" id="suggest-link" class="ribbon-link more">View in English</a></p>
+				<button id="suggest-closer" class="icon icon-after icon-reset" aria-label="Dismiss language suggestion" tabindex="0"></button>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/assets/scripts/suggest-lang.js?35212621148"></script>
+<link rel="stylesheet" href="/assets/styles/globalnav.css?34212621148" type="text/css" />
+<nav id="globalnav" lang="en-US" dir="ltr" aria-label="Global" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;" data-aa-content-module="global-header">
+	<div class="globalnav-content">
+		<div class="globalnav-item globalnav-menuback"><button aria-label="Main menu" class="globalnav-menuback-button"><span class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+						<path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path>
+					</svg></span></button></div>
+		<ul id="globalnav-list" class="globalnav-list">
+			<li class="
+	globalnav-item
+	globalnav-item-apple
+	ac-gn-item
+	ac-gn-apple
+">
+				<a href="/" aria-label="Apple Developer" class="globalnav-link globalnav-link-apple ac-gn-link ac-gn-link-apple-developer" id="ac-gn-firstfocus-small">
+					<span class="ac-gn-link-text globalnav-link-text">Apple Developer</span>
+				</a>
+			</li>
+			<li class="globalnav-item globalnav-menu">
+				<div class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+					<div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 7;">
+						<div class="
+    globalnav-item
+    globalnav-item-getting-started
+    globalnav-item-menu
+    globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 0;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/get-started/" data-topnav-flyout-trigger-compact="true" aria-label="Get Started" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-getting-started">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Get Started</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-getting-started" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-getting-started" aria-label="Get Started menu" data-topnav-flyout-trigger-regular="true">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-getting-started" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-getting-started" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 4;">
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="apple-getting-started-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Get Started</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-getting-started-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/get-started/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/learn/" class="globalnav-submenu-link">Learn</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/programs/" class="globalnav-submenu-link">Apple Developer Program</a></li>
+											</ul>
+										</div>
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="apple-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Stay Updated</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="apple-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/news/" class="globalnav-submenu-link">Latest News</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/hello/" class="globalnav-submenu-link">Hello Developer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-platforms
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 1;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/platforms/" aria-label="Platforms" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-platforms">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Platforms</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-platforms" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-platforms" aria-label="Platforms menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-platforms" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-platforms" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-apple-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Platforms</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-apple-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/platforms/" class="globalnav-submenu-link">Apple Platforms</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/ios/" class="globalnav-submenu-link">iOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/ipados/" class="globalnav-submenu-link">iPadOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/macos/" class="globalnav-submenu-link">macOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/tvos/" class="globalnav-submenu-link">tvOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 7;"><a href="/visionos/" class="globalnav-submenu-link">visionOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 8;"><a href="/watchos/" class="globalnav-submenu-link">watchOS</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 9;"><a href="/app-store/" class="globalnav-submenu-link">App Store</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="platforms-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="platforms-learn-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/design/" class="globalnav-submenu-link">Design</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/distribute/" class="globalnav-submenu-link">Distribution</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/accessories/" class="globalnav-submenu-link">Accessories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/safari/" class="globalnav-submenu-link">Web<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/apple-home/" class="globalnav-submenu-link">Home</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/carplay/" class="globalnav-submenu-link">CarPlay</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-technologies
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 2;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/technologies/" aria-label="Technologies" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-technologies">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Technologies</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-technologies" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-technologies" aria-label="Technologies menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-technologies" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-technologies" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 254ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 8;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-learn-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Technologies</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-learn-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/technologies/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/swift/" class="globalnav-submenu-link">Swift</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/swiftui/" class="globalnav-submenu-link">SwiftUI</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="technologies-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="technologies-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/accessibility" class="globalnav-submenu-link">Accessibility<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/appintents" class="globalnav-submenu-link">App Intents<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/apple-intelligence/" class="globalnav-submenu-link">Apple Intelligence</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/games/" class="globalnav-submenu-link">Games</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/machine-learning/" class="globalnav-submenu-link">Machine Learning &amp; AI</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/security/" class="globalnav-submenu-link">Security</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/xcode-cloud/" class="globalnav-submenu-link">Xcode Cloud</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-community
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 3;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/community/" aria-label="Community" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-community">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Community</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-community" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-community" aria-label="Community menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-community" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-community" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="community-engage-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Community</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-engage-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/community/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/events/" class="globalnav-submenu-link">Meet with Apple events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/community/events/" class="globalnav-submenu-link">Community-driven events</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="https://opensource.apple.com" class="globalnav-submenu-link">Open Source<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="community-contribute-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="community-contribute-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/wwdc/" class="globalnav-submenu-link">WWDC</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/swift-student-challenge/" class="globalnav-submenu-link">Swift Student Challenge</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/developer-stories/" class="globalnav-submenu-link">Developer Stories</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/app-store/app-store-awards/" class="globalnav-submenu-link">App Store Awards<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/design/awards/" class="globalnav-submenu-link">Apple Design Awards</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/events/developer-centers/" class="globalnav-submenu-link">Apple Developer Centers</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+							    globalnav-item
+							    globalnav-item-documentation
+							    globalnav-item-menu
+							    globalnav-item-submenu
+							" style="--r-globalnav-flyout-item-number: 4;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/documentation/" aria-label="Documentation" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-documentation">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Documentation<span class="loc-en-only"></span></span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-documentation" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-documentation" aria-label="Documentation menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-documentation" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-documentation" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 9;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="docs-explore" style="--r-globalnav-flyout-item-number: 1;">Explore Documentation</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-explore">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/" class="globalnav-submenu-link">Documentation Library<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/TechnologyOverviews" class="globalnav-submenu-link">Technology Overviews<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/SampleCode" class="globalnav-submenu-link">Sample Code<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/human-interface-guidelines/" class="globalnav-submenu-link">Human Interface Guidelines</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/videos/" class="globalnav-submenu-link">Videos</a></li>
+											</ul>
+										</div>
+										<!-- Release Notes -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="docs-release-notes" style="--r-globalnav-flyout-item-number: 1;">Release Notes</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="docs-release-notes">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/documentation/Updates" class="globalnav-submenu-link">Featured Updates<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/documentation/ios-ipados-release-notes" class="globalnav-submenu-link">iPadOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/documentation/macos-release-notes" class="globalnav-submenu-link">macOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/documentation/watchos-release-notes" class="globalnav-submenu-link">watchOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/documentation/visionos-release-notes/" class="globalnav-submenu-link">visionOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 8;"><a href="/documentation/tvos-release-notes" class="globalnav-submenu-link">tvOS<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 9;"><a href="/documentation/Updates/xcode" class="globalnav-submenu-link">Xcode<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-downloads
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 5;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/download/" aria-label="Downloads" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-downloads">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Downloads</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-downloads" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-downloads" aria-label="Downloads menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-downloads" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-downloads" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 6;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-explore-heading" style="--r-globalnav-flyout-item-number: 1;">Explore Downloads</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-explore-heading">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/download/" class="globalnav-submenu-link">All Downloads</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/download/os/" class="globalnav-submenu-link">Operating Systems<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/download/applications/" class="globalnav-submenu-link">Applications<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/design/resources/" class="globalnav-submenu-link">Design Resources</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="downloads-featured-heading" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="downloads-featured-heading">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/xcode/" class="globalnav-submenu-link">Xcode</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/testflight/" class="globalnav-submenu-link">TestFlight</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/fonts/" class="globalnav-submenu-link">Fonts</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/sf-symbols/" class="globalnav-submenu-link">SF Symbols</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/icon-composer/" class="globalnav-submenu-link">Icon Composer</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="
+  globalnav-item
+  globalnav-item-support
+  globalnav-item-menu
+  globalnav-item-submenu
+" style="--r-globalnav-flyout-item-number: 6;">
+							<ul class="globalnav-submenu-trigger-group">
+								<li class="globalnav-submenu-trigger-item">
+									<a href="/support/" aria-label="Support" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-support">
+										<span class="globalnav-link-text-container">
+											<span class="globalnav-link-text">Support</span>
+										</span>
+										<span class="globalnav-link-chevron">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m8.1155 30.358a.6.6 0 1 1 -.831.8653l-7-6.7242a.6.6 0 0 1 -.0045-.8613l7-6.8569a.6.6 0 1 1 .84.8574l-6.5582 6.4238z"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+								<li class="globalnav-submenu-trigger-item">
+									<button id="globalnav-menubutton-link-support" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-support" aria-label="Support menu">
+										<span class="globalnav-image-regular globalnav-submenu-button-icon">
+											<svg height="10" viewBox="0 0 10 10" width="10" xmlns="http://www.w3.org/2000/svg">
+												<path d="m4.6725 6.635-2.655-2.667a.445.445 0 0 1 -.123-.304.4331.4331 0 0 1 .427-.439h.006a.447.447 0 0 1 .316.135l2.357 2.365 2.356-2.365a.458.458 0 0 1 .316-.135.433.433 0 0 1 .433.433v.006a.4189.4189 0 0 1 -.123.3l-2.655 2.671a.4451.4451 0 0 1 -.327.14.464.464 0 0 1 -.328-.14z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact globalnav-submenu-button-icon">
+											<svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7.4382 24.0621-6.5581-6.4238c-.2368-.2319-.2407-.6118-.0088-.8486.2324-.2373.6123-.2407.8486-.0088l7 6.8569c.1157.1138.1807.2695.1802.4316-.001.1621-.0674.3174-.1846.4297l-7 6.7242c-.1162.1118-.2661.1675-.4155.1675-.1577 0-.3149-.062-.4326-.1846-.2295-.2388-.2222-.6187.0171-.8481l6.5537-6.2959z"></path>
+											</svg>
+										</span>
+									</button>
+								</li>
+							</ul>
+							<div id="globalnav-submenu-link-support" class="globalnav-flyout globalnav-submenu" aria-labelledby="globalnav-menubutton-link-support" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: auto; --r-globalnav-flyout-rate: 240ms;">
+								<div class="globalnav-flyout-scroll-container">
+									<div class="globalnav-flyout-content globalnav-submenu-content" style="--r-globalnav-flyout-elevated-group-count: 1; --r-globalnav-flyout-group-total: 2; --r-globalnav-flyout-item-total: 7;">
+										<!-- Explore -->
+										<div class="globalnav-submenu-group globalnav-submenu-group-elevated" style="--r-globalnav-flyout-group-number: 0;">
+
+											<h2 class="globalnav-submenu-header" id="explore-support" style="--r-globalnav-flyout-item-number: 1;">Explore Support</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="explore-support">
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 2;"><a href="/support/" class="globalnav-submenu-link">Overview</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 3;"><a href="/help/" class="globalnav-submenu-link">Help Guides</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 4;"><a href="/forums/" class="globalnav-submenu-link">Developer Forums<span class="loc-en-only"></span></a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 5;"><a href="/feedback-assistant/" class="globalnav-submenu-link">Feedback Assistant</a></li>
+												<li class="globalnav-submenu-list-item-elevated" style="--r-globalnav-flyout-item-number: 6;"><a href="/contact/" class="globalnav-submenu-link">Contact Us</a></li>
+											</ul>
+										</div>
+										<!-- Featured -->
+										<div class="globalnav-submenu-group" style="--r-globalnav-flyout-group-number: 1;">
+
+											<h2 class="globalnav-submenu-header" id="support-help" style="--r-globalnav-flyout-item-number: 1;">Featured</h2>
+											<ul class="globalnav-submenu-list" aria-labelledby="support-help">
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 2;"><a href="/help/account/" class="globalnav-submenu-link">Account Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 3;"><a href="/app-store/review/guidelines/" class="globalnav-submenu-link">App Review Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 4;"><a href="/help/app-store-connect/" class="globalnav-submenu-link">App Store Connect Help</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 5;"><a href="/news/upcoming-requirements/" class="globalnav-submenu-link">Upcoming Requirements</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 6;"><a href="/support/terms/" class="globalnav-submenu-link">Agreements and Guidelines</a></li>
+												<li class="globalnav-submenu-list-item" style="--r-globalnav-flyout-item-number: 7;"><a href="/system-status/" class="globalnav-submenu-link">System Status<span class="loc-en-only"></span></a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Search -->
+			<li data-topnav-flyout-label="Search" class="globalnav-item globalnav-search shift-0-1" data-globalnav-iconflyout-enabled="true">
+				<a role="button" id="globalnav-menubutton-link-search" href="/search/" data-topnav-flyout-trigger-regular="true" data-topnav-flyout-trigger-compact="true" aria-label="Search" class="globalnav-link globalnav-link-search">
+					<span class="globalnav-image-regular">
+						<svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+							<path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+						</svg>
+					</span>
+					<span class="globalnav-image-compact">
+						<svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg">
+							<path d="m16.2294 29.9556-4.1755-4.0821a6.4711 6.4711 0 1 0 -1.2839 1.2625l4.2005 4.1066a.9.9 0 1 0 1.2588-1.287zm-14.5294-8.0017a5.2455 5.2455 0 1 1 5.2455 5.2527 5.2549 5.2549 0 0 1 -5.2455-5.2527z"></path>
+						</svg>
+					</span>
+				</a>
+				<div id="globalnav-submenu-search" aria-labelledby="globalnav-menubutton-link-search" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 388px; --r-globalnav-flyout-rate: 240ms;">
+					<div class="globalnav-flyout-scroll-container">
+						<div class="globalnav-flyout-content globalnav-submenu-content">
+							<form action="/search/" method="get" class="globalnav-searchfield">
+								<div class="globalnav-searchfield-wrapper">
+									<input placeholder="Search" name="q" aria-label="Search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" class="globalnav-searchfield-input">
+									<input id="globalnav-searchfield-src" type="hidden" name="src" value="globalnav">
+									<button aria-label="Clear search" tabindex="-1" type="button" class="globalnav-searchfield-reset" disabled="" aria-hidden="true">
+										<span class="globalnav-image-regular">
+											<svg height="14" viewBox="0 0 14 14" width="14" xmlns="http://www.w3.org/2000/svg">
+												<path d="m7 .0339a6.9661 6.9661 0 1 0 6.9661 6.9661 6.9661 6.9661 0 0 0 -6.9661-6.9661zm2.798 8.9867a.55.55 0 0 1 -.778.7774l-2.02-2.02-2.02 2.02a.55.55 0 0 1 -.7784-.7774l2.0206-2.0206-2.0204-2.02a.55.55 0 0 1 .7782-.7778l2.02 2.02 2.02-2.02a.55.55 0 0 1 .778.7778l-2.0203 2.02z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
+												<path d="m0 8a8.0474 8.0474 0 0 1 7.9922-8 8.0609 8.0609 0 0 1 8.0078 8 8.0541 8.0541 0 0 1 -8 8 8.0541 8.0541 0 0 1 -8-8zm5.6549 3.2863 2.3373-2.353 2.3451 2.353a.6935.6935 0 0 0 .4627.1961.6662.6662 0 0 0 .6667-.6667.6777.6777 0 0 0 -.1961-.4706l-2.3451-2.3373 2.3529-2.3607a.5943.5943 0 0 0 .1961-.4549.66.66 0 0 0 -.6667-.6589.6142.6142 0 0 0 -.447.1961l-2.3686 2.3606-2.353-2.3527a.6152.6152 0 0 0 -.447-.1883.6529.6529 0 0 0 -.6667.651.6264.6264 0 0 0 .1961.4549l2.3451 2.3529-2.3451 2.353a.61.61 0 0 0 -.1961.4549.6661.6661 0 0 0 .6667.6667.6589.6589 0 0 0 .4627-.1961z"></path>
+											</svg>
+										</span>
+									</button>
+									<button aria-label="Submit search" tabindex="-1" aria-hidden="true" type="submit" class="globalnav-searchfield-submit" disabled="">
+										<span class="globalnav-image-regular">
+											<svg height="32" viewBox="0 0 30 32" width="30" xmlns="http://www.w3.org/2000/svg">
+												<path d="m23.3291 23.3066-4.35-4.35c-.0105-.0105-.0247-.0136-.0355-.0235a6.8714 6.8714 0 1 0 -1.5736 1.4969c.0214.0256.03.0575.0542.0815l4.35 4.35a1.1 1.1 0 1 0 1.5557-1.5547zm-15.4507-8.582a5.6031 5.6031 0 1 1 5.603 5.61 5.613 5.613 0 0 1 -5.603-5.61z"></path>
+											</svg>
+										</span>
+										<span class="globalnav-image-compact">
+											<svg width="38" height="40" viewBox="0 0 38 40" xmlns="http://www.w3.org/2000/svg">
+												<path d="m28.6724 27.8633-5.07-5.07c-.0095-.0095-.0224-.0122-.032-.0213a7.9967 7.9967 0 1 0 -1.8711 1.7625c.0254.03.0357.0681.0642.0967l5.07 5.07a1.3 1.3 0 0 0 1.8389-1.8379zm-18.0035-10.0033a6.5447 6.5447 0 1 1 6.545 6.5449 6.5518 6.5518 0 0 1 -6.545-6.5449z"></path>
+											</svg>
+										</span>
+									</button>
+								</div>
+							</form>
+							<div class="globalnav-searchresults">
+								<div class="globalnav-searchresults-current">
+									<div class="globalnav-searchresults-container" style="--r-globalnav-flyout-group-number: 0;">
+
+										<h2 class="globalnav-searchresults-header" style="--r-globalnav-flyout-item-number: 0;">Quick Links</h2>
+										<ul class="globalnav-searchresults-list" role="list">
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 1;">
+												<a class="globalnav-searchresults-list-link" href="/events/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="0" data-label="Events">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Events</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 2;">
+												<a class="globalnav-searchresults-list-link" href="/news/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="1" data-label="News">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">News</span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 3;">
+												<a class="globalnav-searchresults-list-link" href="/forums/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="2" data-label="Forums">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Forums<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 4;">
+												<a class="globalnav-searchresults-list-link" href="/documentation/samplecode/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="3" data-label="Sample Code">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Sample Code<span class="loc-en-only"></span></span>
+												</a>
+											</li>
+											<li class="globalnav-searchresults-list-item" role="listitem" style="--r-globalnav-flyout-item-number: 5;">
+												<a class="globalnav-searchresults-list-link" href="/videos/" data-query="no keyword" data-section="quicklinks" data-items="5" data-index="4" data-label="Videos">
+													<span class="globalnav-searchresults-list-icon">
+														<span class="globalnav-image-regular globalnav-link-image">
+															<svg height="16" viewBox="0 0 9 16" width="9" xmlns="http://www.w3.org/2000/svg">
+																<path d="m8.6124 8.1035-2.99 2.99a.5.5 0 0 1 -.7071-.7071l2.1366-2.1364h-6.316a.5.5 0 0 1 0-1h6.316l-2.1368-2.1367a.5.5 0 0 1 .7071-.7071l2.99 2.99a.5.5 0 0 1 .0002.7073z"></path>
+															</svg>
+														</span>
+														<span class="globalnav-image-compact globalnav-link-image">
+															<svg height="25" viewBox="0 0 13 25" width="13" xmlns="http://www.w3.org/2000/svg">
+																<path d="m12.3577 13.4238-4.4444 4.4444a.6.6 0 0 1 -.8486-.8477l3.37-3.37h-9.3231a.65.65 0 0 1 0-1.3008h9.3232l-3.37-3.37a.6.6 0 0 1 .8486-.8477l4.4444 4.4444a.5989.5989 0 0 1 -.0001.8474z"></path>
+															</svg>
+														</span>
+													</span>
+													<span class="globalnav-searchresults-list-text">Videos</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</li>
+			<!-- Account -->
+			<li id="globalnav-account" class="globalnav-item globalnav-account">
+				<div class="globalnav-account-wrapper">
+					<a href="/account/" aria-label="Account" class="globalnav-link globalnav-link-account">
+						<span class="globalnav-image-regular globalnav-link-image" aria-hidden="true">
+							<svg width="17" height="47" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+						<span class="globalnav-image-compact globalnav-link-image" aria-hidden="true">
+							<svg width="20" height="51" viewBox="0 0 117.045 120" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet">
+								<path fill="currentColor" d="M58.496,109.742c27.503,0 49.825,-22.271 49.825,-49.774c0,-27.503 -22.322,-49.773 -49.825,-49.773c-27.451,0 -49.773,22.27 -49.773,49.773c0,27.503 22.322,49.774 49.773,49.774zM58.496,101.474c-22.945,0 -41.465,-18.561 -41.465,-41.506c0,-22.944 18.52,-41.506 41.465,-41.506c22.945,0 41.506,18.562 41.506,41.506c0,22.945 -18.561,41.506 -41.506,41.506zM91.931,92.156l-0.156,-0.549c-2.433,-7.174 -15.338,-15.037 -33.279,-15.037c-17.92,0 -30.773,7.852 -33.227,15.005l-0.156,0.581c8.825,8.692 23.891,13.762 33.394,13.762c9.575,0 24.525,-5.028 33.424,-13.762zM58.496,68.304c9.398,0.103 16.759,-7.924 16.759,-18.421c0,-9.875 -7.393,-18.048 -16.759,-18.048c-9.314,0 -16.769,8.173 -16.707,18.048c0.052,10.497 7.31,18.317 16.707,18.421z" />
+							</svg>
+						</span>
+					</a>
+				</div>
+			</li>
+		</ul>
+		<div class="globalnav-menutrigger">
+			<button id="globalnav-menutrigger-button" aria-controls="globalnav-list" aria-label="Menu" class="globalnav-menutrigger-button"><svg width="18" height="18" viewBox="0 0 18 18">
+					<polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+						<animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 12, 16 12; 2 9, 16 9; 3.5 15, 15 3.5"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 15, 15 3.5; 2 9, 16 9; 2 12, 16 12"></animate>
+					</polyline>
+					<polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 5, 16 5" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+						<animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 2 5, 16 5; 2 9, 16 9; 3.5 3.5, 15 15"></animate>
+						<animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values=" 3.5 3.5, 15 15; 2 9, 16 9; 2 5, 16 5"></animate>
+					</polyline>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<span style="visibility: hidden; position: absolute; top: 0px; z-index: -1;">&nbsp;</span>
+</nav>
+<!-- <div class="globalnav-placeholder"></div> -->
+<script src="/assets/scripts/ac-globalnav.built.js?35212621148"></script>
+	<!-- metrics -->
+<script>
+	/* RSID: */
+	var s_account="awdappledeveloper"
+</script>	
+<script src="/assets/metrics/scripts/analytics.js"></script>
+<script>
+	s_sections = [
+		{
+			"pattern": "^/documentation",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/library",
+			"channel": "www.documentation.developer"
+		},
+		{
+			"pattern": "^/tutorials",
+			"channel": "www.documentation.developer"
+		},	
+		{
+			"pattern": "human\\-interface\\-guidelines",
+			"channel": "www.hig.developer"
+		},
+		{
+			"pattern": "/testflight/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/support/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/help/app\\-store\\-connect/",
+			"channel": "www.appstoreconnect.developer"
+		},
+		{
+			"pattern": "/wwdc/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/wwdc\\d{2}/",
+			"channel": "www.wwdc.developer"
+		},
+		{
+			"pattern": "/videos/",
+			"channel": "www.videos.developer"
+		},
+		{
+			"pattern": "^/account",
+			"channel": "www.account.developer"
+		},
+		{
+			"pattern": "downloads?",
+			"channel": "www.download.developer"
+		},
+		{
+			"pattern": "/localization/",
+			"channel": "www.appstore.developer"
+		},	
+		{
+			"pattern": "/app\\-store/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/in\\-app\\-purchase/",
+			"channel": "www.appstore.developer"
+		},
+		{
+			"pattern": "/cn/",
+			"channel": "www.cn.developer"
+		},
+		{
+			"pattern": "/jp/",
+			"channel": "www.jp.developer"
+		},
+		{
+			"pattern": "/kr/",
+			"channel": "www.kr.developer"
+		},
+		{
+			"pattern": "/de/",
+			"channel": "www.de.developer"
+		},
+		{
+			"pattern": "/la/",
+			"channel": "www.la.developer"
+		},
+		{
+			"pattern": "/fr/",
+			"channel": "www.fr.developer"
+		},
+		{
+			"pattern": "/it/",
+			"channel": "www.it.developer"
+		},
+		{
+			"pattern": "/br/",
+			"channel": "www.br.developer"
+		}
+	];
+	
+	s.pageName= AC && AC.Tracking && AC.Tracking.pageName();
+	s.channel="www.en.developer";
+	
+	s_sections.forEach((s_section) => {
+		var regex = new RegExp(s_section.pattern);
+		
+		if(location.pathname.search(regex) !== -1) {
+			s.channel=s_section.channel;
+		}
+	});
+	
+	/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+	var s_code=s.t();if(s_code)document.write(s_code)
+</script>
+<!-- /metrics -->
+
+	<link rel="stylesheet" property="stylesheet" href="/assets/styles/localnav.css" type="text/css" />
+<input type="checkbox" id="localnav-menustate" class="localnav-menustate"/>
+<nav id="localnav" class="localnav localnav-scrim" data-sticky role="navigation">
+	<div class="localnav-wrapper">
+		<div class="localnav-background"></div>
+		<div class="localnav-content">
+			<h2 class="localnav-title">
+				<a href="/videos/">Videos</a>
+			</h2>
+
+			<div class="localnav-menu">
+				<a href="#localnav-menustate" class="localnav-menucta-anchor localnav-menucta-anchor-open" id="localnav-menustate-open">
+					<span class="localnav-menucta-anchor-label">Open Menu</span>
+				</a>
+				<a href="#" class="localnav-menucta-anchor localnav-menucta-anchor-close" id="localnav-menustate-close">
+					<span class="localnav-menucta-anchor-label">Close Menu</span>
+				</a>
+				<div class="localnav-menu-tray">
+					<ul class="localnav-menu-items">
+						<li class="localnav-menu-item">
+							<a href="/videos/" class="localnav-menu-link">Collections</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/all-videos/" class="localnav-menu-link">All Videos</a>
+						</li>
+						<li class="localnav-menu-item">
+							<a href="/videos/about/" class="localnav-menu-link">About</a>
+						</li>
+					</ul>
+				</div>
+				<div class="localnav-actions localnav-actions-center">
+					<div class="localnav-action localnav-action-menucta" aria-hidden="true">
+						<label for="localnav-menustate" class="localnav-menucta">
+							<span class="localnav-menucta-chevron"></span>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>
+<label id="localnav-curtain" for="localnav-menustate"></label>
+<script src="/assets/scripts/ac-localnav.built.js"></script>
+<script type="text/javascript" src="/assets/scripts/localnav.js"></script>
+	<main id="main" class="main " role="main">
+
+		<section >
+
+			<div class="section-content">
+								<section class="row">
+					<section class="column large-12 small-12  padding-top-small large-centered no-padding-bottom">
+						<!-- back link -->
+						<p class="back-link smaller">
+														<a class="icon icon-before icon-chevronleft" href="/videos/">More Videos</a>
+													</p>
+					</section>
+				</section>
+								
+				<!-- video player -->
+				<section class="video-wrapper row">
+					<section class="column large-12 small-12  padding-top-small padding-bottom-small large-centered">
+												<div class="developer-video-player">
+							<div id="video-status-overlay" class="developer-video-overlay" style="display: none">
+								<div class="video-status-content">
+									<div id="video-status-text"></div>
+									<img class="video-status-icon" id="icon-backward" src="/assets/elements/icons/symbols/gobackward5.svg" style="display: none" />
+									<img class="video-status-icon" id="icon-forward" src="/assets/elements/icons/symbols/goforward5.svg" style="display: none" />
+								</div>
+							</div>
+							<video id="video" class="video large-centered" poster="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/10029/10029_wide_900x506_2x.jpg" controls="" preload="none" src="https://devstreaming-cdn.apple.com/videos/wwdc/2025/344/6/d83ce906-0fb6-484b-a0f2-4f678161d5b8/cmaf.m3u8" data-id="wwdc2025-344" data-locale="en" data-hero-source="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/10029/10029_wide_900x506_2x.jpg"></video>
+						</div>
+						<div class="no-video-banner hidden">
+							<div class="no-video-copy">
+								<img src="https://devimages-cdn.apple.com/wwdc-services/images/3055294D-836B-4513-B7B0-0BC5666246B0/10029/10029_wide_900x506_2x.jpg" style="width:100%">
+							</div>
+							</span>
+						</div>
+
+											</section>
+				</section>
+
+			</section>
+
+		</section>
+
+		<section class="bg-light padding-top-small padding-bottom">
+
+			<div class="section-content">
+		
+			<!-- tab menu -->
+			<section class="tab-menu row divider-bottom">
+
+				<section class="column large-11 small-12  padding-top-small padding-bottom-small large-centered tab-menu-container">
+										 
+																 
+																					 
+																					 
+																					 
+																					 
+																					 
+																					 
+															<ul class="tabs">
+						
+						<li class="tab"
+							data-supplement-id="details"
+							data-language-code="en"
+							data-video-id="wwdc2025-344"
+													>
+							<a href="#">
+								<span class="smaller">
+									About
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="summary"
+							data-language-code="en"
+							data-video-id="wwdc2025-344"
+						>
+							<a href="#">
+								<span class="smaller">
+									Summary
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="transcript"
+							data-language-code="en"
+							data-video-id="wwdc2025-344"
+						>
+							<a href="#">
+								<span class="smaller">
+									Transcript
+								</span>
+							</a>
+						</li>
+						
+												<li class="tab"
+							data-supplement-id="sample-code"
+							data-language-code="en"
+							data-video-id="wwdc2025-344"
+						>
+							<a href="#">
+								<span class="smaller">
+									Code
+								</span>
+							</a>
+						</li>
+												
+					</ul>
+									</section>
+
+			</section>
+
+			<!-- supplements -->
+			<section class="row">
+
+				<section class="column large-11 small-12  large-centered no-padding-top no-padding-bottom">
+
+					<ul class="supplements hidden">
+
+						<!-- details -->
+						<li class="supplement details " data-supplement-id="details">
+							
+							<div class="badge-available-on-wrapper">
+																<h1>Record, replay, and review: UI automation with Xcode</h1>
+							</div>
+
+							<p>Learn to record, run, and maintain XCUIAutomation tests in Xcode. Replay your XCTest UI tests in dozens of locales, device types, and system conditions using test plan configurations. Review your test results using the Xcode test report, and download screenshots and videos of your runs. We'll also cover best practices for preparing your app for automation with Accessibility and writing stable, high-quality automation code.</p>
+
+															
+								<h2>Chapters</h2>
+								<ul class="no-bullet chapter-list">
+																	<li class="chapter-item" data-start-time="0">0:00 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=0" data-start-time="0" data-chapter-end-time="238" data-chapter-lenght="238" data-chapter-index="1">Introduction and agenda</a></li>
+																	<li class="chapter-item" data-start-time="238">3:58 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=238" data-start-time="238" data-chapter-end-time="386" data-chapter-lenght="148" data-chapter-index="2">UI automation overview</a></li>
+																	<li class="chapter-item" data-start-time="386">6:26 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=386" data-start-time="386" data-chapter-end-time="692" data-chapter-lenght="306" data-chapter-index="3">Prepare your app for automation</a></li>
+																	<li class="chapter-item" data-start-time="692">11:32 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=692" data-start-time="692" data-chapter-end-time="1050" data-chapter-lenght="358" data-chapter-index="4">Record your interactions</a></li>
+																	<li class="chapter-item" data-start-time="1050">17:30 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=1050" data-start-time="1050" data-chapter-end-time="1254" data-chapter-lenght="204" data-chapter-index="5">Replay in multiple configurations</a></li>
+																	<li class="chapter-item" data-start-time="1254">20:54 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=1254" data-start-time="1254" data-chapter-end-time="1456" data-chapter-lenght="202" data-chapter-index="6">Review videos and results</a></li>
+																	<li class="chapter-item" data-start-time="1456">24:16 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=1456" data-start-time="1456" data-chapter-end-time="1481" data-chapter-lenght="25" data-chapter-index="7">Next steps</a></li>
+																</ul>
+							
+														<h2>Resources</h2>
+
+							<ul class="links small">
+																																					<li class="document"><a href="https://developer.apple.com/documentation/Accessibility/performing-accessibility-testing-for-your-app" target="_blank">Performing accessibility testing for your app</a></li>
+																																							<li class="document"><a href="https://developer.apple.com/documentation/Xcode/organizing-tests-to-improve-feedback" target="_blank">Improving code assessment by organizing tests into test plans</a></li>
+																																							<li class="download"><a href="https://developer.apple.com/documentation/Accessibility/delivering_an_exceptional_accessibility_experience" target="_blank">Delivering an exceptional accessibility experience</a></li>
+																											
+																	<li class="download">
+										<ul class="options">
+																						<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2025/344/6/d83ce906-0fb6-484b-a0f2-4f678161d5b8/downloads/wwdc2025-344_hd.mp4?dl=1">HD Video</a></li>
+																																	<li><a href="https://devstreaming-cdn.apple.com/videos/wwdc/2025/344/6/d83ce906-0fb6-484b-a0f2-4f678161d5b8/downloads/wwdc2025-344_sd.mp4?dl=1">SD Video</a></li>
+																					</ul>
+									</li>
+																
+															</ul>
+							
+														<div class="divider-top margin-top-small padding-bottom-small"></div>
+							<h2>Related Videos</h2>
+														<h4>WWDC24</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2024/10179">Meet Swift Testing</a>
+										</li>
+																	</ul>
+														<h4>WWDC23</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2023/10036">Build accessible apps with SwiftUI and UIKit</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2023/10278">Create practical workflows in Xcode Cloud</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2023/10175">Fix failures faster with Xcode test reports</a>
+										</li>
+																			<li class="video">
+											<a href="/videos/play/wwdc2023/10035">Perform accessibility audits for your app</a>
+										</li>
+																	</ul>
+														<h4>WWDC22</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2022/110361">Author fast and reliable tests for Xcode Cloud</a>
+										</li>
+																	</ul>
+														<h4>WWDC21</h4>
+								<ul class="links small">
+																			<li class="video">
+											<a href="/videos/play/wwdc2021/10119">SwiftUI Accessibility: Beyond the basics</a>
+										</li>
+																	</ul>
+														
+						</li>
+
+						<!-- transcript -->
+						<li class="supplement transcript" data-supplement-id="transcript" data-shortcut-base-url="/videos/play/wwdc2025/344/">
+							<div class="grid grid-gutterless margin-bottom-small">
+								<div class="grid-item large-span-11 medium-span-11 small-span-11">
+									<div class="form-textbox form-textbox-with-lefticon form-textbox-with-righticon">
+										<input type="text" id="transcript-search-box" class="transcript-search searchbar form-textbox-input" aria-labelledby="textbox-label"  />
+										<span class="form-textbox-label" id="textbox-label" aria-hidden="true">Search this video…</span>
+										<div class="form-textbox-lefticon form-icons-focusable">
+											<span class="form-icons form-icons-search15"></span>
+										</div>
+									</div>
+								</div>
+								<div class="grid-item large-span-1 medium-span-1 small-span-1">									
+									<div style="font-size:34px" id="get-transcript">
+										<sf-symbol name="arrow.down.document" weight="light" scale="small" mode="hierarchical"></sf-symbol>
+									</div>
+
+								</div>
+							</div>
+
+							<section id="transcript-content">
+								<p><span class="sentence"><span data-start="6.0">Hey, I’m Max, and I’m an engineer on the Xcode team. </span></span><span class="sentence"><span data-start="10.0">There are so many awesome features and experiences inside of Xcode, </span></span><span class="sentence"><span data-start="14.0">it can be overwhelming. </span></span><span class="sentence"><span data-start="15.0">For example, did you know it’s possible to watch your app run on dozens of devices, </span></span><span class="sentence"><span data-start="20.0">languages, and configurations with one click? </span></span><span class="sentence"><span data-start="23.0">And on top of that, </span></span><span class="sentence"><span data-start="24.0">you can get a full quality video recording of every single run. </span></span><span class="sentence"><span data-start="27.0">Well, that’s totally possible with the power of UI automation in Xcode. </span></span><span class="sentence"><span data-start="31.0">Let's take a look at how that works. </span></span><span class="sentence"><span data-start="33.0">First, we’ll cover an overview of UI automation. </span></span><span class="sentence"><span data-start="37.0">Then we’ll prepare your app, record your interactions as automation code, </span></span><span class="sentence"><span data-start="43.0">replay the automation across several devices and languages, </span></span><span class="sentence"><span data-start="46.0">and finally, watch video recordings of the results </span></span><span class="sentence"><span data-start="49.0">and see a report about whether each run passed or failed.</p><p></span></span><span class="sentence"><span data-start="54.0">Let’s start with an overview of how UI automation works.</p><p></span></span><span class="sentence"><span data-start="58.0">Inside Xcode, we have two testing frameworks: Swift Testing and XCTest. </span></span><span class="sentence"><span data-start="63.0">Both frameworks are capable of quickly testing your app </span></span><span class="sentence"><span data-start="66.0">and your source code in many configurations.</p><p></span></span><span class="sentence"><span data-start="70.0">When you import XCTest, </span></span><span class="sentence"><span data-start="72.0">a framework called XCUIAutomation is automatically included. </span></span><span class="sentence"><span data-start="76.0">XCUIAutomation can be used to automate your app </span></span><span class="sentence"><span data-start="79.0">and interact with it like a person does. </span></span><span class="sentence"><span data-start="81.0">These frameworks work together to provide a complete app testing suite, </span></span><span class="sentence"><span data-start="85.0">and if you ask me, I think that’s pretty sweet.</p><p></span></span><span class="sentence"><span data-start="89.0">A complete app testing suite is usually comprised of both unit </span></span><span class="sentence"><span data-start="92.0">and UI automation tests. </span></span><span class="sentence"><span data-start="94.0">Unit tests test your app’s logic and models, and with Swift testing, </span></span><span class="sentence"><span data-start="98.0">it’s possible to run tests on frameworks </span></span><span class="sentence"><span data-start="101.0">and Swift packages that don’t even have a user interface.</p><p></span></span><span class="sentence"><span data-start="105.0">Meanwhile, UI automation tests validate your app’s user experience, </span></span><span class="sentence"><span data-start="109.0">as well as its integration with Apple hardware </span></span><span class="sentence"><span data-start="112.0">and the behavior of common workflows.</p><p></span></span><span class="sentence"><span data-start="115.0">Generally, your test suite will have more unit tests than UI tests, </span></span><span class="sentence"><span data-start="119.0">and you want to aim for full coverage of your code. </span></span><span class="sentence"><span data-start="122.0">But UI automation tests let you see how your app looks, </span></span><span class="sentence"><span data-start="125.0">behaves, and integrates with the rest of the operating system. </span></span><span class="sentence"><span data-start="129.0">There are so many benefits to doing this.</p><p></span></span><span class="sentence"><span data-start="132.0">For example, you can test your app as a person would with gestures like taps, </span></span><span class="sentence"><span data-start="136.0">swipes and clicks. </span></span><span class="sentence"><span data-start="138.0">You can understand how your app is perceived </span></span><span class="sentence"><span data-start="140.0">by people who use assistive technologies </span></span><span class="sentence"><span data-start="142.0">like VoiceOver, Voice Control, and Dynamic Type.</p><p></span></span><span class="sentence"><span data-start="146.0">You can view your app running </span></span><span class="sentence"><span data-start="148.0">on all of the languages and regions that it supports </span></span><span class="sentence"><span data-start="150.0">and focus on languages that have large effects on the look of your app, </span></span><span class="sentence"><span data-start="154.0">like languages with longer strings and languages with a right-to-left layout. </span></span><span class="sentence"><span data-start="159.0">You can test your app’s integration with Apple hardware features, </span></span><span class="sentence"><span data-start="162.0">like the Action button, camera button, </span></span><span class="sentence"><span data-start="164.0">Apple TV remote, and Apple Watch’s Digital Crown. </span></span><span class="sentence"><span data-start="168.0">And finally, you can test your app’s launch performance, </span></span><span class="sentence"><span data-start="171.0">which is a key metric in understanding how quickly people can get started </span></span><span class="sentence"><span data-start="174.0">using your app. </span></span><span class="sentence"><span data-start="176.0">To set up a UI automation workflow, there are three key phases: </span></span><span class="sentence"><span data-start="180.0">record, replay, and review.</p><p></span></span><span class="sentence"><span data-start="183.0">First, record your interactions like taps, swipes, and hardware button presses, </span></span><span class="sentence"><span data-start="189.0">then watch Xcode automatically write those as code. </span></span><span class="sentence"><span data-start="192.0">Then, replay your interactions across multiple devices, </span></span><span class="sentence"><span data-start="196.0">languages, regions, and device orientations, </span></span><span class="sentence"><span data-start="199.0">both on your devices and in Xcode Cloud. </span></span><span class="sentence"><span data-start="202.0">Finally, review videos and results of your app running </span></span><span class="sentence"><span data-start="206.0">in all of those configurations and see which ones passed </span></span><span class="sentence"><span data-start="210.0">and which ones failed.</p><p></span></span><span class="sentence"><span data-start="212.0">UI automation is supported on all Apple platforms: </span></span><span class="sentence"><span data-start="215.0">iOS, iPadOS, macOS, watchOS, tvOS, and visionOS (Designed for iPad). </span></span><span class="sentence"><span data-start="222.0">The same automation can even run on multiple platforms. </span></span><span class="sentence"><span data-start="225.0">So it’s possible to build an automation once </span></span><span class="sentence"><span data-start="228.0">and run it on all your supported devices. </span></span><span class="sentence"><span data-start="230.0">That means you can see how your app runs on Mac, iPhone and Vision Pro </span></span><span class="sentence"><span data-start="235.0">with one click and no code changes. </span></span><span class="sentence"><span data-start="238.0">Let’s briefly go over how UI automation works.</p><p></span></span><span class="sentence"><span data-start="241.0">UI automation interacts with your app as a person does </span></span><span class="sentence"><span data-start="244.0">using gestures and hardware events. </span></span><span class="sentence"><span data-start="247.0">Automation runs completely independently from your app, </span></span><span class="sentence"><span data-start="250.0">so your app models and data are not directly accessible.</p><p></span></span><span class="sentence"><span data-start="255.0">UI automation tells the operating system which gestures to perform, </span></span><span class="sentence"><span data-start="259.0">then synchronously waits for them to complete one at a time.</p><p></span></span><span class="sentence"><span data-start="264.0">These actions include launching your app, interacting with buttons and navigation, </span></span><span class="sentence"><span data-start="268.0">setting system state like Dark Mode, </span></span><span class="sentence"><span data-start="270.0">and even setting a simulated location for the device if you wanted to. </span></span><span class="sentence"><span data-start="275.0">At Apple, accessibility is one of our core values. </span></span><span class="sentence"><span data-start="278.0">Apple’s assistive technologies make sure that everyone can use your app </span></span><span class="sentence"><span data-start="282.0">regardless of any physical, visual, audible or motor impairment. </span></span><span class="sentence"><span data-start="287.0">We work really hard to ensure that most of these technologies </span></span><span class="sentence"><span data-start="290.0">work with your app by default, </span></span><span class="sentence"><span data-start="292.0">with no work needed from you as a developer. </span></span><span class="sentence"><span data-start="294.0">That said, adding additional support can enrich your app’s experience </span></span><span class="sentence"><span data-start="299.0">and make it even easier to automate. </span></span><span class="sentence"><span data-start="302.0">The thing is, accessibility is the underlying framework </span></span><span class="sentence"><span data-start="305.0">that powers UI automation. </span></span><span class="sentence"><span data-start="306.0">Having a great accessibility experience </span></span><span class="sentence"><span data-start="309.0">means you get a great UI automation experience too.</p><p></span></span><span class="sentence"><span data-start="312.0">Accessibility provides information directly to UI automation, </span></span><span class="sentence"><span data-start="315.0">such as element types, labels, values and frames </span></span><span class="sentence"><span data-start="320.0">but what accessibility sees </span></span><span class="sentence"><span data-start="321.0">is not necessarily one-to-one with what you see as a person.</p><p></span></span><span class="sentence"><span data-start="326.0">Let’s take a look at an example. </span></span><span class="sentence"><span data-start="328.0">On this screen, the Great Barrier Reef button is visible in the UI </span></span><span class="sentence"><span data-start="333.0">but accessibility can see even more than that. </span></span><span class="sentence"><span data-start="336.0">Sure, accessibility can see the elements type and label </span></span><span class="sentence"><span data-start="339.0">and expose them to UI automation </span></span><span class="sentence"><span data-start="341.0">but the identifier property is also exposed. </span></span><span class="sentence"><span data-start="345.0">The accessibility identifier can be used to describe any element on screen uniquely, </span></span><span class="sentence"><span data-start="349.0">relative to all the elements around it. </span></span><span class="sentence"><span data-start="352.0">The identifier is not designed to be localized, </span></span><span class="sentence"><span data-start="355.0">so you can use it to refer to the same UI element in any language or device.</p><p></span></span><span class="sentence"><span data-start="360.0">For checkboxes and other stateful elements, </span></span><span class="sentence"><span data-start="363.0">a value property can be used. </span></span><span class="sentence"><span data-start="365.0">This reveals the element’s current state to both accessibility and UI automation.</p><p></span></span><span class="sentence"><span data-start="371.0">To learn way more about accessibility, </span></span><span class="sentence"><span data-start="374.0">check out “Build accessible apps with SwiftUI and UIKit” from WWDC23, </span></span><span class="sentence"><span data-start="380.0">or “SwiftUI Accessibility: Beyond the basics” from WWDC21.</p><p></span></span><span class="sentence"><span data-start="385.0">Now that we’ve explored how a UI automation works with accessibility, </span></span><span class="sentence"><span data-start="389.0">let’s prepare your app automation.</p><p></span></span><span class="sentence"><span data-start="392.0">First, we’ll add accessibility identifiers. </span></span><span class="sentence"><span data-start="395.0">Then we’ll do a quick review of your app’s accessibility. </span></span><span class="sentence"><span data-start="399.0">And finally, we’ll add a new UI testing target </span></span><span class="sentence"><span data-start="402.0">to get ready to record our interactions as code. </span></span><span class="sentence"><span data-start="405.0">Before we dive in, it's worth noting </span></span><span class="sentence"><span data-start="407.0">that your app already fully supports UI automation and UI recording out of the box </span></span><span class="sentence"><span data-start="412.0">with no work needed from you as a developer. </span></span><span class="sentence"><span data-start="415.0">The steps we’re about to cover are not required </span></span><span class="sentence"><span data-start="418.0">but they can lead to better and higher-quality results. </span></span><span class="sentence"><span data-start="422.0">Adding accessibility identifiers can be done in your view code </span></span><span class="sentence"><span data-start="425.0">written in SwiftUI, UIKit or AppKit. </span></span><span class="sentence"><span data-start="428.0">Accessibility identifiers are the best way to uniquely identify </span></span><span class="sentence"><span data-start="432.0">any element in your app for automation. </span></span><span class="sentence"><span data-start="435.0">It’s a good idea to add accessibility identifiers </span></span><span class="sentence"><span data-start="438.0">to elements with localized strings or dynamic content. </span></span><span class="sentence"><span data-start="441.0">That includes content found in any of your data models </span></span><span class="sentence"><span data-start="444.0">or content that’s downloaded from the internet.</p><p></span></span><span class="sentence"><span data-start="447.0">Good identifiers are unique within your entire app, </span></span><span class="sentence"><span data-start="451.0">descriptive enough to detail the element that they are on, </span></span><span class="sentence"><span data-start="455.0">and static, not reacting to changes in content.</p><p></span></span><span class="sentence"><span data-start="459.0">While titles and descriptions might change, good identifiers always describe </span></span><span class="sentence"><span data-start="463.0">the contents of the element they are attached to. </span></span><span class="sentence"><span data-start="466.0">That way, we can be sure my lovely landmarks stick around forever.</p><p></span></span><span class="sentence"><span data-start="472.0">In SwiftUI, you can add the accessibilityIdentifier modifier </span></span><span class="sentence"><span data-start="476.0">to any UI element. </span></span><span class="sentence"><span data-start="478.0">It will be recognized as long as your view </span></span><span class="sentence"><span data-start="480.0">and its parent views are not hidden from accessibility.</p><p></span></span><span class="sentence"><span data-start="484.0">It’s a good idea to make identifiers specific to an instance of a view, </span></span><span class="sentence"><span data-start="488.0">especially for views that are used many times in your app. </span></span><span class="sentence"><span data-start="492.0">In this example, we use the landmark’s id property </span></span><span class="sentence"><span data-start="495.0">to make the identifier unique for each one.</p><p></span></span><span class="sentence"><span data-start="499.0">In UIKit, the accessibilityIdentifier property </span></span><span class="sentence"><span data-start="502.0">can be set on any UIView as long as the view is an accessibility element. </span></span><span class="sentence"><span data-start="507.0">Most UI views, like controls, text and images, </span></span><span class="sentence"><span data-start="510.0">are accessibility elements by default </span></span><span class="sentence"><span data-start="513.0">so usually no work is needed to do this.</p><p></span></span><span class="sentence"><span data-start="516.0">Properties like accessibilityLabel, accessibilityTraits </span></span><span class="sentence"><span data-start="520.0">and accessibilityValue are useful to assistive technologies like VoiceOver </span></span><span class="sentence"><span data-start="524.0">and are also useful to UI automation.</p><p></span></span><span class="sentence"><span data-start="528.0">However, the accessibilityIdentifier property </span></span><span class="sentence"><span data-start="531.0">is not read out loud by VoiceOver </span></span><span class="sentence"><span data-start="533.0">and is not exposed to anyone using your app. </span></span><span class="sentence"><span data-start="536.0">This makes it a useful way to provide information </span></span><span class="sentence"><span data-start="539.0">that is only useful to automation, </span></span><span class="sentence"><span data-start="541.0">like the index of a table cell or the symbol name of an image. </span></span><span class="sentence"><span data-start="545.0">I can even have the coding assistant in Xcode </span></span><span class="sentence"><span data-start="548.0">add accessibility identifiers for me. </span></span><span class="sentence"><span data-start="550.0">For example, I can write, </span></span><span class="sentence"><span data-start="552.0">“Add accessibility identifiers to the relevant parts of this view”, </span></span><span class="sentence"><span data-start="556.0">and it will just happen. </span></span><span class="sentence"><span data-start="557.0">The coding assistant even knows how to use the id property on a landmark </span></span><span class="sentence"><span data-start="561.0">to make each identifier completely unique. </span></span><span class="sentence"><span data-start="564.0">Pretty cool. </span></span><span class="sentence"><span data-start="566.0">Reviewing your app’s overall accessibility behavior </span></span><span class="sentence"><span data-start="568.0">is a good idea before starting UI recording. </span></span><span class="sentence"><span data-start="571.0">It’s like flossing before going to the dentist. </span></span><span class="sentence"><span data-start="573.0">You’re going to know exactly how well you’ve been doing soon. </span></span><span class="sentence"><span data-start="575.0">This will just give you a good preview of it. </span></span><span class="sentence"><span data-start="578.0">Xcode ships with an app called Accessibility Inspector, </span></span><span class="sentence"><span data-start="581.0">which lets you find, diagnose and fix accessibility issues. </span></span><span class="sentence"><span data-start="585.0">The Inspector can be launched from the Xcode top-level menu </span></span><span class="sentence"><span data-start="588.0">under Open Developer Tool. </span></span><span class="sentence"><span data-start="591.0">It can also be launched from Spotlight.</p><p></span></span><span class="sentence"><span data-start="594.0">Accessibility Inspector can list the accessibility values </span></span><span class="sentence"><span data-start="597.0">for any view in your app on any platform. </span></span><span class="sentence"><span data-start="600.0">Simply select the platform you wish to inspect, </span></span><span class="sentence"><span data-start="604.0">then click the Element inspector and interact with the UI element </span></span><span class="sentence"><span data-start="607.0">you want to learn about on that platform. </span></span><span class="sentence"><span data-start="610.0">A list of element properties will be displayed. </span></span><span class="sentence"><span data-start="613.0">Some of them, like the ones in the Basic section, </span></span><span class="sentence"><span data-start="615.0">are really useful to UI automation. </span></span><span class="sentence"><span data-start="618.0">For views that are lacking information, </span></span><span class="sentence"><span data-start="620.0">you may want to change your app’s source code and add some. </span></span><span class="sentence"><span data-start="624.0">You can find out details about each property by clicking a property’s name. </span></span><span class="sentence"><span data-start="628.0">The popover will tell you exactly which property to set, </span></span><span class="sentence"><span data-start="631.0">provide documentation about it and more.</p><p></span></span><span class="sentence"><span data-start="635.0">You can learn even more about accessibility features with our sample code project, </span></span><span class="sentence"><span data-start="640.0">“Delivering an exceptional accessibility experience.” </span></span><span class="sentence"><span data-start="643.0">This project provides some great code examples </span></span><span class="sentence"><span data-start="646.0">for an app that uses many accessibility features </span></span><span class="sentence"><span data-start="649.0">and is really friendly to UI automation. </span></span><span class="sentence"><span data-start="652.0">Also, check out the article, </span></span><span class="sentence"><span data-start="654.0">“Performing accessibility testing for your app” </span></span><span class="sentence"><span data-start="656.0">to learn about ways to check your app’s accessibility </span></span><span class="sentence"><span data-start="659.0">using a bunch of different assistive technologies. </span></span><span class="sentence"><span data-start="662.0">Once we’re ready to start automating, we need to add a new UI testing target </span></span><span class="sentence"><span data-start="666.0">to have somewhere to put our automation code.</p><p></span></span><span class="sentence"><span data-start="670.0">In the project settings view in Xcode, </span></span><span class="sentence"><span data-start="672.0">add a new target with the “plus” button below the targets list.</p><p></span></span><span class="sentence"><span data-start="677.0">Then select UI Testing Bundle from the popover.</p><p></span></span><span class="sentence"><span data-start="682.0">Once you click Finish, a new UI test folder and template </span></span><span class="sentence"><span data-start="685.0">will be added to your project.</p><p></span></span><span class="sentence"><span data-start="687.0">The template has some simple tests to help you get started. </span></span><span class="sentence"><span data-start="691.0">Okay, now we’re ready to magically record all of our interactions as Swift code. </span></span><span class="sentence"><span data-start="696.0">Let’s use iOS Simulator and Xcode for this. </span></span><span class="sentence"><span data-start="699.0">A few years ago, my mom and sister </span></span><span class="sentence"><span data-start="701.0">went on a month-long trip to Australia without me, </span></span><span class="sentence"><span data-start="704.0">and I’m pretty bummed I didn’t get to go with them. </span></span><span class="sentence"><span data-start="706.0">Lucky for me, there's an app for that. </span></span><span class="sentence"><span data-start="708.0">I can use the Landmarks sample project </span></span><span class="sentence"><span data-start="710.0">from this year’s WWDC to plan a vacation of my own. </span></span><span class="sentence"><span data-start="714.0">I’ll record some interactions that plan my trip </span></span><span class="sentence"><span data-start="716.0">so I can ensure that workflow doesn’t break </span></span><span class="sentence"><span data-start="718.0">in future versions of the app. </span></span><span class="sentence"><span data-start="720.0">When I open the UI test source file for the first time, </span></span><span class="sentence"><span data-start="723.0">a popover will appear telling me how I can start a UI recording. </span></span><span class="sentence"><span data-start="727.0">Now, I’ll start a UI recording using the button in the sidebar, </span></span><span class="sentence"><span data-start="730.0">and Xcode will automatically build and relaunch my app in Simulator.</p><p></span></span><span class="sentence"><span data-start="740.0">Now that my app is launched, </span></span><span class="sentence"><span data-start="742.0">I'll go to the collections view.</p><p></span></span><span class="sentence"><span data-start="744.0">As I interact with the app, </span></span><span class="sentence"><span data-start="746.0">the code representing my interactions is recorded in the source editor. </span></span><span class="sentence"><span data-start="750.0">I’ll tap the Plus button to add a new collection </span></span><span class="sentence"><span data-start="752.0">to start planning my own trip to Australia. </span></span><span class="sentence"><span data-start="755.0">Now I’ll tap the Edit button to rename the trip, </span></span><span class="sentence"><span data-start="758.0">and I can rename the trip “Max’s Australian Adventure”.</p><p></span></span><span class="sentence"><span data-start="763.0">Xcode will keep my test up-to-date as I keep typing.</p><p></span></span><span class="sentence"><span data-start="768.0">Now I'll edit the collection of landmarks.</p><p></span></span><span class="sentence"><span data-start="771.0">Just add some Australian landmarks like the Great Barrier Reef </span></span><span class="sentence"><span data-start="774.0">and Uluru and tap the check mark.</p><p></span></span><span class="sentence"><span data-start="777.0">Once I go back to the collections view, </span></span><span class="sentence"><span data-start="779.0">I can see that my collection has been added </span></span><span class="sentence"><span data-start="782.0">with some Australian landmarks included.</p><p></span></span><span class="sentence"><span data-start="784.0">You can stop UI recording with the Stop Run button in Xcode. </span></span><span class="sentence"><span data-start="788.0">After you finish recording, there are a few things you might want to do </span></span><span class="sentence"><span data-start="791.0">to make sure you got the automation you wanted. </span></span><span class="sentence"><span data-start="794.0">First, review the recorded code. </span></span><span class="sentence"><span data-start="796.0">Then add validations using XCTest APIs </span></span><span class="sentence"><span data-start="800.0">to ensure your app is behaving as you expected it to. </span></span><span class="sentence"><span data-start="803.0">And finally, explore other automation APIs </span></span><span class="sentence"><span data-start="806.0">that can make your test even more powerful.</p><p></span></span><span class="sentence"><span data-start="809.0">Let’s review the UI queries that were recorded </span></span><span class="sentence"><span data-start="812.0">and see if I want to make any adjustments.</p><p></span></span><span class="sentence"><span data-start="814.0">Every line of recorded code will have multiple options to address each UI element, </span></span><span class="sentence"><span data-start="819.0">and which one you choose depends on your goals. </span></span><span class="sentence"><span data-start="822.0">You can click the dropdown on each line of source code to see the choices.</p><p></span></span><span class="sentence"><span data-start="827.0">Quick hint, choosing the right one </span></span><span class="sentence"><span data-start="828.0">will help you board your plane to Australia faster.</p><p></span></span><span class="sentence"><span data-start="832.0">We have a few recommendations to help you select from the options.</p><p></span></span><span class="sentence"><span data-start="836.0">For views that have localized strings, like text elements or buttons, </span></span><span class="sentence"><span data-start="840.0">we recommend choosing an accessibility identifier if there is one. </span></span><span class="sentence"><span data-start="844.0">UI recording tries to use the identifier by default if one exists.</p><p></span></span><span class="sentence"><span data-start="849.0">For views that are deeply nested, like text in scroll views, </span></span><span class="sentence"><span data-start="853.0">we recommend choosing the shortest possible query. </span></span><span class="sentence"><span data-start="857.0">This will help your automation stay resilient as your app changes.</p><p></span></span><span class="sentence"><span data-start="862.0">Lastly, for dynamic content that is downloaded from the internet </span></span><span class="sentence"><span data-start="865.0">or content that changes frequently, like timestamps or the temperature, </span></span><span class="sentence"><span data-start="869.0">we recommend using a more generic query </span></span><span class="sentence"><span data-start="872.0">or an accessibility identifier if one is present.</p><p></span></span><span class="sentence"><span data-start="876.0">In this example, we don’t even use an identifier </span></span><span class="sentence"><span data-start="879.0">or any string at all, and we always just refer to the first piece of text.</p><p></span></span><span class="sentence"><span data-start="885.0">Okay, now it's time to make a selection. </span></span><span class="sentence"><span data-start="887.0">I’ll click the line of source code I want to edit to see the options. </span></span><span class="sentence"><span data-start="891.0">All of these queries uniquely identify the element you interacted with, </span></span><span class="sentence"><span data-start="895.0">so there's really no wrong choice. </span></span><span class="sentence"><span data-start="897.0">It’s just about choosing how you want to store a reference to this piece of UI </span></span><span class="sentence"><span data-start="901.0">for the future. </span></span><span class="sentence"><span data-start="902.0">I’ll select the textFields.firstMatch option </span></span><span class="sentence"><span data-start="905.0">to make sure the text field is always tapped in my test </span></span><span class="sentence"><span data-start="908.0">no matter what it’s called. </span></span><span class="sentence"><span data-start="910.0">Double click any of the dropdowns to store this result in your source code. </span></span><span class="sentence"><span data-start="914.0">Now let's quickly rerun my automation </span></span><span class="sentence"><span data-start="916.0">to see if it recorded my actions correctly. </span></span><span class="sentence"><span data-start="919.0">I'll click the test diamond to run it. </span></span><span class="sentence"><span data-start="921.0">While we might be testing your app, </span></span><span class="sentence"><span data-start="923.0">we aren't trying to test your patience. </span></span><span class="sentence"><span data-start="925.0">The automation replay runs really fast.</p><p></span></span><span class="sentence"><span data-start="930.0">The collection gets quickly created with the correct name, </span></span><span class="sentence"><span data-start="933.0">the locations get added, </span></span><span class="sentence"><span data-start="939.0">and the automation passes. </span></span><span class="sentence"><span data-start="941.0">Awesome.  That was way faster than a 19-hour flight. </span></span><span class="sentence"><span data-start="944.0">Now we can add validations to the code to check the expected behavior. </span></span><span class="sentence"><span data-start="949.0">In this example, </span></span><span class="sentence"><span data-start="950.0">I’ll validate that the Great Barrier landmark was added to my collection.</p><p></span></span><span class="sentence"><span data-start="955.0">I can call methods like waitForExistence </span></span><span class="sentence"><span data-start="957.0">to have my automation wait for an element to appear before moving on. </span></span><span class="sentence"><span data-start="962.0">I can also call the more generic method, wait(for:toEqual:) </span></span><span class="sentence"><span data-start="966.0">to validate that any property on an XCUIElement </span></span><span class="sentence"><span data-start="969.0">matches the expected result.</p><p></span></span><span class="sentence"><span data-start="971.0">I can pair both of these methods with XCTAssert statements </span></span><span class="sentence"><span data-start="974.0">from XCTest to fail the test if these methods return false.</p><p></span></span><span class="sentence"><span data-start="980.0">Now, let me go back to my code and quickly add a waitForExistence </span></span><span class="sentence"><span data-start="984.0">on the name of my collection to make sure it’s always there in future runs.</p><p></span></span><span class="sentence"><span data-start="990.0">Now is a good time to explore other automation APIs </span></span><span class="sentence"><span data-start="993.0">to make your code even more powerful.</p><p></span></span><span class="sentence"><span data-start="996.0">It can be useful to use the setup instance method of an XCTestCase </span></span><span class="sentence"><span data-start="1000.0">to make sure the device is in the same state in future runs. </span></span><span class="sentence"><span data-start="1004.0">I can call APIs like orientation, appearance or even simulate a location </span></span><span class="sentence"><span data-start="1009.0">to get my device into the correct state before a run starts.</p><p></span></span><span class="sentence"><span data-start="1014.0">Before launching my app, I can use properties </span></span><span class="sentence"><span data-start="1016.0">like launchArguments and launchEnvironment </span></span><span class="sentence"><span data-start="1019.0">to have my app use those parameters when the launch method is called.</p><p></span></span><span class="sentence"><span data-start="1023.0">If your app supports a custom URL scheme, you can open it </span></span><span class="sentence"><span data-start="1027.0">to a matching URL directly using the XCUIApplication open method.</p><p></span></span><span class="sentence"><span data-start="1032.0">There’s even a global version, </span></span><span class="sentence"><span data-start="1034.0">which opens a URL using the device’s default app for it.</p><p></span></span><span class="sentence"><span data-start="1038.0">Lastly, it’s possible to perform an accessibility audit </span></span><span class="sentence"><span data-start="1041.0">of your app inside a UI test. </span></span><span class="sentence"><span data-start="1044.0">There’s a great session on that called “Perform accessibility audits for your app” </span></span><span class="sentence"><span data-start="1048.0">from WWDC23. </span></span><span class="sentence"><span data-start="1050.0">Now that we’ve recorded our interactions and set up our automation, </span></span><span class="sentence"><span data-start="1054.0">let’s configure the tests to replay in multiple configurations, </span></span><span class="sentence"><span data-start="1057.0">both at-desk and in the cloud. </span></span><span class="sentence"><span data-start="1060.0">It's really useful to add your test to a new or existing test plan. </span></span><span class="sentence"><span data-start="1064.0">Test plans let you include or exclude individual tests, </span></span><span class="sentence"><span data-start="1069.0">set system settings for where and how your tests run, </span></span><span class="sentence"><span data-start="1073.0">and manage test properties like timeouts, repetitions, </span></span><span class="sentence"><span data-start="1077.0">parallelization, execution order and more.</p><p></span></span><span class="sentence"><span data-start="1081.0">Test plans are also associated with a scheme, </span></span><span class="sentence"><span data-start="1083.0">which lets you pair a test plan with specific build settings.</p><p></span></span><span class="sentence"><span data-start="1088.0">You can learn a lot more about this with the article, </span></span><span class="sentence"><span data-start="1090.0">“Improving code assessment by organizing tests into test plans” </span></span><span class="sentence"><span data-start="1094.0">in our developer documentation.</p><p></span></span><span class="sentence"><span data-start="1097.0">In your test plan, you can add or remove tests on the first screen </span></span><span class="sentence"><span data-start="1102.0">or switch to the Configurations tab to make changes to how the test will run.</p><p></span></span><span class="sentence"><span data-start="1107.0">I can set up multiple configurations to run my app in multiple languages.</p><p></span></span><span class="sentence"><span data-start="1112.0">Typically, each locale exists as a separate configuration in your test plan.</p><p></span></span><span class="sentence"><span data-start="1118.0">You can have settings that are focused for a specific locale configuration </span></span><span class="sentence"><span data-start="1122.0">or other settings that are shared across all of them.</p><p></span></span><span class="sentence"><span data-start="1126.0">It can be helpful to include configurations </span></span><span class="sentence"><span data-start="1128.0">for languages with longer strings, like German, </span></span><span class="sentence"><span data-start="1131.0">or right-to-left languages, like Arabic and Hebrew.</p><p></span></span><span class="sentence"><span data-start="1135.0">There are even UI automation-focused settings in the Configurations tab.</p><p></span></span><span class="sentence"><span data-start="1139.0">These include whether to capture a video or screenshots during the run </span></span><span class="sentence"><span data-start="1143.0">and whether any media will be kept afterwards.</p><p></span></span><span class="sentence"><span data-start="1146.0">By default, videos and screenshots are only kept for failing runs, </span></span><span class="sentence"><span data-start="1150.0">to let you review any issues. </span></span><span class="sentence"><span data-start="1153.0">If you want to keep them for all runs, even runs that pass, </span></span><span class="sentence"><span data-start="1156.0">select "On, and keep all". </span></span><span class="sentence"><span data-start="1158.0">This setting would let you keep video recordings for other purposes, </span></span><span class="sentence"><span data-start="1161.0">like documentation, tutorials or marketing. </span></span><span class="sentence"><span data-start="1164.0">There are so many other great settings to explore in the Configurations tab. </span></span><span class="sentence"><span data-start="1169.0">To learn more about them, </span></span><span class="sentence"><span data-start="1170.0">check out “Author fast and reliable tests for Xcode Cloud” from WWDC22.</p><p></span></span><span class="sentence"><span data-start="1177.0">Xcode Cloud is a service built into Xcode that’s also available in App Store Connect. </span></span><span class="sentence"><span data-start="1182.0">It can help you build your app, run tests, upload to the App Store and so much more. </span></span><span class="sentence"><span data-start="1187.0">All of that happens in the cloud </span></span><span class="sentence"><span data-start="1189.0">without you using any of you or your team’s devices. </span></span><span class="sentence"><span data-start="1193.0">I think you’ll find that when it comes to Xcode Cloud, it’s all sun and games. </span></span><span class="sentence"><span data-start="1197.0">For the Landmarks app, we’ve configured an Xcode Cloud workflow </span></span><span class="sentence"><span data-start="1200.0">that runs all of the UI automations I just wrote, </span></span><span class="sentence"><span data-start="1202.0">using the test plan I just created. </span></span><span class="sentence"><span data-start="1205.0">This plan will run the same way in the cloud as it was run on my simulator, </span></span><span class="sentence"><span data-start="1209.0">on any number of devices and configurations like English, </span></span><span class="sentence"><span data-start="1212.0">Arabic, Hebrew, and German on iPhone and iPad.</p><p></span></span><span class="sentence"><span data-start="1217.0">You can view a history of your Xcode Cloud runs from within Xcode </span></span><span class="sentence"><span data-start="1221.0">or in the Xcode Cloud section of App Store Connect. </span></span><span class="sentence"><span data-start="1224.0">There, you can see an overview of build information, logs, </span></span><span class="sentence"><span data-start="1228.0">failure descriptions and more.</p><p></span></span><span class="sentence"><span data-start="1231.0">Using Xcode Cloud, my entire team can see a history of my runs </span></span><span class="sentence"><span data-start="1234.0">and download results and video recordings from them. </span></span><span class="sentence"><span data-start="1237.0">They can do that even if I’m literally in the clouds, </span></span><span class="sentence"><span data-start="1240.0">and by that I mean on my flight to Sydney.</p><p></span></span><span class="sentence"><span data-start="1244.0">There’s so much more to learn about Xcode Cloud. </span></span><span class="sentence"><span data-start="1246.0">For more advanced configurations, </span></span><span class="sentence"><span data-start="1248.0">check out “Create practical workflows in Xcode Cloud” from WWDC23. </span></span><span class="sentence"><span data-start="1254.0">Now that we’ve run our recorded tests using a test plan in multiple configurations, </span></span><span class="sentence"><span data-start="1258.0">we can review the results and the video recordings using the test report. </span></span><span class="sentence"><span data-start="1262.0">The Xcode test report has some great tools to help you view, understand </span></span><span class="sentence"><span data-start="1266.0">and diagnose your test results. </span></span><span class="sentence"><span data-start="1268.0">It looks like one of our runs failed from the automation I just ran. </span></span><span class="sentence"><span data-start="1271.0">Guess I can’t pack my bags for Australia just yet.</p><p></span></span><span class="sentence"><span data-start="1275.0">To navigate to my failing test, I’ll click the Test button, </span></span><span class="sentence"><span data-start="1278.0">then I’ll double click the failing run </span></span><span class="sentence"><span data-start="1280.0">to see a video recording and a description of what just happened.</p><p></span></span><span class="sentence"><span data-start="1284.0">I can see all of the runs in this test in the runs drop-down. </span></span><span class="sentence"><span data-start="1287.0">This lets me quickly switch between video recordings </span></span><span class="sentence"><span data-start="1290.0">of my test running in different configurations, </span></span><span class="sentence"><span data-start="1292.0">like different languages. </span></span><span class="sentence"><span data-start="1294.0">Also, fun fact, I can download the video </span></span><span class="sentence"><span data-start="1297.0">by using a secondary click and choosing Save.</p><p></span></span><span class="sentence"><span data-start="1301.0">I’ll press Play to start video playback.</p><p></span></span><span class="sentence"><span data-start="1306.0">As the video plays, </span></span><span class="sentence"><span data-start="1307.0">dots showing UI interactions are overlayed on top of the video. </span></span><span class="sentence"><span data-start="1311.0">These actions are also represented in the timeline below as dots.</p><p></span></span><span class="sentence"><span data-start="1318.0">Looks like there will be a bit of time before my failure, so let’s skip ahead. </span></span><span class="sentence"><span data-start="1322.0">I’ll jump straight to the failure moment using the failure diamond on the timeline.</p><p></span></span><span class="sentence"><span data-start="1328.0">I see a failure message, but it’s hard to say what went wrong. </span></span><span class="sentence"><span data-start="1331.0">The message says we’re looking for a button </span></span><span class="sentence"><span data-start="1333.0">called Max’s Australian Adventure. </span></span><span class="sentence"><span data-start="1336.0">Let’s see what was actually present at the point of failure.</p><p></span></span><span class="sentence"><span data-start="1339.0">At the moment of failure, I see an overlay </span></span><span class="sentence"><span data-start="1342.0">of all of the UI elements that were present </span></span><span class="sentence"><span data-start="1344.0">right on top of the video recording.</p><p></span></span><span class="sentence"><span data-start="1347.0">If I click any of these, </span></span><span class="sentence"><span data-start="1348.0">I get code recommendations for ways I can address this element </span></span><span class="sentence"><span data-start="1351.0">in my automation code. </span></span><span class="sentence"><span data-start="1352.0">I can even hit Show All to see alternative examples </span></span><span class="sentence"><span data-start="1356.0">and find one that works for me.</p><p></span></span><span class="sentence"><span data-start="1358.0">I think I see what's wrong. </span></span><span class="sentence"><span data-start="1360.0">We were expecting a button, but there’s no button here. </span></span><span class="sentence"><span data-start="1363.0">It's just text. </span></span><span class="sentence"><span data-start="1364.0">Let me fix that really quick.</p><p></span></span><span class="sentence"><span data-start="1367.0">I’ll select the sample I want and secondary click to copy it.</p><p></span></span><span class="sentence"><span data-start="1371.0">Then, I can click View Source to go directly to my tests </span></span><span class="sentence"><span data-start="1374.0">and paste the new line of code over my existing one.</p><p></span></span><span class="sentence"><span data-start="1379.0">Now, I can replace the temporary XCUIApplication variable </span></span><span class="sentence"><span data-start="1383.0">with the app variable for my UI recording, and I’m good to go.</p><p></span></span><span class="sentence"><span data-start="1388.0">Great, now this should run as expected. </span></span><span class="sentence"><span data-start="1391.0">Let me click the test diamond to watch the test rerun.</p><p></span></span><span class="sentence"><span data-start="1394.0">This time, I’ll run the test in Arabic to see that the same automation works </span></span><span class="sentence"><span data-start="1398.0">even when my app is running in a right-to-left layout.</p><p></span></span><span class="sentence"><span data-start="1406.0">The automation quickly creates my collection </span></span><span class="sentence"><span data-start="1408.0">and renames it just as it does in English.</p><p></span></span><span class="sentence"><span data-start="1411.0">Pretty cool.</p><p></span></span><span class="sentence"><span data-start="1419.0">Looks like the automation passed. </span></span><span class="sentence"><span data-start="1420.0">Time to finish this up and go on the trip of a lifetime. </span></span><span class="sentence"><span data-start="1423.0">Maybe my mom and sister can come along to show me around. </span></span><span class="sentence"><span data-start="1427.0">There’s so much more we can do with the Xcode test report. </span></span><span class="sentence"><span data-start="1430.0">Luckily, the session “Fix failures faster with Xcode test reports” from WWDC23 </span></span><span class="sentence"><span data-start="1435.0">really goes in depth and covers it all. </span></span><span class="sentence"><span data-start="1438.0">It’s amazing how UI automation, accessibility, </span></span><span class="sentence"><span data-start="1441.0">localization, Xcode Cloud and the test report </span></span><span class="sentence"><span data-start="1444.0">all work together to increase the quality of your app </span></span><span class="sentence"><span data-start="1446.0">and make it easier to use for everyone around the world. </span></span><span class="sentence"><span data-start="1449.0">Bringing these technologies together into a single flow </span></span><span class="sentence"><span data-start="1452.0">has been such a joy, and I can’t wait to see how it’s used by developers.</p><p></span></span><span class="sentence"><span data-start="1457.0">You can learn more about unit testing and Swift testing </span></span><span class="sentence"><span data-start="1460.0">in the talk “Meet Swift Testing” from WWDC24. </span></span><span class="sentence"><span data-start="1465.0">If you have additional questions or feedback, </span></span><span class="sentence"><span data-start="1467.0">you can find us in the Developer Forums. </span></span><span class="sentence"><span data-start="1470.0">Thanks for following along, and I’ll see you in Australia.</span></span></p>
+							</section>
+						</li>
+
+						<!-- sample code -->
+						<li class="supplement sample-code" data-supplement-id="sample-code">
+							<section>
+								<ul class="no-bullet padding-top-small margin-bottom">
+																													<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>7:52 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=472" data-start-time="472">Adding accessibility identifiers in SwiftUI</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Adding accessibility identifiers in SwiftUI</span>
+<span class="syntax-keyword">import</span> SwiftUI
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">LandmarkDetailView</span>: <span class="syntax-title class_">View</span> {
+  <span class="syntax-keyword">let</span> landmark: <span class="syntax-type">Landmark</span>
+  <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+    <span class="syntax-type">VStack</span> {
+      <span class="syntax-type">Image</span>(landmark.backgroundImageName)
+        .accessibilityIdentifier(<span class="syntax-string">&quot;LandmarkImage-<span class="syntax-subst">\(landmark.id)</span>&quot;</span>)
+      
+      <span class="syntax-type">Text</span>(landmark.description)
+        .accessibilityIdentifier(<span class="syntax-string">&quot;LandmarkDescription-<span class="syntax-subst">\(landmark.id)</span>&quot;</span>)
+    }
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>8:19 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=499" data-start-time="499">Adding accessibility identifiers in UIKit</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Adding accessibility identifiers in UIKit</span>
+<span class="syntax-keyword">import</span> UIKit
+
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">LandmarksListViewController</span>: <span class="syntax-title class_">UIViewController</span> {
+  <span class="syntax-keyword">let</span> landmarks: [<span class="syntax-type">Landmark</span>] <span class="syntax-operator">=</span> [landmarkGreatBarrier, landmarkCairo]
+
+  <span class="syntax-keyword">override</span> <span class="syntax-keyword">func</span> <span class="syntax-title function_">viewDidLoad</span>() {
+    <span class="syntax-keyword">super</span>.viewDidLoad()
+
+    <span class="syntax-keyword">for</span> landmark <span class="syntax-keyword">in</span> landmarks {
+      <span class="syntax-keyword">let</span> button <span class="syntax-operator">=</span> <span class="syntax-type">UIButton</span>(type: .custom)
+      setupButtonView()
+                
+      button.accessibilityIdentifier <span class="syntax-operator">=</span> <span class="syntax-string">&quot;LandmarkButton-<span class="syntax-subst">\(landmark.id)</span>&quot;</span>
+      
+      view.addSubview(button)
+    }
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>13:54 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=834" data-start-time="834">Best practice: Prefer accessibility identifiers over localized strings</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Example SwiftUI view</span>
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">CollectionDetailDisplayView</span>: <span class="syntax-title class_">View</span> {
+  <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+    <span class="syntax-type">ScrollView</span> {
+      <span class="syntax-type">Text</span>(collection.name)
+        .font(.caption)
+        .accessibilityIdentifier(<span class="syntax-string">&quot;Collection-<span class="syntax-subst">\(collection.id)</span>&quot;</span>)
+    }
+  }
+}
+
+<span class="syntax-comment">// Example of a worse XCUIElementQuery</span>
+<span class="syntax-type">XCUIApplication</span>().staticTexts[<span class="syntax-string">&quot;Max&#x27;s Australian Adventure&quot;</span>]
+
+<span class="syntax-comment">// Example of a better XCUIElementQuery</span>
+<span class="syntax-type">XCUIApplication</span>().staticTexts[<span class="syntax-string">&quot;Collection-1&quot;</span>]</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>14:09 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=849" data-start-time="849">Best practice: Keep queries as concise as possible</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Example SwiftUI view</span>
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">CollectionDetailDisplayView</span>: <span class="syntax-title class_">View</span> {
+  <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+    <span class="syntax-type">ScrollView</span> {
+      <span class="syntax-type">Text</span>(collection.name)
+        .font(.caption)
+        .accessibilityIdentifier(<span class="syntax-string">&quot;Collection-<span class="syntax-subst">\(collection.id)</span>&quot;</span>)
+    }
+  }
+}
+
+<span class="syntax-comment">// Example of a worse XCUIElementQuery</span>
+<span class="syntax-type">XCUIApplication</span>().scrollViews.staticTexts[<span class="syntax-string">&quot;Collection-1&quot;</span>]
+
+<span class="syntax-comment">// Example of a better XCUIElementQuery</span>
+<span class="syntax-type">XCUIApplication</span>().staticTexts[<span class="syntax-string">&quot;Collection-1&quot;</span>]</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>14:21 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=861" data-start-time="861">Best practice: Prefer generic queries for dynamic content</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Example SwiftUI view</span>
+<span class="syntax-keyword">struct</span> <span class="syntax-title class_">CollectionDetailDisplayView</span>: <span class="syntax-title class_">View</span> {
+  <span class="syntax-keyword">var</span> body: <span class="syntax-keyword">some</span> <span class="syntax-type">View</span> {
+    <span class="syntax-type">ScrollView</span> {
+      <span class="syntax-type">Text</span>(collection.name)
+        .font(.caption)
+        .accessibilityIdentifier(<span class="syntax-string">&quot;Collection-<span class="syntax-subst">\(collection.id)</span>&quot;</span>)
+    }
+  }
+}
+
+<span class="syntax-comment">// Example of a worse XCUIElementQuery</span>
+<span class="syntax-type">XCUIApplication</span>().staticTexts[<span class="syntax-string">&quot;Max&#x27;s Australian Adventure&quot;</span>]
+
+<span class="syntax-comment">// Example of a better XCUIElementQuery</span>
+<span class="syntax-type">XCUIApplication</span>().staticTexts.firstMatch</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>15:49 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=949" data-start-time="949">Add validations to a test case</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Add validations to the test case</span>
+<span class="syntax-keyword">import</span> XCTest
+
+<span class="syntax-keyword">class</span> <span class="syntax-title class_">LandmarksUITests</span>: <span class="syntax-title class_">XCTestCase</span> {
+
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">testGreatBarrierAddedToFavorites</span>() {
+    <span class="syntax-keyword">let</span> app <span class="syntax-operator">=</span> <span class="syntax-type">XCUIApplication</span>()
+    app.launch()
+    app.cells[<span class="syntax-string">&quot;Landmark-186&quot;</span>].tap()
+    <span class="syntax-type">XCTAssertTrue</span>(
+      app.staticTexts[<span class="syntax-string">&quot;Landmark-186&quot;</span>].waitForExistence(timeout: <span class="syntax-number">10.0</span>)),
+      <span class="syntax-string">&quot;Great Barrier exists&quot;</span>
+    )
+
+    <span class="syntax-keyword">let</span> favoriteButton <span class="syntax-operator">=</span> app.buttons[<span class="syntax-string">&quot;Favorite&quot;</span>]
+    favoriteButton.tap()
+    <span class="syntax-type">XCTAssertTrue</span>(
+      favoriteButton.wait(for: \.value, toEqual: <span class="syntax-literal">true</span>, timeout: <span class="syntax-number">10.0</span>),
+      <span class="syntax-string">&quot;Great Barrier is a favorite&quot;</span>
+    )
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>16:36 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=996" data-start-time="996">Set up your device for test execution</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Set up your device for test execution</span>
+<span class="syntax-keyword">import</span> XCTest
+<span class="syntax-keyword">import</span> CoreLocation
+
+<span class="syntax-keyword">class</span> <span class="syntax-title class_">LandmarksUITests</span>: <span class="syntax-title class_">XCTestCase</span> {
+
+  <span class="syntax-keyword">override</span> <span class="syntax-keyword">func</span> <span class="syntax-title function_">setUp</span>() {
+    continueAfterFailure <span class="syntax-operator">=</span> <span class="syntax-literal">false</span>
+    
+    <span class="syntax-type">XCUIDevice</span>.shared.orientation <span class="syntax-operator">=</span> .portrait
+    <span class="syntax-type">XCUIDevice</span>.shared.appearance <span class="syntax-operator">=</span> .light
+      
+    <span class="syntax-keyword">let</span> simulatedLocation <span class="syntax-operator">=</span> <span class="syntax-type">CLLocation</span>(latitude: <span class="syntax-number">28.3114</span>, longitude: <span class="syntax-operator">-</span><span class="syntax-number">81.5535</span>)
+    <span class="syntax-type">XCUIDevice</span>.shared.location <span class="syntax-operator">=</span> <span class="syntax-type">XCUILocation</span>(location: simulatedLocation)
+  }
+  
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>16:54 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=1014" data-start-time="1014">Launch your app with environment variables and arguments</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Launch your app with environment variables and arguments</span>
+<span class="syntax-keyword">import</span> XCTest
+
+<span class="syntax-keyword">class</span> <span class="syntax-title class_">LandmarksUITests</span>: <span class="syntax-title class_">XCTestCase</span> {
+
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">testLaunchWithDefaultCollection</span>() {
+    <span class="syntax-keyword">let</span> app <span class="syntax-operator">=</span> <span class="syntax-type">XCUIApplication</span>()
+    app.launchArguments <span class="syntax-operator">=</span> [<span class="syntax-string">&quot;ClearFavoritesOnLaunch&quot;</span>]
+    app.launchEnvironment <span class="syntax-operator">=</span> [<span class="syntax-string">&quot;DefaultCollectionName&quot;</span>: <span class="syntax-string">&quot;Australia 🐨 🐠&quot;</span>]
+    app.launch()
+
+    app.tabBars.buttons[<span class="syntax-string">&quot;Collections&quot;</span>].tap()
+    <span class="syntax-type">XCTAssertTrue</span>(app.buttons[<span class="syntax-string">&quot;Australia 🐨 🐠&quot;</span>].waitForExistence(timeout: <span class="syntax-number">10.0</span>))
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:04 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=1024" data-start-time="1024">Launch your app using custom URL schemes</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Launch your app using custom URL schemes</span>
+<span class="syntax-keyword">import</span> XCTest
+
+<span class="syntax-keyword">class</span> <span class="syntax-title class_">LandmarksUITests</span>: <span class="syntax-title class_">XCTestCase</span> {
+
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">testOpenGreatBarrier</span>() {
+    <span class="syntax-keyword">let</span> app <span class="syntax-operator">=</span> <span class="syntax-type">XCUIApplication</span>()
+    <span class="syntax-keyword">let</span> customURL <span class="syntax-operator">=</span> <span class="syntax-type">URL</span>(string: <span class="syntax-string">&quot;landmarks://great-barrier&quot;</span>)<span class="syntax-operator">!</span>
+    app.open(customURL)
+
+    <span class="syntax-type">XCTAssertTrue</span>(app.wait(for: .runningForeground, timeout: <span class="syntax-number">10.0</span>))
+    <span class="syntax-type">XCTAssertTrue</span>(app.staticTexts[<span class="syntax-string">&quot;Great Barrier Reef&quot;</span>].waitForExistence(timeout: <span class="syntax-number">10.0</span>))
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:12 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=1032" data-start-time="1032">Launch your app using custom URL schemes and the system default app</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Launch your app using custom URL schemes</span>
+<span class="syntax-keyword">import</span> XCTest
+
+<span class="syntax-keyword">class</span> <span class="syntax-title class_">LandmarksUITests</span>: <span class="syntax-title class_">XCTestCase</span> {
+
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">testOpenGreatBarrier</span>() {
+    <span class="syntax-keyword">let</span> app <span class="syntax-operator">=</span> <span class="syntax-type">XCUIApplication</span>()
+    <span class="syntax-keyword">let</span> customURL <span class="syntax-operator">=</span> <span class="syntax-type">URL</span>(string: <span class="syntax-string">&quot;landmarks://great-barrier&quot;</span>)<span class="syntax-operator">!</span>
+    <span class="syntax-type">XCUIDevice</span>.shared.system.open(customURL)
+
+    <span class="syntax-type">XCTAssertTrue</span>(app.wait(for: .runningForeground, timeout: <span class="syntax-number">10.0</span>))
+    <span class="syntax-type">XCTAssertTrue</span>(app.staticTexts[<span class="syntax-string">&quot;Great Barrier Reef&quot;</span>].waitForExistence(timeout: <span class="syntax-number">10.0</span>))
+  }
+}</code></pre>
+										</li>
+																				<li class="sample-code-main-container">
+											<button class="btn-copy-code" data-text-copied="Code Copied" data-text-default="Copy Code">Copy Code</button>
+											<p>17:13 - <a class="jump-to-time-sample" href="/videos/play/wwdc2025/344/?time=1033" data-start-time="1033">Perform an accessibility audit during an automation</a></p>
+											<pre class="code-source"><code><span class="syntax-comment">// Perform an accessibility audit during an automation</span>
+<span class="syntax-keyword">import</span> XCTest
+
+<span class="syntax-keyword">class</span> <span class="syntax-title class_">LandmarksUITests</span>: <span class="syntax-title class_">XCTestCase</span> {
+  
+  <span class="syntax-keyword">func</span> <span class="syntax-title function_">testPerformAccessibilityAudit</span>() {
+    <span class="syntax-keyword">let</span> app <span class="syntax-operator">=</span> <span class="syntax-type">XCUIApplication</span>()
+    <span class="syntax-keyword">try</span> app.performAccessibilityAudit()
+  }
+
+}</code></pre>
+										</li>
+																			
+								</ul>
+							</section>
+						</li>
+
+												<!-- summary -->
+						<li class="supplement summary margin-top-small" data-supplement-id="summary">
+							<section>
+								<ul class="no-bullet">
+																		<li>0:00 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=0" data-start-time="0" data-chapter-end-time="238" data-chapter-lenght="238" data-chapter-index="1">Introduction and agenda</a></li>
+										<li class="chapter-summary"><p>Xcode's UI automation, powered by the XCUIAutomation framework, enables you to test your apps comprehensively. It works alongside Swift Testing and the XCTest framework, providing a complete app-testing suite. UI automation tests validate an app's user experience, its integration with Apple hardware, and the behavior of common workflows, complementing unit tests which focus on app logic and data models.
+
+The process involves three main phases: 
+Recording interactions, which are then automatically converted into code.
+Replaying these interactions across various devices, languages, regions, and orientations.
+Reviewing video recordings and results of each UI test run.
+
+These automations allow you to test your apps as real users would, ensuring accessibility, language support, and hardware integration. It is supported on all Apple platforms, enabling you to build and run automation tests once for multiple devices, such as iPhone, iPad, Mac, Apple TV, and Apple Watch, with a single click.</p></li>																		<li>3:58 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=238" data-start-time="238" data-chapter-end-time="386" data-chapter-lenght="148" data-chapter-index="2">UI automation overview</a></li>
+										<li class="chapter-summary"><p>UI automation mimics user interactions with an app, launching it, tapping buttons, and navigating through screens. It relies on the app's accessibility features — which provide labels, values, and unique identifiers for elements — to perform these actions independently. Accessibility, a core Apple value, ensures apps are usable by everyone and also powers UI automation.</p></li>																		<li>6:26 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=386" data-start-time="386" data-chapter-end-time="692" data-chapter-lenght="306" data-chapter-index="3">Prepare your app for automation</a></li>
+										<li class="chapter-summary"><p>To prepare the app automation, several steps are involved. First, add accessibility identifiers to the app's elements. These identifiers are unique labels written in SwiftUI, UIKit, or AppKit that help automation tools recognize and interact with specific parts of the app. They are particularly useful for elements with localized strings or dynamic content and need to be descriptive, static, and unique within the entire app.
+
+Next, conduct a quick review of the app's accessibility using Accessibility Inspector. This tool helps identify and fix any accessibility issues, ensuring that the app is well-prepared for automation. Accessibility Inspector allows you to view and modify accessibility properties for each view, making the app more usable for both assistive technologies and automation scripts.
+
+Finally, add a new UI testing target to the Xcode project. This target provides a dedicated space for storing the automation code. Once the target is set up, you can begin recording your interactions with the app, which will be automatically translated into Swift code, streamlining the automation process.</p></li>																		<li>11:32 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=692" data-start-time="692" data-chapter-end-time="1050" data-chapter-lenght="358" data-chapter-index="4">Record your interactions</a></li>
+										<li class="chapter-summary"><p>The Landmarks sample project, shown in Xcode and Simulator, demonstrates planning a virtual vacation to Australia. UI recordings capture interactions within the app as code. The example adds a new collection, renames it "Max’s Australian Adventure," and populates it with landmarks like the Great Barrier Reef and Uluru.
+
+After the recording stops, the example reviews the generated code, selects appropriate UI queries, and adds validations using XCTest to ensure the app's functionality. The test is then rerun, successfully verifying the creation of the collection and the addition of landmarks. You can further enhance the tests by setting up specific device states, simulating locations, and performing accessibility audits.</p></li>																		<li>17:30 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=1050" data-start-time="1050" data-chapter-end-time="1254" data-chapter-lenght="204" data-chapter-index="5">Replay in multiple configurations</a></li>
+										<li class="chapter-summary"><p>Xcode Cloud enables automated app testing in various configurations at-desk and in the cloud, as well as for different languages and devices. Test plans organize tests, set system settings, and manage properties. Configurations allow testing in specific locales, including languages with longer strings or right-to-left scripts. 
+
+Xcode Cloud runs tests in the cloud, saving videos and screenshots of failures for review. An entire team can view run history, logs, and results, facilitating collaboration and remote monitoring. Advanced configurations and further details are available in Developer Documentation.</p></li>																		<li>20:54 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=1254" data-start-time="1254" data-chapter-end-time="1456" data-chapter-lenght="202" data-chapter-index="6">Review videos and results</a></li>
+										<li class="chapter-summary"><p>The Xcode test report provides a comprehensive tool for analyzing test results. Upon identifying a failed test run, you can access video recordings and detailed descriptions. The report overlays UI interactions on the video and includes a timeline with failure diamonds for quick navigation. 
+
+You can view present UI elements at the failure point, receive code suggestions, and directly edit your test code. After making corrections, the test can be rerun, and the report allows you to verify functionality across different languages and layouts, ultimately enhancing app quality and accessibility.</p></li>																		<li>24:16 - <a class="jump-to-time" href="/videos/play/wwdc2025/344/?time=1456" data-start-time="1456" data-chapter-end-time="1481" data-chapter-lenght="25" data-chapter-index="7">Next steps</a></li>
+										<li class="chapter-summary"><p>For more information on unit testing and Swift testing, see "Meet Swift Testing" session from WWDC24; for questions or feedback, visit the Developer Forums.</p></li>																</ul>
+							</section>
+						</li>
+						
+					</ul>
+
+				</section>
+
+			</section>
+			</div>
+
+		</section>
+
+		<input id="analytics-meta" type="hidden" data-event-name="WWDC25" 
+		data-event-id="wwdc2025-344" 
+		data-session-id="344" 
+		data-video-name="Record, replay, and review: UI automation with Xcode" 
+		data-session-response-id="">
+	</main>
+
+	<link rel="stylesheet" href="/assets/styles/footer.dist.css?34212621148">
+<footer id="footer" class="footer" role="contentinfo" aria-labelledby="footer-label">
+    <div class="footer-content">
+        <h2 class="footer-label" id="footer-label">Developer Footer</h2>
+	<developer-breadcrumbs>
+		<li class="footer-breadcrumbs-item"><a href="/videos/">Videos</a></li>
+		<li class="footer-breadcrumbs-item"><a href="/videos/wwdc2025/">WWDC25</a></li>		<li class="footer-breadcrumbs-item">Record, replay, and review: UI automation with Xcode</li>
+	</developer-breadcrumbs>
+	        <nav class="footer-directory" aria-label="Apple Developer Directory" role="navigation">
+	<!--googleoff: all-->
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-platform" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-platform">
+				<h3 class="footer-directory-column-section-title">Platforms</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-platform" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ios/">iOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/ipados/">iPadOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/macos/">macOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/tvos/">tvOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/visionos/">visionOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/watchos/">watchOS</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/">App Store</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-tools" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-tools">
+				<h3 class="footer-directory-column-section-title">Tools</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-tools" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift/">Swift</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swiftui/">SwiftUI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/swift-playground/">Swift Playground</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/testflight/">TestFlight</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode/">Xcode</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/xcode-cloud/">Xcode Cloud</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/icon-composer/">Icon Composer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/sf-symbols/">SF Symbols</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-topics" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-topics">
+				<h3 class="footer-directory-column-section-title">Technologies</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-topics" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessibility/">Accessibility</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/accessories/">Accessories</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/apple-intelligence/">Apple Intelligence</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/audio/">Audio &amp; Video</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/augmented-reality/">Augmented Reality</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/business/">Business</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/">Design</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/distribute/">Distribution</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/education/">Education</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/games/">Games</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/health-fitness/">Health &amp; Fitness</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/in-app-purchase/">In-App Purchase</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/localization/">Localization</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/maps/">Maps &amp; Location</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/machine-learning/">Machine Learning & AI</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security/">Security</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/safari/">Safari &amp; Web</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-resources" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-resources">
+				<h3 class="footer-directory-column-section-title">Resources</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-resources" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/">Documentation</a></li>
+<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/download/">Downloads</a></li>
+		<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/documentation/samplecode">Sample Code</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/videos/">Videos</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-support" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-support">
+				<h3 class="footer-directory-column-section-title">Support</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-support" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/help/">Help Guides & Articles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/contact/">Contact Us</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/forums/">Forums</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/bug-reporting/">Feedback & Bug Reporting</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/system-status/">System Status</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-account" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-account">
+				<h3 class="footer-directory-column-section-title">Account</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-account" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/">Apple Developer</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://appstoreconnect.apple.com/">App Store Connect</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/account/ios/certificate/">Certificates, IDs, &amp; Profiles</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://feedbackassistant.apple.com/">Feedback Assistant</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<div class="footer-directory-column">
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-programs" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-programs">
+				<h3 class="footer-directory-column-section-title">Programs</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-programs" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/">Apple Developer Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/enterprise/">Apple Developer Enterprise Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/small-business-program/">App Store Small Business Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="https://mfi.apple.com/">MFi Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/mini-apps-partner/">Mini Apps Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/news-partner/">News Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/video-partner/">Video Partner Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/security-bounty/">Security Bounty Program</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/programs/security-research-device/">Security Research Device Program</a></li>
+			</ul>
+		</div>
+
+		<input class="footer-directory-column-section-state" type="checkbox" id="footer-directory-column-section-state-events" />
+		<div class="footer-directory-column-section">
+			<label class="footer-directory-column-section-label" for="footer-directory-column-section-state-events">
+				<h3 class="footer-directory-column-section-title">Events</h3>
+			</label>
+			<a href="#footer-directory-column-section-state-events" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-open"> <span class="footer-directory-column-section-anchor-label">Open Menu</span> </a>
+			<a href="#" class="footer-directory-column-section-anchor footer-directory-column-section-anchor-close"> <span class="footer-directory-column-section-anchor-label">Close Menu</span> </a>
+			<ul class="footer-directory-column-section-list">
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/">Meet with Apple</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/events/developer-centers/">Apple Developer Centers</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/app-store/app-store-awards/">App Store Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/design/awards/">Apple Design Awards</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/academies/">Apple Developer Academies</a></li>
+				<li class="footer-directory-column-section-item"><a class="footer-directory-column-section-link" href="/wwdc/">WWDC</a></li>
+			</ul>
+		</div>
+	</div>
+	<!--googleon: all-->
+</nav>
+        <section class="footer-mini" vocab="http://schema.org/" typeof="Organization">
+	<div class="footer-mini-news">
+		<div class="copy">
+			<div class="footer-mini-legal-link">Read the <a href="/news/">latest news</a>.</div> Get the <a href="https://apps.apple.com/us/app/apple-developer/id640199958">Apple Developer app</a>.
+		</div>
+		<div class="content">
+			<div class="color-scheme-toggle"
+				role="radiogroup"
+				tabindex="0"
+				aria-label="Select a color scheme preference">
+
+				<label data-color-scheme-option="light">
+
+					<input type="radio" value="light" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Light</div>
+
+				</label>
+
+				<label data-color-scheme-option="dark">
+
+					<input type="radio" value="dark" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Dark</div>
+
+				</label>
+
+				<label data-color-scheme-option="auto">
+
+					<input type="radio" value="auto" autocomplete="off"
+						onchange="window.setPreferredColorScheme(event.target.value)" />
+
+					<div class="text">Auto</div>
+
+				</label>
+
+			</div>
+			<script async src="/assets/scripts/color-scheme-toggle.js"></script>
+		</div>
+	</div>
+	<link rel="stylesheet" href="/assets/styles/language-dropdown.css?35212621148">
+	<div class="language-dropdown dropdown-container legacy-form hidden">
+		<select class="dropdown" aria-label="Language Dropdown"></select>
+		<span class="dropdown-icon icon icon-chevrondown" aria-hidden="true"></span>
+	</div>
+	<script src="/assets/scripts/language-dropdown.js?35212621148"></script>
+	<div class="footer-mini-legal">
+		<div class="footer-mini-legal-copyright">Copyright ©  2026 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</div>
+		<div class="footer-mini-legal-links">
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/internet-services/terms/site.html" class="first">Terms of Use</a>
+			<a class="footer-mini-legal-link" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+			<a class="footer-mini-legal-link" href="/support/terms/">Agreements and Guidelines</a>
+		</div>
+	</div>
+</section>
+    </div>
+</footer>
+
+	<script src="/videos/scripts/collection/form-input.js?7"></script>
+	<script src="/assets/scripts/params.js"></script>
+	<script src="/assets/scripts/watchable.js"></script>
+	<script src="/assets/scripts/timeout.js"></script>
+	
+	<script src="/videos/scripts/play/play.js?03042643159"></script>
+	<script src="/videos/scripts/hls/rtc.min.js?18162640138"></script>
+	<script src="/videos/scripts/hls/hls.min.js?18162640138"></script>
+</body>
+</html>
